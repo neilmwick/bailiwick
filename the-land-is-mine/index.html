@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Land Is Mine — the Twelve Prophets with a map</title>
+<meta name="description" content="A verse history of the Twelve Minor Prophets in heroic quatrains, read beside a map of Israel, Judah and the ancient Near East that changes and zooms as the reader scrolls. Click a kingdom or city for the passages that concern it, or a margin reference for the King James text. Parchment pages, a serif text column and a period map; covers all twelve, from Jonah to Joel.">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f2ead4,#1c1812); --ink:light-dark(#2c2418,#ebe2cb); --mid:light-dark(#6b5f47,#b6a98a); --faint:light-dark(#9c8f70,#857a60);
+  --rule:light-dark(#c9bb95,#4a4134); --blank:light-dark(#fbf7ec,#27211a); --accent:light-dark(#8a3324,#e27a60);
+  --sea:light-dark(#cfd7cf,#25313a); --land:light-dark(#f7f1e1,#3a3329); --river:light-dark(#7f9fae,#5e8193); --coast:light-dark(#9fb0a6,#46565f);
+  --vision:light-dark(#a87412,#e0b04a);
+  /* the kingdoms */
+  --israel:#2b5c9e; --judah:#a8402f; --aram:#a59f62; --phoen:#7a5aa6; --phil:#3e8c84; --ammon:#bf9140; --moab:#e1c27c; --edom:#d4813f;
+  --assyria:#4b5845; --asprov:#9aa591; --egypt:#e3b13a; --kush:#8e6236; --babylon:#4b8f5e; --elam:#9b6f8e; --urartu:#a99ae0; --other:#bdb39b;
+  --medes:#5d6f9e; --babprov:#a9c9a2; --egsway:#eedba6; --persia:#47518a; --persprov:#c3bdd9; --arab:#bd9f6b;
+  --serif:Georgia,"Liberation Serif","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+}
+:root[data-theme=light]{color-scheme:light} :root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.sc{font-variant:small-caps;letter-spacing:.03em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.split{display:grid;grid-template-columns:minmax(340px,42%) 1fr;height:100vh}
+
+/* ---------- the poem ---------- */
+#poem{overflow-y:auto;padding:22px 30px 85vh 34px;border-right:1px solid var(--rule);position:relative}
+h1{font-weight:400;font-size:clamp(26px,3vw,36px);margin:0 0 4px;letter-spacing:-.01em;line-height:1.1}
+.standfirst{color:var(--mid);font-size:14.5px;margin:0 0 14px;max-width:48ch}
+.ctl{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--paper);
+  border:1px solid var(--rule);padding:6px 11px;cursor:pointer;color:var(--ink);border-radius:0;white-space:nowrap;flex:none}
+.ctl:hover{border-color:var(--accent);color:var(--accent)}
+.ctl[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.ctl:focus-visible,.ref:focus-visible,.hd:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.part{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);
+  margin:34px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+.sec{border-left:2px solid transparent;margin-left:-14px;padding-left:12px}
+.sec.cur{border-left-color:var(--accent)}
+.sec h3{margin:0;font-weight:400;font-size:inherit}
+.hd{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;background:none;border:0;padding:7px 0 3px;cursor:pointer}
+.hd .yr{font-family:var(--mono);font-size:11.5px;color:var(--faint);min-width:7.4em;flex:none;letter-spacing:.02em}
+.hd .tt{font-variant:small-caps;letter-spacing:.04em;font-size:17px;color:var(--mid)}
+.hd:hover .tt,.sec.cur .hd .tt{color:var(--accent)}
+.sec.cur .hd .yr{color:var(--ink)}
+.body{padding:2px 0 14px 0;margin-left:calc(6.4em + 12px)}
+.sec.shut .body{display:none}
+.stanza{margin:0 0 .85em;font-size:16.5px;line-height:1.5;position:relative;overflow-wrap:break-word}
+/* A line too long for the column turns, and the run-over is indented under it, as verse is set. */
+.stanza .ln{display:block;padding-left:1.6em;text-indent:-1.6em}
+.gut{position:absolute;right:100%;margin-right:14px;top:.25em;width:6.4em;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.gut .n{font-family:var(--mono);font-size:10px;color:var(--rule);user-select:none}
+.ref{font-family:var(--sans);font-size:10px;line-height:1.25;letter-spacing:.02em;color:var(--faint);background:none;border:0;padding:0;
+  cursor:pointer;text-align:right;white-space:normal}
+.ref:hover,.ref.on{color:var(--accent)}
+.fin{font-family:var(--sans);font-size:12px;color:var(--faint);margin-top:36px;border-top:1px solid var(--rule);padding-top:14px;max-width:56ch}
+.fin p{margin:0 0 .6em}
+.kjv{position:absolute;z-index:9;width:min(380px,calc(100% - 40px));background:var(--blank);border:1px solid var(--ink);
+  box-shadow:0 8px 26px rgba(40,30,10,.28);padding:12px 16px 10px;display:none;font-size:14.5px;line-height:1.5}
+.kjv.on{display:block}
+.kjv h4{margin:0 22px 6px 0;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.kjv p{margin:0 0 .6em}
+.kjv sup{font-family:var(--sans);font-size:9px;color:var(--faint);margin-right:2px}
+.kjv .x,.pop .x{position:absolute;top:6px;right:8px;background:none;border:0;font-size:18px;line-height:1;cursor:pointer;color:var(--mid)}
+
+/* ---------- the map ---------- */
+#side{display:flex;flex-direction:column;min-width:0;padding:16px 22px 12px;overflow:hidden}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;height:42px;overflow:hidden}
+.nowyr{font-size:40px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nowyr small{font-size:15px;letter-spacing:.06em;margin-left:5px;color:var(--mid)}
+.nowtt{font-variant:small-caps;letter-spacing:.04em;font-size:19px;color:var(--ink);line-height:1.1;white-space:nowrap;overflow:hidden;min-width:0}
+.nowtt.two{white-space:normal}
+.scrub{display:flex;align-items:center;gap:8px;margin:8px 0 10px}
+#play{min-width:5.2em} #fold{min-width:10.4em}
+.track{flex:1;min-width:0}
+.jump{display:none}
+#slider{--thumb:7px;-webkit-appearance:none;appearance:none;display:block;width:100%;height:14px;margin:0;padding:0;background:none;cursor:pointer}
+#slider::-webkit-slider-runnable-track{height:14px;background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+#slider::-moz-range-track{height:14px;background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+#slider::-webkit-slider-thumb{-webkit-appearance:none;width:var(--thumb);height:14px;background:var(--accent);border:0;border-radius:0}
+#slider::-moz-range-thumb{width:var(--thumb);height:14px;background:var(--accent);border:0;border-radius:0}
+#slider:focus{outline:none}
+#slider:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.parts{position:relative;height:13px}
+.pt{position:absolute;top:0;height:13px;margin:0;padding:0 0 0 4px;border:0;border-left:1px solid var(--rule);background:none;
+  font-family:var(--sans);font-size:9.5px;line-height:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}
+.pt:hover,.pt:focus-visible{color:var(--accent)}
+.pt[aria-current=true]{color:var(--accent);border-left-color:var(--accent);box-shadow:inset 0 1px 0 var(--accent)}
+.mapcard{position:relative;flex:1 1 auto;min-height:0;border:1px solid var(--rule);background:var(--sea);overflow:hidden}
+svg.map{display:block;position:absolute;inset:0;width:100%;height:100%}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:.7;vector-effect:non-scaling-stroke}
+.lake{fill:var(--sea);stroke:var(--coast);stroke-width:.5;vector-effect:non-scaling-stroke}
+.river{fill:none;stroke:var(--river);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.river.major{stroke-width:1.5}
+.poly{stroke:var(--land);stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .5s ease}
+.k-israel{fill:var(--israel)} .k-judah{fill:var(--judah)} .k-aram{fill:var(--aram)} .k-phoen{fill:var(--phoen)} .k-phil{fill:var(--phil)}
+.k-ammon{fill:var(--ammon)} .k-moab{fill:var(--moab)} .k-edom{fill:var(--edom)} .k-assyria{fill:var(--assyria)} .k-asprov{fill:var(--asprov)}
+.k-egypt{fill:var(--egypt)} .k-kush{fill:var(--kush)} .k-babylon{fill:var(--babylon)} .k-elam{fill:var(--elam)} .k-urartu{fill:var(--urartu)} .k-other{fill:var(--other)}
+.k-medes{fill:var(--medes)} .k-babprov{fill:var(--babprov)} .k-egsway{fill:var(--egsway)}
+.k-persia{fill:var(--persia)} .k-persprov{fill:var(--persprov)} .k-yehud{fill:var(--judah)} .k-arab{fill:var(--arab)}
+.poly.trib{fill-opacity:1}
+.tribov{fill:url(#p-trib);pointer-events:none} .tribov.b{fill:url(#p-btrib)} .tribov.p{fill:url(#p-ptrib)}
+.hegov{stroke-dasharray:3 2;stroke-width:1;vector-effect:non-scaling-stroke}
+.reg{font-family:var(--serif);font-style:italic;text-anchor:middle;pointer-events:none;fill:var(--mid);letter-spacing:.04em;transition:opacity .35s}
+.reg.sea{fill:light-dark(#6f8a8f,#7f9aa3)} .reg.river{fill:var(--river)}
+.lab{font-family:var(--sans);font-weight:600;text-anchor:middle;pointer-events:none;fill:#2c2418;paint-order:stroke;
+  stroke:rgba(251,247,236,.7);stroke-linejoin:round;transition:opacity .35s}
+.lab.onDark{fill:#fff;stroke:rgba(20,16,8,.35)}
+.site circle.dot{fill:var(--ink);stroke:var(--land)}
+.site path.mt{fill:var(--mid);stroke:var(--land)}
+.site text{font-family:var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-linejoin:round;pointer-events:none}
+.site.t1 text{font-weight:600}
+.site.on circle.dot{fill:var(--accent)}
+.site.on text{fill:var(--accent);font-weight:700}
+.site .ring{fill:none;stroke:var(--accent)}
+.site:not(.on) .ring{display:none}
+.site .hit{fill:transparent;cursor:pointer}
+.hl{fill:none;stroke:var(--accent);stroke-linejoin:round;pointer-events:none}
+.route{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.route.draw{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease-in-out}
+.route.draw.go{stroke-dashoffset:0}
+.route.fore{opacity:0;transition:opacity .9s ease}
+.route.fore.go{opacity:1}
+.arrow{fill:var(--accent);opacity:0;transition:opacity .4s ease 1.3s;pointer-events:none}
+.arrow.go{opacity:1}
+.route-hit{fill:none;stroke:transparent;cursor:help}
+.vis{fill:url(#p-vision);stroke:var(--vision);stroke-linejoin:round;opacity:0;transition:opacity .9s ease}
+.vis.go{opacity:1}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:12px;
+  line-height:1.4;padding:6px 10px;max-width:260px;border-radius:2px;opacity:0;transition:opacity .12s;z-index:5}
+.tip.on{opacity:1}
+.tip i{display:block;font-style:normal;opacity:.72;font-size:11px}
+.pop{position:absolute;z-index:8;width:min(310px,86%);max-height:min(66%,440px);overflow:auto;background:var(--blank);
+  border:1px solid var(--ink);box-shadow:0 8px 26px rgba(40,30,10,.28);padding:12px 14px 10px;display:none}
+.pop.on{display:block}
+.pop h4{margin:0 22px 2px 0;font-weight:400;font-size:17px;line-height:1.25}
+.pop .what{font-family:var(--sans);font-size:11px;color:var(--mid);margin-bottom:6px}
+.pop .note{font-size:13.5px;line-height:1.45;margin:4px 0 8px;color:var(--ink)}
+.pop .lead{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:8px 0 2px}
+.pop ol{list-style:none;margin:0;padding:0}
+.pop li button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:3px 0;cursor:pointer;font-size:14.5px}
+.pop li button:hover{color:var(--accent)}
+.pop li .yr{font-family:var(--mono);font-size:11px;color:var(--faint);min-width:6.2em;flex:none;padding-top:2px}
+.pop li.cur button{color:var(--accent)}
+.pop .nil{font-size:13.5px;color:var(--mid);font-style:italic}
+.sw{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(44,36,24,.35)}
+.legend{display:flex;gap:3px 13px;flex-wrap:wrap;margin-top:8px;font-family:var(--sans);font-size:11.5px;color:var(--mid);min-height:19px;align-content:flex-start}
+.legend span{white-space:nowrap}
+.legend svg.sw{border:0}
+.legend .ln{display:inline-block;width:22px;height:0;border-top:2px solid var(--accent);vertical-align:3px;margin-right:5px}
+.legend .ln.fore{border-top-style:dashed}
+
+@media (max-width:860px){
+  .split{display:flex;flex-direction:column;height:auto}
+  #side{order:-1;position:sticky;top:0;z-index:6;background:var(--paper);height:54vh;padding:8px 10px 6px;border-bottom:1px solid var(--rule)}
+  #poem{overflow:visible;border-right:0;padding:16px 16px 60vh 22px}
+  .nowyr{font-size:26px}.nowyr small{font-size:12px}.nowtt{font-size:15px}.now{height:28px;column-gap:10px}
+  .pt{padding-left:2px;letter-spacing:0}
+  .scrub{gap:5px;margin:5px 0 6px}.ctl{padding:5px 8px;font-size:10px}#play{min-width:4.6em}#fold{min-width:9.6em}
+  .legend{display:none}
+  .body{margin-left:0}.stanza{font-size:15.5px}.stanza .ln{padding-left:0;text-indent:0}
+  .gut{position:static;width:auto;flex-direction:row;justify-content:flex-start;margin:0 0 2px;gap:8px}.gut .n{display:none}.ref{text-align:left}
+  .sec{scroll-margin-top:calc(54vh + 8px)}
+  .track{display:none}
+  .jump{display:block;flex:1;min-width:0;height:28px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);
+    background:var(--paper);border:1px solid var(--rule);border-radius:0;padding:0 6px}
+  .jump:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+}
+</style>
+</head>
+<body>
+<div class="split">
+
+<main id="poem">
+  <h1 id="title">The Land Is Mine</h1>
+  <p class="standfirst">The Twelve Minor Prophets in heroic quatrains, each set on the map of the kingdoms he addressed. Scroll, and the map keeps pace. Click a kingdom or a city for what the poem says of it, and a reference in the margin for the King James text. It runs from Jonah to Joel, through the ages of Assyria, Babylon and Persia.</p>
+  <div id="text" aria-live="off"><p class="nil" style="color:var(--faint);font-style:italic">Loading the poem and the map…</p></div>
+  <div class="kjv" id="kjv" role="dialog" aria-label="Scripture text"></div>
+</main>
+
+<aside id="side">
+  <div class="now" id="now"><div class="nowyr" id="nowyr">&nbsp;</div><div class="nowtt" id="nowtt"></div></div>
+  <div class="scrub">
+    <button class="ctl" id="play" aria-pressed="false">Play</button>
+    <button class="ctl" id="prev" aria-label="Previous section">&larr;</button>
+    <div class="track">
+      <input type="range" id="slider" min="0" max="0" step="1" value="0" aria-label="Section">
+      <div class="parts" id="parts" role="group" aria-label="Parts of the poem"></div>
+    </div>
+    <select class="jump" id="jump" aria-label="Go to a prophet"></select>
+    <button class="ctl" id="next" aria-label="Next section">&rarr;</button>
+    <button class="ctl" id="fold">Headings only</button>
+  </div>
+  <div class="mapcard" id="mapcard">
+    <svg class="map" id="map" role="img" aria-label="Map of the kingdoms of the ancient Near East at the date of the current section">
+      <defs id="defs">
+        <pattern id="p-trib" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="1.6" height="6" fill="#4b5845" fill-opacity=".8"/></pattern>
+        <pattern id="p-btrib" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="1.6" height="6" fill="#2f6e45" fill-opacity=".85"/></pattern>
+        <pattern id="p-ptrib" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="1.6" height="6" fill="#47518a" fill-opacity=".85"/></pattern>
+        <pattern id="p-vision" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#e3b13a" fill-opacity=".12"/><rect width="1.8" height="7" fill="#c48a12" fill-opacity=".4"/></pattern>
+      </defs>
+      <g id="gBase"></g><g id="gPoly"></g><g id="gTrib"></g><g id="gOver"></g><g id="gTop"></g><g id="gVis"></g><g id="gHl"></g>
+      <g id="gReg"></g><g id="gLab"></g><g id="gRoute"></g><g id="gSite"></g>
+    </svg>
+    <div class="tip" id="tip"></div>
+    <div class="pop" id="pop" role="dialog" aria-label="This place in the poem"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+</aside>
+
+</div>
+
+<script>
+"use strict";
+{
+var NS = "http://www.w3.org/2000/svg";
+function svg(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function typo(s) { return esc(s).replace(/'/g, "\u2019").replace(/(^|[\s(\u2014])&quot;/g, "$1\u201c").replace(/&quot;/g, "\u201d"); }
+var reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* what each colour means: [kind, key label, fill, light text on it] */
+var KINDS = [
+  ["israel", "Israel", "var(--israel)", 1], ["judah", "Judah", "var(--judah)", 1], ["aram", "Aramaean and Neo-Hittite states", "var(--aram)"],
+  ["phoen", "Phoenicia", "var(--phoen)", 1], ["phil", "Philistia", "var(--phil)", 1], ["ammon", "Ammon", "var(--ammon)"],
+  ["moab", "Moab", "var(--moab)"], ["edom", "Edom", "var(--edom)"], ["assyria", "Assyria", "var(--assyria)", 1],
+  ["asprov", "Assyrian province", "var(--asprov)"], ["egypt", "Egypt", "var(--egypt)"], ["kush", "Kush", "var(--kush)", 1],
+  ["babylon", "Babylonia", "var(--babylon)", 1], ["elam", "Elam", "var(--elam)", 1], ["urartu", "Urartu", "var(--urartu)"],
+  ["medes", "Medes", "var(--medes)", 1], ["babprov", "Babylonian province", "var(--babprov)"], ["egsway", "Under Egyptian sway", "var(--egsway)"],
+  ["persia", "Persian Empire", "var(--persia)", 1], ["persprov", "Persian province", "var(--persprov)"], ["yehud", "Yehud, a Persian province", "var(--judah)", 1],
+  ["arab", "Arabs", "var(--arab)"],
+  ["other", "Other kingdoms", "var(--other)"]
+];
+var TRIB = { t: ["Tributary to Assyria", "#4b5845", "p-trib", "tributary to Assyria"], b: ["Tributary to Babylon", "#2f6e45", "p-btrib", "tributary to Babylon"],
+  p: ["Tributary to Persia", "#47518a", "p-ptrib", "tributary to Persia"] };
+/* a claim laid over the base map is hatched in the claimant's colour */
+function overPattern(kind) {
+  var id = "p-h-" + kind;
+  if (!$(id)) {
+    var p = svg("pattern", { id: id, width: 6, height: 6, patternUnits: "userSpaceOnUse" }), r = svg("rect", { width: 2, height: 6 });
+    r.setAttribute("style", "fill:" + KIND[kind][2] + ";fill-opacity:.85"); p.appendChild(r); $("defs").appendChild(p);
+  }
+  return "url(#" + id + ")";
+}
+var KIND = {}; KINDS.forEach(function (k) { KIND[k[0]] = k; });
+var BOOKS = { Gen: "Genesis", Exod: "Exodus", Lev: "Leviticus", Num: "Numbers", Deut: "Deuteronomy", Josh: "Joshua", Judg: "Judges",
+  "1 Sam": "1 Samuel", "2 Sam": "2 Samuel", "1 Kgs": "1 Kings", "2 Kgs": "2 Kings", "1 Chr": "1 Chronicles", "2 Chr": "2 Chronicles",
+  Ezra: "Ezra", Neh: "Nehemiah", Job: "Job", Ps: "Psalms", Prov: "Proverbs", Isa: "Isaiah", Jer: "Jeremiah", Lam: "Lamentations", Ezek: "Ezekiel",
+  Dan: "Daniel", Hos: "Hosea", Joel: "Joel", Amos: "Amos", Obad: "Obadiah", Jonah: "Jonah", Mic: "Micah", Nah: "Nahum",
+  Hab: "Habakkuk", Zeph: "Zephaniah", Hag: "Haggai", Zech: "Zechariah", Mal: "Malachi", Matt: "Matthew",
+  Acts: "Acts", Rom: "Romans", Gal: "Galatians", Heb: "Hebrews", Rev: "Revelation" };
+
+var GEO, SECS = [], cur = -1, playing = false, playTimer = null, foldAll = false, suppressSpy = 0;
+
+/* ---------- parse the poem ---------- */
+function parse(src) {
+  var lines = src.replace(/<!--[\s\S]*?-->/g, "").split("\n"), part = "", sec = null, stanza = [], refs = "", n = 0, html = [], first = true;
+  function flushStanza() {
+    if (!stanza.length || !sec) { stanza = []; return; }
+    var gut = '<span class="gut"><span class="n">' + (n + 1) + "</span>" +
+      (refs ? refs.split(";").map(function (r) { r = r.trim(); return '<button class="ref" data-ref="' + esc(r) + '">' + esc(r.replace(/-/g, "\u2013")) + "</button>"; }).join("") : "") + "</span>";
+    sec.html.push('<p class="stanza">' + gut + stanza.map(function (l) { return '<span class="ln">' + typo(l) + "</span>"; }).join("") + "</p>");
+    n += stanza.length; stanza = []; refs = "";
+  }
+  function flushSec() { flushStanza(); if (sec) SECS.push(sec); sec = null; }
+  lines.forEach(function (ln) {
+    ln = ln.replace(/\s+$/, "");
+    if (/^# /.test(ln)) {
+      if (first) { first = false; $("title").textContent = ln.slice(2); return; }
+      flushSec(); part = ln.slice(2); return;
+    }
+    if (/^## /.test(ln)) { flushSec(); sec = { title: ln.slice(3), part: part, html: [], tags: [], key: 0, shown: "", frame: "levant" }; return; }
+    if (/^@/.test(ln) && sec) {
+      var f = ln.slice(1).split("\u00b7").map(function (x) { return x.trim(); });
+      var d = f[0].match(/^(\d{3,4})(?:-(\d\d))?/);
+      sec.year = +d[1];
+      sec.key = -d[1] * 100 + (d[2] ? +d[2] : 12);
+      sec.shown = f[2] || d[1];
+      sec.frame = GEO.frames[f[3]] ? f[3] : "levant";
+      sec.tags = (f[1] || "").split(",").map(function (x) { x = x.trim(); return x && { id: x.replace(/\?$/, ""), fore: /\?$/.test(x) }; }).filter(Boolean);
+      return;
+    }
+    if (/^\^/.test(ln) && sec) { refs = ln.slice(1).trim(); return; }
+    if (!ln) { flushStanza(); return; }
+    if (sec) stanza.push(ln);
+  });
+  flushSec();
+  var lastPart = null;
+  SECS.forEach(function (s, i) {
+    if (s.part !== lastPart) { if (s.part) html.push('<div class="part">' + esc(s.part) + "</div>"); lastPart = s.part; }
+    s.id = "s-" + s.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + s.year;
+    s.ids = s.tags.map(function (t) { return t.id; });
+    html.push('<section class="sec" id="' + s.id + '" data-i="' + i + '"><h3><button class="hd" aria-expanded="true">' +
+      '<span class="yr">' + esc(s.shown) + '</span><span class="tt">' + typo(s.title) + "</span></button></h3>" +
+      '<div class="body">' + s.html.join("") + "</div></section>");
+    for (var j = GEO.snaps.length - 1; j >= 0; j--) if (GEO.snaps[j][0] <= s.key) break;
+    s.snap = Math.max(0, j);
+  });
+  html.push('<div class="fin"><p>' + n + " lines. All dates BC, after the conventional chronology; many are approximate, and some disputed.</p>" +
+    "<p>The prophets stand in the order of the times their books describe, which is not their order in the Bible. Joel names no king and gives no date; it is set last, at the date most scholars now give it.</p>" +
+    "<p>Coastlines, rivers and lakes from Natural Earth, with the Dead Sea's southern basin and Lake Huleh restored. Borders are drawn by hand after the standard Bible atlases and are approximate: they show who held what, not where a line ran. Scripture in the margin is the King James Version.</p></div>");
+  $("text").innerHTML = html.join("");
+  SECS.forEach(function (s, i) { s.el = $("text").querySelector('[data-i="' + i + '"]'); });
+  $("slider").max = SECS.length - 1;
+}
+
+/* ---------- the map: drawing ---------- */
+var map = $("map"), G = {};
+["gBase", "gPoly", "gTrib", "gOver", "gTop", "gVis", "gHl", "gReg", "gLab", "gRoute", "gSite"].forEach(function (k) { G[k] = $(k); });
+var scaled = [];            // [element, attribute, value in screen px] kept constant on screen through zooms
+function keep(el, attr, px) { scaled.push([el, attr, px]); return el; }
+var vbNow = null, vbTarget = null, polyEls = {}, triEls = {}, overEls = {}, siteEls = {}, shownSnap = -1;
+
+function drawBase() {
+  G.gBase.appendChild(svg("path", { d: GEO.land, class: "land" }));
+  GEO.rivers.forEach(function (r) { G.gTop.appendChild(svg("path", { d: r[0], class: "river" + (r[2] ? " major" : "") })); });
+  G.gTop.appendChild(svg("path", { d: GEO.lakes, class: "lake" }));
+  GEO.regions.forEach(function (r) {
+    var t = svg("text", { x: r[1], y: r[2], class: "reg " + r[6] });
+    if (r[7]) t.setAttribute("transform", "rotate(" + r[7] + " " + r[1] + " " + r[2] + ")");
+    t.textContent = r[0]; keep(t, "font-size", r[5]); t.reg = r; G.gReg.appendChild(t);
+  });
+  Object.keys(GEO.sites).forEach(function (id) {
+    var s = GEO.sites[id], g = svg("g", { class: "site t" + s[3] }); g.dataset.site = id;
+    var mark = s[4] === "mt" ? svg("path", { class: "mt", d: "M0 -4L4 3H-4Z" }) : svg("circle", { class: "dot", cx: s[1], cy: s[2] });
+    var ring = svg("circle", { class: "ring", cx: s[1], cy: s[2] }), hit = svg("circle", { class: "hit", cx: s[1], cy: s[2] });
+    var t = svg("text", { x: s[1], y: s[2] }); t.textContent = s[0];
+    if (s[4] === "mt") { mark.dataset.x = s[1]; mark.dataset.y = s[2]; } else { keep(mark, "r", s[3] === 1 ? 2.6 : 2.1); keep(mark, "stroke-width", 0.8); }
+    keep(ring, "r", 6); keep(ring, "stroke-width", 1.4); keep(hit, "r", 7);
+    keep(t, "font-size", s[3] === 1 ? 11.5 : 10.5); keep(t, "stroke-width", 2.4); keep(t, "dy", 3.6);
+    g.appendChild(ring); g.appendChild(mark); g.appendChild(t); g.appendChild(hit);
+    g.mark = mark; g.label = t; siteEls[id] = g; G.gSite.appendChild(g);
+  });
+}
+function paint(el, f) {
+  var pol = GEO.polities[f[1]];
+  el.setAttribute("class", "poly k-" + pol[1] + (TRIB[f[2]] ? " trib" : ""));
+  el.feat = f;
+}
+function renderMap(si) {
+  if (si === shownSnap) return;
+  shownSnap = si;
+  var feats = GEO.snaps[si][1], used = {}, usedT = {}, usedO = {};
+  feats.forEach(function (f) {
+    var sh = GEO.shapes[f[0]];
+    if (f[2] === "h") {          // a claim laid over the base map
+      var kind = GEO.polities[f[1]][1], o = overEls[f[0]];
+      if (!o) { o = overEls[f[0]] = svg("path", { d: sh[0], class: "poly hegov" }); G.gOver.appendChild(o); }
+      o.setAttribute("fill", overPattern(kind)); o.setAttribute("style", "stroke:" + KIND[kind][2]);
+      o.feat = f; o.dataset.layer = "over"; usedO[f[0]] = 1; return;
+    }
+    var el = polyEls[f[0]];
+    if (!el) { el = polyEls[f[0]] = svg("path", { d: sh[0] }); el.dataset.layer = "base"; G.gPoly.appendChild(el); }
+    paint(el, f); used[f[0]] = 1;
+    if (TRIB[f[2]]) {
+      var t = triEls[f[0]]; if (!t) { t = triEls[f[0]] = svg("path", { d: sh[0] }); G.gTrib.appendChild(t); }
+      t.setAttribute("class", "tribov " + f[2]); usedT[f[0]] = 1;
+    }
+  });
+  [[polyEls, used, G.gPoly], [triEls, usedT, G.gTrib], [overEls, usedO, G.gOver]].forEach(function (x) {
+    Object.keys(x[0]).forEach(function (k) { if (!x[1][k]) { x[2].removeChild(x[0][k]); delete x[0][k]; } });
+  });
+}
+
+/* ---------- what a section points at: outlines, sites, routes, visions ---------- */
+function featuresFor(s, id) {
+  return GEO.snaps[s.snap][1].filter(function (f) { return f[2] !== "h" && (f[1] === id || f[4].indexOf(id) >= 0); });
+}
+function renderPointers(s) {
+  G.gHl.textContent = ""; G.gRoute.textContent = ""; G.gVis.textContent = "";
+  scaled = scaled.filter(function (x) { return x[0].isConnected; });
+  Object.keys(siteEls).forEach(function (k) { siteEls[k].classList.remove("on"); });
+  var fresh = [];
+  s.tags.forEach(function (t) {
+    var id = t.id;
+    if (siteEls[id]) { siteEls[id].classList.add("on"); return; }
+    if (GEO.routes[id]) {
+      var r = GEO.routes[id], p = svg("path", { d: r.d, class: "route " + (t.fore ? "fore" : "draw") });
+      if (!t.fore) p.setAttribute("pathLength", "1"); else { p.dataset.dash = "5 4"; }
+      keep(p, "stroke-width", 2);
+      var hit = svg("path", { d: r.d, class: "route-hit" }); hit.dataset.route = id; hit.dataset.fore = t.fore ? 1 : ""; keep(hit, "stroke-width", 12);
+      var a = svg("path", { class: "arrow", d: "M1 0L-8 -4.5L-6 0L-8 4.5Z" }); a.dataset.x = r.end[0]; a.dataset.y = r.end[1]; a.dataset.a = r.end[2];
+      G.gRoute.appendChild(p); G.gRoute.appendChild(a); G.gRoute.appendChild(hit); fresh.push(p, a);
+      return;
+    }
+    if (GEO.visions[id]) {
+      var v = svg("path", { d: GEO.visions[id].d, class: "vis" }); v.dataset.dash = "6 4"; v.dataset.vision = id;
+      keep(v, "stroke-width", 1.6); G.gVis.appendChild(v); fresh.push(v); return;
+    }
+    featuresFor(s, id).forEach(function (f) {
+      var el = svg("path", { d: GEO.shapes[f[0]][0], class: "hl" }); keep(el, "stroke-width", 2.2);
+      if (t.fore) el.dataset.dash = "5 3";
+      G.gHl.appendChild(el);
+    });
+  });
+  rescale();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { fresh.forEach(function (e) { e.classList.add("go"); }); }); });
+}
+
+/* ---------- zoom ---------- */
+function frameRect(name) { return GEO.frames[name].slice(); }
+function scaleFor(vb) {
+  var b = $("mapcard").getBoundingClientRect();
+  return Math.min(b.width / vb[2], b.height / vb[3]) || 1;
+}
+function rescale() {
+  if (!vbNow) return;
+  var u = 1 / scaleFor(vbNow);
+  scaled.forEach(function (x) { x[0].setAttribute(x[1], (x[2] * u).toFixed(3)); });
+  Array.prototype.forEach.call(map.querySelectorAll("[data-dash]"), function (e) {
+    e.setAttribute("stroke-dasharray", e.dataset.dash.split(" ").map(function (v) { return (v * u).toFixed(3); }).join(" "));
+  });
+  Array.prototype.forEach.call(map.querySelectorAll(".arrow,.site path.mt"), function (e) {
+    e.setAttribute("transform", "translate(" + e.dataset.x + " " + e.dataset.y + ") rotate(" + (e.dataset.a || 0) + ") scale(" + u.toFixed(4) + ")");
+  });
+  Array.prototype.forEach.call($("defs").querySelectorAll("pattern"), function (p) { p.setAttribute("patternTransform", "rotate(45) scale(" + u.toFixed(4) + ")"); });
+}
+function setVB(r) { vbNow = r; map.setAttribute("viewBox", r.map(function (v) { return v.toFixed(2); }).join(" ")); rescale(); }
+var anim = 0;
+function goFrame(name, instant) {
+  var to = frameRect(name);
+  if (vbTarget && vbTarget.join() === to.join() && !instant) return;
+  vbTarget = to;
+  layoutLabels();
+  cancelAnimationFrame(anim);
+  if (!vbNow || instant || reduced) { setVB(to); return; }
+  var from = vbNow.slice(), t0 = performance.now(), dur = 1200;
+  var cx0 = from[0] + from[2] / 2, cy0 = from[1] + from[3] / 2, cx1 = to[0] + to[2] / 2, cy1 = to[1] + to[3] / 2;
+  (function step(now) {
+    var t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    var w = Math.exp(Math.log(from[2]) + (Math.log(to[2]) - Math.log(from[2])) * e), h = Math.exp(Math.log(from[3]) + (Math.log(to[3]) - Math.log(from[3])) * e);
+    var cx = cx0 + (cx1 - cx0) * e, cy = cy0 + (cy1 - cy0) * e;
+    setVB([cx - w / 2, cy - h / 2, w, h]);
+    if (t < 1) anim = requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- names: which show at the scale the map is going to, and where ---------- */
+function shortName(label) { return label.replace(/\s*\(provinces?\)$/, ""); }
+function layoutLabels() {
+  if (!vbTarget || cur < 0) return;
+  var vb = vbTarget, s = scaleFor(vb), boxes = [], sec = SECS[cur], card = $("mapcard").getBoundingClientRect();
+  var ox = (card.width - vb[2] * s) / 2, oy = (card.height - vb[3] * s) / 2;   // the frame sits centred in the card
+  var X = function (x) { return (x - vb[0]) * s + ox; }, Y = function (y) { return (y - vb[1]) * s + oy; };
+  function inside(b) { return b[0] >= 2 && b[1] >= 2 && b[2] <= card.width - 2 && b[3] <= card.height - 2; }
+  function free(b) { for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return false; } return true; }
+  var tagged = {}; sec.ids.forEach(function (id) { tagged[id] = 1; });
+  G.gLab.textContent = "";
+  scaled = scaled.filter(function (x) { return x[0].isConnected; });
+  /* sites the section names go first, wherever they fall */
+  var order = Object.keys(GEO.sites).map(function (id) { var t = GEO.sites[id]; return [id, tagged[id] ? 0 : t[3]]; })
+    .sort(function (a, b) { return a[1] - b[1]; });
+  var visible = function (tier) { return tier === 0 || tier === 1 || (tier === 2 && s >= 3) || (tier === 3 && s >= 5.2); };   // tier 4: only when named
+  function placeSite(id, force) {
+    var st = GEO.sites[id], g = siteEls[id], fs = st[3] === 1 ? 11.5 : 10.5, w = st[0].length * fs * 0.56 + 4, x = X(st[1]), y = Y(st[2]);
+    var spots = [[7, -fs / 2, w + 7, fs / 2, "start", 6], [-w - 7, -fs / 2, -7, fs / 2, "end", -6], [-w / 2, -fs - 9, w / 2, -7, "middle", 0, -10], [-w / 2, 7, w / 2, fs + 9, "middle", 0, 13]];
+    var pick = -1;
+    for (var j = 0; j < spots.length && pick < 0; j++) { var c = [x + spots[j][0], y + spots[j][1], x + spots[j][2], y + spots[j][3]]; if (free(c) && inside(c)) pick = j; }
+    if (pick < 0 && force) pick = 0;
+    if (pick >= 0) {
+      var p = spots[pick], t = g.label;
+      boxes.push([x + p[0], y + p[1], x + p[2], y + p[3]]);
+      t.setAttribute("text-anchor", p[4]);
+      scaled = scaled.filter(function (q) { return !(q[0] === t && (q[1] === "dx" || q[1] === "dy")); });
+      keep(t, "dx", p[5]); keep(t, "dy", p[6] != null ? p[6] : 3.6);
+      t.style.display = ""; return true;
+    }
+    g.label.style.display = "none"; return false;
+  }
+  /* dots first, so labels keep clear of them */
+  order.forEach(function (o) {
+    var g = siteEls[o[0]], on = visible(o[1]);
+    g.style.display = on ? "" : "none";
+    if (on) { var st = GEO.sites[o[0]]; boxes.push([X(st[1]) - 3, Y(st[2]) - 3, X(st[1]) + 3, Y(st[2]) + 3]); }
+  });
+  order.filter(function (o) { return o[1] === 0; }).forEach(function (o) { placeSite(o[0], true); });
+  /* the kingdoms' names: each once, on its largest piece */
+  var named = {};
+  GEO.snaps[sec.snap][1].slice().sort(function (a, b) { return GEO.shapes[b[0]][4] - GEO.shapes[a[0]][4]; }).forEach(function (f) {
+    if (f[2] === "h" || named[f[1]]) return;
+    var sh = GEO.shapes[f[0]], pol = GEO.polities[f[1]], r = sh[3] * s;
+    if (r < 13) return;
+    var name = shortName(pol[0]), fs = Math.max(9, Math.min(14, r * 0.36)), maxCh = Math.max(5, (r * 2.6) / (fs * 0.58));
+    var words = name.split(" "), lines = [""];
+    words.forEach(function (w) { var l = lines[lines.length - 1]; if (l && (l + " " + w).length > maxCh) lines.push(w); else lines[lines.length - 1] = l ? l + " " + w : w; });
+    var wpx = Math.max.apply(null, lines.map(function (l) { return l.length; })) * fs * 0.6, hpx = lines.length * fs * 1.1;
+    /* the label's own spot, or, if a city's name is there, a little above or below it, still inside the shape */
+    var b = null, cy = sh[2], step = hpx * 1.15 / s;
+    [0, -1, 1, -2, 2].some(function (k) {
+      if (Math.abs(k * step) * s > r * 0.9) return false;
+      var y = sh[2] + k * step, c = [X(sh[1]) - wpx / 2, Y(y) - hpx / 2, X(sh[1]) + wpx / 2, Y(y) + hpx / 2];
+      if (free(c)) { b = c; cy = y; return true; }
+      return false;
+    });
+    if (!b || !inside(b)) return;
+    boxes.push(b); named[f[1]] = 1;
+    var dark = !!KIND[pol[1]][3], t = svg("text", { x: sh[1], y: cy, class: "lab" + (dark ? " onDark" : "") });
+    lines.forEach(function (l, i) {
+      var ts = svg("tspan", { x: sh[1] }); ts.textContent = l;
+      keep(ts, "dy", i ? fs * 1.08 : -(lines.length - 1) * fs * 0.54 + fs * 0.35);
+      t.appendChild(ts);
+    });
+    keep(t, "font-size", fs); keep(t, "stroke-width", 2.2);
+    G.gLab.appendChild(t);
+  });
+  order.filter(function (o) { return o[1] === 1; }).forEach(function (o) { placeSite(o[0]); });
+  /* names on the ground */
+  Array.prototype.forEach.call(G.gReg.childNodes, function (t) {
+    var r = t.reg, on = s >= r[3] && s < r[4];
+    if (on) {
+      var w = r[0].length * r[5] * 0.55, b = [X(r[1]) - w / 2, Y(r[2]) - r[5], X(r[1]) + w / 2, Y(r[2]) + 3];
+      if (!inside(b) || (!r[7] && !free(b))) on = false; else if (!r[7]) boxes.push(b);
+    }
+    t.style.opacity = on ? 1 : 0;
+  });
+  order.filter(function (o) { return o[1] >= 2 && visible(o[1]); }).forEach(function (o) { placeSite(o[0]); });
+  rescale();
+}
+
+/* ---------- the key ---------- */
+function legendHTML(s) {
+  var here = {}, trib = {}, over = {}, seen = {}, ev = false, fore = false, vis = false;
+  GEO.snaps[s.snap][1].forEach(function (f) { if (f[2] === "h") over[f[1]] = 1; else here[GEO.polities[f[1]][1]] = 1; if (TRIB[f[2]]) trib[f[2]] = 1; });
+  var hatch = function (ground, ink) { return '<svg class="sw" viewBox="0 0 11 11"><rect width="11" height="11" fill="' + ground + '"/><path d="M0 4L4 0M0 9L9 0M3 11L11 3M8 11L11 8" stroke="' + ink + '" stroke-width="1.4"/></svg>'; };
+  s.tags.forEach(function (t) { if (GEO.routes[t.id]) { if (t.fore) fore = true; else ev = true; } if (GEO.visions[t.id]) vis = true; });
+  return KINDS.filter(function (k) { return here[k[0]] && !seen[k[1]] && (seen[k[1]] = 1); }).map(function (k) { return "<span>" + swatch(k[0]) + esc(k[1]) + "</span>"; }).join("") +
+    Object.keys(trib).map(function (k) { return "<span>" + hatch("var(--other)", TRIB[k][1]) + TRIB[k][0] + "</span>"; }).join("") +
+    Object.keys(over).map(function (id) { var p = GEO.polities[id]; return "<span>" + hatch("var(--land)", KIND[p[1]][2]) + esc(p[0]) + "</span>"; }).join("") +
+    (ev ? '<span><span class="ln"></span>What happened</span>' : "") + (fore ? '<span><span class="ln fore"></span>Foretold, or never done</span>' : "") +
+    (vis ? '<span><svg class="sw" viewBox="0 0 11 11"><rect width="11" height="11" fill="url(#p-vision)" stroke="var(--vision)" stroke-dasharray="2 1.5"/></svg>Vision</span>' : "");
+}
+/* The key keeps the height of its fullest state, so the map never jumps. */
+function fixLegend() {
+  var lg = $("legend"), keepHTML = lg.innerHTML, h = 0, seen = {};
+  lg.style.minHeight = "";
+  SECS.forEach(function (s) { var a = legendHTML(s); if (!seen[a]) { seen[a] = 1; lg.innerHTML = a; h = Math.max(h, lg.offsetHeight); } });
+  lg.innerHTML = keepHTML;
+  if (h) lg.style.minHeight = h + "px";
+}
+function swatch(kind) { return '<span class="sw" style="background:' + KIND[kind][2] + '"></span>'; }
+
+/* ---------- moving through the poem ---------- */
+function shownYr(s) { return s.shown === "\u2014" ? "\u2014" : s.shown; }
+function setActive(i, opt) {
+  opt = opt || {};
+  i = Math.max(0, Math.min(SECS.length - 1, i));
+  var s = SECS[i];
+  if (i !== cur) {
+    if (cur >= 0) SECS[cur].el.classList.remove("cur");
+    cur = i; s.el.classList.add("cur");
+    $("nowyr").innerHTML = esc(shownYr(s)) + (/\d/.test(s.shown) ? "<small>BC</small>" : "");
+    setTitle(s.title); markPart(i);
+    $("slider").value = i;
+    renderMap(s.snap);
+    renderPointers(s);
+    goFrame(s.frame);
+    layoutLabels();
+    $("legend").innerHTML = legendHTML(s);
+    closePop();
+    try { history.replaceState(null, "", "#" + s.id); } catch (e) {}
+  }
+  if (opt.open) setShut(s, false);
+  if (opt.scroll) scrollToSec(s);
+}
+function narrow() { return matchMedia("(max-width:860px)").matches; }
+function scrollBox() { return narrow() ? null : $("poem"); }
+function scrollToSec(s) {
+  suppressSpy = Date.now() + 700;
+  var box = scrollBox();
+  if (!box) { s.el.scrollIntoView({ block: "start", behavior: "auto" }); return; }
+  var top = s.el.offsetTop - 70;
+  box.scrollTo({ top: top, behavior: Math.abs(box.scrollTop - top) > 1200 ? "auto" : "smooth" });
+}
+function spy() {
+  if (Date.now() < suppressSpy || playing || !SECS.length) return;
+  var box = scrollBox(), line = box ? box.getBoundingClientRect().top + 86 : $("side").getBoundingClientRect().bottom + 30;
+  var lo = 0, hi = SECS.length - 1;
+  while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (SECS[mid].el.getBoundingClientRect().top <= line) lo = mid; else hi = mid - 1; }
+  setActive(lo);
+}
+function setShut(s, shut) { s.el.classList.toggle("shut", shut); s.el.querySelector(".hd").setAttribute("aria-expanded", String(!shut)); }
+function setFold(on) { foldAll = on; SECS.forEach(function (s) { setShut(s, on); }); $("fold").textContent = on ? "Full text" : "Headings only"; }
+function keepPlace(fn) {
+  var box = scrollBox(), el = SECS[cur].el;
+  var line = box ? box.getBoundingClientRect().top + 70 : $("side").getBoundingClientRect().bottom + 8;
+  var want = Math.max(el.getBoundingClientRect().top, line);
+  fn();
+  var d = el.getBoundingClientRect().top - want;
+  suppressSpy = Date.now() + 500;
+  if (box) box.scrollTop += d; else window.scrollBy(0, d);
+}
+var foldBeforePlay = false;
+function stop() {
+  if (!playing) return;
+  playing = false; clearInterval(playTimer);
+  $("play").textContent = "Play"; $("play").setAttribute("aria-pressed", "false");
+  keepPlace(function () { setFold(foldBeforePlay); setShut(SECS[cur], false); });
+}
+function play() {
+  if (playing) { stop(); return; }
+  foldBeforePlay = foldAll;
+  if (cur >= SECS.length - 1) setActive(0, { scroll: true });
+  playing = true;
+  $("play").textContent = "Stop"; $("play").setAttribute("aria-pressed", "true");
+  keepPlace(function () { setFold(true); });
+  playTimer = setInterval(function () { if (cur >= SECS.length - 1) { stop(); return; } setActive(cur + 1, { scroll: true }); }, 2600);
+}
+
+/* ---------- pointing at the map ---------- */
+function under(evt) {
+  var els = document.elementsFromPoint(evt.clientX, evt.clientY), r = { also: [] };
+  for (var i = 0; i < els.length; i++) {
+    var e = els[i], c = e.classList; if (!c) continue;
+    if (c.contains("hit") && e.parentNode.dataset.site && !r.site && e.parentNode.style.display !== "none") r.site = e.parentNode.dataset.site;
+    if (c.contains("route-hit") && !r.route) { r.route = e.dataset.route; r.fore = !!e.dataset.fore; }
+    if (c.contains("vis") && !r.vision) r.vision = e.dataset.vision;
+    if (!c.contains("poly")) continue;
+    if (e.dataset.layer === "over") r.also.push(e.feat); else if (!r.feat) r.feat = e.feat;
+  }
+  return r;
+}
+function polWhat(f) {
+  var pol = GEO.polities[f[1]];
+  return esc(KIND[pol[1]][1]) + (TRIB[f[2]] ? " \u00b7 " + TRIB[f[2]][3] : "");
+}
+function place(el, evt, w) {
+  var box = $("mapcard").getBoundingClientRect(), x = evt.clientX - box.left, y = evt.clientY - box.top;
+  el.style.left = Math.max(6, Math.min(x + 14, box.width - w - 8)) + "px";
+  el.style.top = Math.max(6, Math.min(y + 12, box.height - el.offsetHeight - 8)) + "px";
+}
+map.addEventListener("mousemove", function (e) {
+  var u = under(e), tip = $("tip"), h = "";
+  if (u.site) h = esc(GEO.sites[u.site][0]) + (u.feat ? "<i>" + esc(shortName(GEO.polities[u.feat[1]][0])) + "</i>" : "");
+  else if (u.route) h = esc(GEO.routes[u.route].label) + "<i>" + (u.fore ? "Foretold, or never done" : "Happened") + "</i>";
+  else if (u.vision) h = esc(GEO.visions[u.vision].label) + "<i>A vision, never a border</i>";
+  else if (u.feat) h = esc(GEO.polities[u.feat[1]][0]) + "<i>" + polWhat(u.feat) + "</i>" + u.also.map(function (f) { return "<i>Also: " + esc(GEO.polities[f[1]][0]) + "</i>"; }).join("");
+  if (!h) { tip.classList.remove("on"); return; }
+  tip.innerHTML = h; place(tip, e, 260); tip.classList.add("on");
+});
+map.addEventListener("mouseleave", function () { $("tip").classList.remove("on"); });
+function linksFor(ids, name) {
+  var items = SECS.map(function (s, i) { return ids.some(function (id) { return s.ids.indexOf(id) >= 0; }) ? i : -1; }).filter(function (i) { return i >= 0; });
+  if (!items.length) return '<div class="nil">Nothing in the poem is tagged to this place yet.</div>';
+  return '<div class="lead">' + esc(name) + " in the poem</div><ol>" + items.map(function (i) {
+    return "<li" + (i === cur ? ' class="cur"' : "") + '><button data-go="' + i + '"><span class="yr">' + esc(SECS[i].shown) + "</span><span>" + typo(SECS[i].title) + "</span></button></li>";
+  }).join("") + "</ol>";
+}
+function openPop(html, evt) {
+  var pop = $("pop");
+  pop.innerHTML = '<button class="x" aria-label="Close">\u00d7</button>' + html;
+  pop.classList.add("on"); pop.scrollTop = 0;
+  place(pop, evt, pop.offsetWidth);
+}
+function closePop() { $("pop").classList.remove("on"); }
+map.addEventListener("click", function (e) {
+  var u = under(e), s = SECS[cur], yr = s.shown === "\u2014" ? "" : " \u00b7 " + esc(s.shown);
+  $("tip").classList.remove("on");
+  if (u.site) {
+    stop();
+    var st = GEO.sites[u.site];
+    openPop("<h4>" + esc(st[0]) + '</h4><div class="what">' + (u.feat ? esc(GEO.polities[u.feat[1]][0]) + yr : yr.slice(3)) + "</div>" + linksFor([u.site], st[0]), e);
+    return;
+  }
+  if (!u.feat) { closePop(); return; }
+  stop();
+  var f = u.feat, pol = GEO.polities[f[1]], ids = [f[1]].concat(f[4]);
+  openPop("<h4>" + esc(pol[0]) + '</h4><div class="what">' + swatch(pol[1]) + polWhat(f) + yr + "</div>" +
+    (f[3] ? '<div class="note">' + typo(f[3]) + "</div>" : "") +
+    u.also.map(function (o) { return '<div class="note"><b>' + esc(GEO.polities[o[1]][0]) + ".</b> " + typo(o[3]) + "</div>"; }).join("") +
+    linksFor(ids, shortName(pol[0])), e);
+});
+$("pop").addEventListener("click", function (e) {
+  if (e.target.closest(".x")) { closePop(); return; }
+  var b = e.target.closest("[data-go]");
+  if (b) setActive(+b.dataset.go, { scroll: true, open: true });
+});
+
+/* ---------- the King James text in the margin ---------- */
+var KJV = {};             // the King James text, one file a book, fetched on first use
+function parseRef(ref) { return ref.match(/^(.+?)\s+(\d+):(\d+)(?:[-\u2013](\d+)(?::(\d+))?)?$/); }
+function loadBook(ref) {
+  var m = parseRef(ref.split(/,\s*/)[0]); if (!m) return Promise.resolve(null);
+  var book = BOOKS[m[1]] || m[1];
+  if (!KJV[book]) KJV[book] = fetch("kjv/" + book.toLowerCase().replace(/ /g, "-") + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  return KJV[book];
+}
+function passage(ref, b) {
+  /* "Zech 2:8, 12" or "Ezra 4:4-5, 24": the first piece names the chapter, the rest are verses in it */
+  var parts = ref.split(/,\s*/), m = parseRef(parts[0]);
+  if (!m || !b) return null;
+  var book = BOOKS[m[1]] || m[1];
+  var c1 = +m[2], v1 = +m[3], c2 = c1, v2 = v1;
+  if (m[5]) { c2 = +m[4]; v2 = +m[5]; } else if (m[4]) v2 = +m[4];
+  var out = [];
+  function take(c1, v1, c2, v2) {
+    for (var c = c1; c <= c2; c++) {
+      var ch = b[c - 1] || [], from = c === c1 ? v1 : 1, to = c === c2 ? v2 : ch.length;
+      for (var v = from; v <= to && v <= ch.length; v++) out.push([c, v, ch[v - 1]]);
+    }
+  }
+  take(c1, v1, c2, v2);
+  for (var i = 1; i < parts.length; i++) {
+    var r = parts[i].match(/^(\d+)(?:-(\d+))?$/);
+    if (!r) return null;
+    take(c2, +r[1], c2, +(r[2] || r[1]));
+  }
+  return out.length ? { book: book, verses: out } : null;
+}
+function kjvText(t) { return esc(t).replace(/\bLORD\b/g, '<span class="sc">Lord</span>').replace(/\bGOD\b/g, '<span class="sc">God</span>'); }
+function openKJV(btn) {
+  var box = $("kjv"), ref = btn.dataset.ref;
+  Array.prototype.forEach.call(document.querySelectorAll(".ref.on"), function (b) { b.classList.remove("on"); });
+  btn.classList.add("on");
+  box.innerHTML = '<button class="x" aria-label="Close">\u00d7</button><h4>' + esc(ref.replace(/-/g, "\u2013")) + " \u00b7 KJV</h4><p>\u2026</p>";
+  var poem = $("poem"), pr = poem.getBoundingClientRect(), br = btn.getBoundingClientRect();
+  box.style.left = (narrow() ? 12 : Math.max(12, br.right - pr.left + 18)) + "px";
+  box.style.top = (br.top - pr.top + poem.scrollTop - 6) + "px";
+  box.classList.add("on");
+  loadBook(ref).then(function (b) {
+    var p = passage(ref, b);
+    if (!p) { box.querySelector("p").textContent = "This passage is not in the text shipped with the page."; return; }
+    var lastC = null;
+    box.querySelector("p").outerHTML = "<p>" + p.verses.map(function (v) {
+      var lab = v[0] !== lastC && p.verses[0][0] !== p.verses[p.verses.length - 1][0] ? v[0] + ":" + v[1] : v[1]; lastC = v[0];
+      return "<sup>" + lab + "</sup>" + kjvText(v[2]);
+    }).join(" ") + "</p>";
+  }).catch(function () { box.querySelector("p").textContent = "The text could not be loaded."; });
+}
+function closeKJV() { $("kjv").classList.remove("on"); Array.prototype.forEach.call(document.querySelectorAll(".ref.on"), function (b) { b.classList.remove("on"); }); }
+$("kjv").addEventListener("click", function (e) { if (e.target.closest(".x")) closeKJV(); });
+
+/* ---------- the caption ---------- */
+function fitCaption() {
+  var m = document.createElement("span"), w = 0;
+  m.className = "nowyr"; m.style.cssText = "position:absolute;visibility:hidden;left:0;top:0";
+  $("side").appendChild(m);
+  SECS.forEach(function (s) { m.innerHTML = esc(shownYr(s)) + (/\d/.test(s.shown) ? "<small>BC</small>" : ""); w = Math.max(w, m.getBoundingClientRect().width); });
+  $("side").removeChild(m);
+  if (w) $("now").style.gridTemplateColumns = Math.ceil(w) + "px minmax(0,1fr)";
+  if (cur >= 0) setTitle(SECS[cur].title);
+}
+function setTitle(t) {
+  var tt = $("nowtt"), h = $("nowyr").offsetHeight;
+  tt.textContent = t; tt.classList.remove("two"); tt.style.fontSize = "";
+  if (tt.scrollWidth <= tt.clientWidth + 0.5) return;
+  tt.classList.add("two");
+  var cs = getComputedStyle(tt), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) / fs;
+  fs = Math.min(fs, Math.floor(h / (2 * lh) * 2) / 2);
+  tt.style.fontSize = fs + "px";
+  while (fs > 9 && (tt.scrollHeight > h + 0.5 || tt.scrollWidth > tt.clientWidth + 0.5)) { fs -= 0.5; tt.style.fontSize = fs + "px"; }
+}
+
+/* ---------- the parts along the slider ---------- */
+var PARTS = [];
+function buildParts() {
+  var box = $("parts");
+  SECS.forEach(function (s, i) { if (s.part && (!PARTS.length || PARTS[PARTS.length - 1].name !== s.part)) PARTS.push({ name: s.part, first: i }); });
+  PARTS.forEach(function (p, k) {
+    var b = p.el = document.createElement("button");
+    p.last = k + 1 < PARTS.length ? PARTS[k + 1].first - 1 : SECS.length - 1;
+    b.type = "button"; b.className = "pt"; b.dataset.first = p.first; b.title = p.name; b.textContent = p.name;
+    b.setAttribute("aria-label", p.name + ": go to its first section");
+    box.appendChild(b);
+  });
+  box.addEventListener("click", function (e) { var b = e.target.closest(".pt"); if (!b) return; stop(); setActive(+b.dataset.first, { scroll: true }); });
+  /* on a phone the strip of names is too cramped: a menu of the prophets stands in for it */
+  var jump = $("jump");
+  if (PARTS.length && PARTS[0].first > 0) jump.add(new Option("Argument", "0"));
+  PARTS.forEach(function (p) { jump.add(new Option(p.name, String(p.first))); });
+  jump.addEventListener("change", function () { stop(); setActive(+jump.value, { scroll: true }); jump.blur(); });
+  if (window.ResizeObserver) new ResizeObserver(layoutParts).observe($("slider"));
+  layoutParts();
+}
+function thumbX(i) {
+  var sl = $("slider"), w = sl.getBoundingClientRect().width, t = parseFloat(getComputedStyle(sl).getPropertyValue("--thumb")) || 0;
+  return t / 2 + (w - t) * i / Math.max(1, +sl.max);
+}
+function layoutParts() {
+  var w = $("slider").getBoundingClientRect().width;
+  PARTS.forEach(function (p, k) {
+    var x = thumbX(p.first), x2 = k + 1 < PARTS.length ? thumbX(PARTS[k + 1].first) : w;
+    p.el.style.left = (x - 0.5) + "px"; p.el.style.width = (x2 - x) + "px";
+  });
+}
+function markPart(i) {
+  var at = "0";
+  PARTS.forEach(function (p) { var on = i >= p.first && i <= p.last; p.el.setAttribute("aria-current", String(on)); if (on) at = String(p.first); });
+  $("jump").value = at;
+}
+
+/* ---------- controls ---------- */
+$("text").addEventListener("click", function (e) {
+  var rb = e.target.closest(".ref");
+  if (rb) { e.stopPropagation(); if (rb.classList.contains("on")) closeKJV(); else openKJV(rb); return; }
+  var hd = e.target.closest(".hd"); if (!hd) return;
+  var i = +hd.closest(".sec").dataset.i, s = SECS[i];
+  stop();
+  if (i === cur || s.el.classList.contains("shut")) setShut(s, !s.el.classList.contains("shut"));
+  suppressSpy = Date.now() + 400;
+  setActive(i);
+});
+$("slider").addEventListener("input", function (e) { stop(); setActive(+e.target.value, { scroll: true }); });
+$("prev").addEventListener("click", function () { stop(); setActive(cur - 1, { scroll: true }); });
+$("next").addEventListener("click", function () { stop(); setActive(cur + 1, { scroll: true }); });
+$("play").addEventListener("click", play);
+$("fold").addEventListener("click", function () { stop(); keepPlace(function () { setFold(!foldAll); }); });
+window.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closePop(); closeKJV(); stop(); }
+  if (e.target.tagName === "INPUT" || !SECS.length) return;
+  if (e.key === "ArrowRight") { stop(); setActive(cur + 1, { scroll: true }); }
+  if (e.key === "ArrowLeft") { stop(); setActive(cur - 1, { scroll: true }); }
+});
+var ticking = false;
+function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; spy(); }); } }
+$("poem").addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("scroll", onScroll, { passive: true });
+["wheel", "touchmove"].forEach(function (ev) { $("poem").addEventListener(ev, function () { if (playing) stop(); }, { passive: true }); });
+var resizeT = 0;
+window.addEventListener("resize", function () {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(function () { if (!SECS.length) return; fixLegend(); rescale(); layoutLabels(); fitCaption(); layoutParts(); }, 120);
+});
+
+Promise.all([fetch("geo.json").then(function (r) { return r.json(); }), fetch("poem.txt").then(function (r) { return r.text(); })]).then(function (res) {
+  GEO = res[0];
+  drawBase();
+  parse(res[1]);
+  buildParts(); fitCaption(); fixLegend();
+  var want = location.hash.slice(1), start = 0;
+  SECS.forEach(function (s, i) { if (s.id === want) start = i; });
+  goFrame(SECS[start].frame, true);
+  setActive(start, { scroll: start > 0 });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitCaption(); layoutParts(); });
+}).catch(function (err) {
+  $("text").innerHTML = '<p style="color:var(--accent)">The poem or the map could not be loaded (' + esc(err.message || err) + ").</p>";
+});
+}
+</script>
+</body>
+</html>

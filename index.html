@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bailiwick: poems and maps by Neil Wick</title>
+<meta name="description" content="Poems and maps by Neil Wick.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Bookletter;src:url(assets/goudy-bookletter-1911-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Goudy;src:url(assets/sorts-mill-goudy-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--ground:light-dark(#fff,#15171c);--ink:light-dark(#1b1e27,#e9e9ec);--soft:light-dark(#585d6b,#a5a9b5);--mark:light-dark(#b0122f,#ff7288)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:19px/1.5 Goudy,Georgia,serif}
+main,header{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header{padding-top:clamp(36px,7vw,84px);padding-bottom:clamp(32px,5vw,60px)}
+h1{font:400 clamp(56px,11vw,128px)/.95 Bookletter,Georgia,serif;letter-spacing:-.02em;margin:0 0 .16em}
+header p{margin:0;font-size:22px;color:var(--soft)}
+.work{display:block;color:inherit;text-decoration:none;margin-bottom:clamp(52px,8vw,96px)}
+.work img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 40px;padding-top:20px;align-items:baseline}
+h2{font:400 clamp(30px,4vw,42px)/1.08 Bookletter,Georgia,serif;margin:0;text-wrap:balance}
+.text p{margin:0;max-width:52ch;color:var(--soft)}
+.work:hover h2{color:var(--mark)}
+.work:focus-visible{outline:3px solid var(--mark);outline-offset:8px}
+@media (max-width:700px){.text{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bailiwick</h1>
+  <p>Poems and maps by Neil Wick</p>
+</header>
+<main>
+  <!-- One block per work, newest or best first. -->
+  <a class="work" href="the-land-is-mine/">
+    <img src="assets/the-land-is-mine.webp" width="1520" height="855" alt="Map of the ancient Near East, with Israel, Judah, Egypt, Assyria and Babylonia each in its own color">
+    <div class="text"><h2>The Land Is Mine</h2>
+    <p>The Twelve Minor Prophets in heroic quatrains, beside a map that redraws its borders as the poem moves from Jonah to Joel.</p></div>
+  </a>
+  <a class="work" href="the-other-wise-man/">
+    <img src="assets/the-other-wise-man.webp" width="1520" height="855" alt="Map with a red route line running from Ecbatana through Babylon and Damascus to Jerusalem">
+    <div class="text"><h2>Travels of the Other Wise Man</h2>
+    <p>Artaban’s road from Ecbatana to Jerusalem, mapped from Henry van Dyke’s story, with the three jewels where he spent them.</p></div>
+  </a>
+</main>
+</body>
+</html>

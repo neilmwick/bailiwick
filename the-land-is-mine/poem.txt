@@ -1,0 +1,1966 @@
+# The Land Is Mine
+
+<!--
+  The poem is the source for the page: index.html fetches and parses this file.
+
+  #  Title            (first line only)
+  #  Part heading     (every later single-# line starts a part: one prophet)
+  ## Section heading  (one event or oracle; a header in the left-hand pane)
+  @ DATE · TAGS · SHOWN · FRAME   (exactly one such line under each section heading)
+       DATE    a year BC, YYYY or YYYY-MM (763-06 is June 763 BC): picks the map, the latest
+               snapshot on or before it
+       TAGS    comma-separated: polities (ISR, JUD, DAM, PHI, PHO, AMM, MOA, EDO, ASY ...), sites
+               (SAMARIA, BETHEL, TEKOA ...), routes (TB, EXILE ...), visions (DAVID, GILEAD). A trailing ?
+               marks a thing foretold, not yet done: it is drawn dashed.
+       SHOWN   the date as printed (c. 760, 724–720, —)
+       FRAME   judah, levant, north, east, med, nile, empire or world: where the map looks (default levant)
+  ^ REFS    before a stanza: the passages it draws on, for the margin (Amos 1:3-5; 2 Kgs 14:25)
+  Stanzas are separated by blank lines. All dates are BC.
+-->
+
+## Argument
+@ 780 · · — · east
+
+^ Lev 25:23
+The land is mine, the Lord had said, and you
+are strangers here and sojourners with me:
+a tenancy, not title. It held true
+for every people settled on the sea
+
+^ Amos 9:7
+and hills between the river and the sand:
+the Philistine from Caphtor, Aram's men
+from Kir, were planted, and the promised land
+was let to Israel on terms. And when
+
+^ Amos 2:6
+the rent fell in arrears (the just were sold
+for silver, and the poor for shoes), distress
+then followed notice: Asshur came to hold
+the forfeit north, and Babylon possess
+
+^ Amos 3:7
+the south. Twelve servants put the word in writ.
+I sing them by the map: who held what ground,
+whose armies marched, what was foretold of it,
+and how it fell, and what the spade has found.
+
+# Jonah
+
+## Gath-hepher
+@ 785 · GATHHEPHER, ISR, SAMARIA, LEBOHAMATH · c. 790–780 · north
+
+^ 2 Kgs 14:25
+In Jeroboam's early years, a seer,
+Gath-hepher's Jonah, brought before the king
+his one recorded word, and good to hear:
+the north would have its old frontier. The thing
+
+^ Jonah 1:1-2
+then came to pass; and then, another call:
+"Arise, go to great Nineveh, and cry
+against it; for its wickedness is all
+come up before me." Jonah rose to fly.
+
+## Tarshish
+@ 785 · JOPPA, TARSHISH, NINEVEH, FLIGHT? · c. 785 · med
+
+^ Jonah 1:3
+He made for Tarshish, fleeing from the Lord,
+the other way, as far as ships would go;
+he paid at Joppa, and he went aboard,
+went down into the ship, and slept below.
+
+The map says all of it: the road ran east
+five hundred miles to Nineveh; his ship
+was bound due west, for four times that at least,
+with all the sea between: a prudent trip.
+
+## The Storm
+@ 785 · JOPPA, VOYAGE · c. 785 · levant
+
+^ Jonah 1:4-7
+The Lord sent out a great wind on the sea.
+The sailors cried, each to his god, and cast
+the freight out, and cast lots, and it was he
+the lot fell on, the sleeper. Asked at last,
+
+^ Jonah 1:8-13
+he was a Hebrew, so he said, who feared
+the Lord who made the sea and the dry land,
+and fled him on the sea. The sailors steered
+for shore, and could not; and at his command
+
+^ Jonah 1:15-17; Jonah 2:1-2; Jonah 2:10
+they threw him over, and the sea lay still.
+A great fish swallowed him. Three days, three nights,
+he cried from out of hell's own belly, till
+it spat him out ashore. So much for flights.
+
+## Yet Forty Days
+@ 785 · NINEVEH, ASY, TONINEVEH · c. 785 · east
+
+^ Jonah 3:1-9
+The word came twice; and this time Jonah went,
+and, one day's walk into that city's sprawl,
+cried, "Forty days, and overthrown." Repent
+they did, the king in sackcloth, beasts, and all.
+
+^ Jonah 3:10
+And God repented of the evil. No
+annal of Asshur notes it; and the throne
+was then at Kalhu: Nineveh would grow
+to capital a lifetime on. The tone
+
+is of a later age, that knew the name
+of Nineveh as terror, and set down
+a story where the terror's city came
+to sackcloth, and was spared, and kept its crown.
+
+## The Gourd
+@ 785 · NINEVEH, KALHU · c. 785 · east
+
+^ Jonah 4:1-5
+And Jonah, very angry, prayed: "I said
+as much at home: thou art a gracious God,
+and slow to anger; that is why I fled.
+Now take my life." He sat outside, and God
+
+^ Jonah 4:6-9
+prepared a gourd to shade him, then a worm
+to kill it, then a wind to scorch his head;
+and Jonah asked again to die. God's term
+for that was pity: "You'd have spared," he said,
+
+^ Jonah 4:10-11
+"a gourd you never planted, of a night;
+and should I not spare Nineveh, the great
+city, whose thousands cannot tell their right
+hand from their left; and cattle, too?" The weight
+
+^ 2 Kgs 17:6; Nah 1:1
+of all the book is there. It ends unheard,
+a question. Sixty years, and Asshur came
+to take Samaria; Nahum had the word
+on Nineveh, its fall foretold by name.
+
+# Amos
+
+## Jeroboam's Kingdom
+@ 780 · ISR, JUD, DAM, SAMARIA, LEBOHAMATH, ELATH, GATHHEPHER · c. 786–746 · north
+
+^ 2 Kgs 14:23-28
+Damascus fell to Asshur, which then turned
+to quarrels of its own. Into the gap,
+in Jeroboam's reign, the north returned
+to Solomon's old border on the map,
+
+^ 2 Kgs 14:22
+from Hamath's entry to the Salt Sea's shore,
+as Jonah of Gath-hepher had foretold.
+In Judah, King Uzziah held once more
+Elath upon the Gulf, the trade-road's hold.
+
+^ Amos 3:15; Amos 5:14
+Wealth followed peace. Samaria's lords lay down
+on beds of ivory; they kept a pair
+of houses, one for winter; in the town
+of Bethel, feasts; the Lord, they said, was there.
+
+## The Sun at Noon
+@ 763-06 · ASY, ASHUR, ARRAPHA, GOZAN · 763 · east
+
+In Asshur, in the month of Simanu,
+in Bur-Saggile's year, the sun went out
+at midday: so a clerk wrote down, who knew
+no more than that. Revolt was all about:
+
+the citadel of Ashur rose; then plague,
+and Arrapha, and Gozan. That eclipse
+still pins the dates of everything. A vague
+remembrance, maybe, reached the prophet's lips:
+
+^ Amos 8:9
+"the sun go down at noon," the earth made black
+upon a cloudless day. Assyria's woe
+gave Israel room to breathe, the last such slack
+the little kingdoms of the West would know.
+
+## Tekoa
+@ 762 · TEKOA, BETHEL, JERUSALEM, CARMEL, JUD, ISR, TB · c. 762 · levant
+
+^ Amos 1:1; Amos 7:14
+Tekoa stands where Judah's tillage ends,
+above the long fall to the Salt Sea's bed:
+a herdsman's town. One herdsman, who attends
+the sycomores as well, was sent, he said,
+
+north, to another kingdom: Israel's shrine
+at Bethel, twenty miles across the hill,
+beyond the border. And his opening line
+was Judah's own: the Lord from Zion will
+
+^ Amos 1:2
+roar out, and from Jerusalem give voice;
+the shepherds' pastures mourn, and Carmel's crown
+shall wither. Bethel's people had no choice
+but hear a Judahite run Israel down.
+
+## For Three Transgressions, and for Four
+@ 762 · DAM, PHI, PHO, EDO, AMM, MOA, JUD, DAMASCUS, GAZA, TYRE, BOZRAH, RABBAH, KIRHARESETH, DG, GE, TE, AG, ME · c. 762 · levant
+
+^ Amos 1:3-5
+He opened on the neighbors, ring by ring,
+each with the same refrain: for three, and four,
+transgressions, fire. Damascus, for the thing
+its sledges did on Gilead's threshing-floor;
+
+^ Amos 1:6-12
+and Gaza, for its raiding, and the trade
+that sold whole villages to Edom; Tyre,
+for traffic of the same, a pact betrayed;
+and Edom, hunting down its kin. Then fire
+
+^ Amos 1:13-2:3
+on Ammon, for the women, big with child,
+ripped open, so its border might advance;
+on Moab, for a king's bones burned, defiled
+to lime. Each was a neighbor, and a chance
+
+^ Amos 2:4-5
+for Bethel to applaud. Then Judah, fire
+for spurning law: the prophet's own, the south.
+That made the seven; and the hearers' ire
+was spent before the eighth came from his mouth.
+
+## For Three Transgressions of Israel
+@ 762 · ISR, SAMARIA, BETHEL · c. 762 · levant
+
+^ Amos 2:6-7
+The eighth was Israel: for they sold the just
+for silver, and the needy for a pair
+of sandals; trod the poor man's head to dust;
+and by each altar, on the clothes laid there
+
+^ Amos 2:8; Exod 22:26-27
+in pledge, lay down, and in their god's house drank
+the wine of fines. A cloak, the law had said,
+in pledge goes back at sundown: and the flank
+of Bethel's altar made of it a bed.
+
+^ Amos 2:13-16
+"I'm pressed beneath you, as a cart is pressed
+that's full of sheaves." The swift would not get clear,
+nor archer stand, nor horseman; and the best
+of soldiers, stripped and naked, flee in fear.
+
+## At Ease in Zion
+@ 760 · SAMARIA, ISR, CALNEH, HAMATH, GATH, LODEBAR, KARNAIM · c. 760 · north
+
+^ Amos 4:1
+"Hear this, you cows of Bashan," so he hailed
+the ladies of Samaria, who would grind
+the needy down, and call, when their wine failed,
+"Bring, let us drink," to husbands, who, reclined
+
+^ Amos 6:4-7
+on beds of ivory, eat lamb and veal,
+make songs, like David's, to the harp, drink wine
+by bowlfuls, use the finest oils, but feel
+no grief for Joseph's ruin. First in line
+
+^ Amos 6:1-2
+for exile. "Cross to Calneh; make your way
+to Hamath, called the great; go down to Gath;
+is their land wider?" Fifty years, and they
+were Asshur's, and the next lay in its path.
+
+^ Amos 6:13
+He punned upon their winnings in the east:
+they cheered for Lo-debar, which says "a Nought,"
+and Karnaim, the "Horns": the bull, at least,
+had grown them by its own strength, so it thought.
+
+## Seek Me, and Live
+@ 760 · BETHEL, GILGAL, BEERSHEBA, ISR, JUD · c. 760 · levant
+
+^ Amos 5:4-5; Amos 4:4-5
+"Seek me and live": not Bethel, where the calf
+of Jeroboam stood; not Gilgal's ring
+of stones; nor yet go down, on Judah's half,
+Beersheba's road. They kept the feasts, would bring
+
+^ Amos 5:21-24
+their tithes, and boast of freewill gifts. And he:
+"I hate, despise your feast days; nor will stand
+your noise of songs; your viols, let them be;
+let judgment roll like waters down the land,
+
+^ Amos 5:18-19
+and righteousness like an unfailing stream."
+The Lord's day that you long for? Dark, not light:
+you flee the lion, meet the bear; you seem
+safe home, lean on the wall: the serpent's bite.
+
+## Beyond Damascus
+@ 760 · ISR, DAMASCUS, ASY, EXILE? · c. 760 · east
+
+^ Amos 5:27
+He never named Assyria. "I'll lead
+you captive past Damascus," was the most
+he said, as from the Lord: no name, no deed,
+no king; a road; the Lord whose name is Hosts.
+
+## Amaziah
+@ 760 · BETHEL, TEKOA, ISR, JUD · c. 760 · levant
+
+^ Amos 7:7-8; Amos 8:1-2
+He saw a plumb line held against a wall,
+and then a basket of ripe summer fruit,
+qayits: for qets, the end, was come for all
+of Israel. Bethel's priest now brought his suit
+
+^ Amos 7:10-13
+to Jeroboam: "Amos has conspired
+against you; and the land can't bear his words."
+To Amos: "Seer, go home to Judah; hired,
+eat bread and prophesy there." "I kept herds,"
+
+^ Amos 7:14-15
+said Amos, "and dressed sycomores. I was
+no prophet, nor a prophet's son. The Lord
+took me behind the flock." And then, because
+the priest had silenced him, he gave his word:
+
+^ Amos 7:16-17
+"Your wife shall play the harlot in the town;
+your sons and daughters fall; your fields be spanned
+and parted; you, on unclean soil, laid down;
+and Israel go captive from its land."
+
+## The Earthquake
+@ 760 · HAZOR, GEZER, ISR, JUD · c. 760 · levant
+
+^ Amos 1:1; Zech 14:5
+The earth shook two years after. Hazor's walls
+still lean where they were thrown; at Gezer, stone
+lies as it fell. A later seer recalls
+the flight "before the earthquake," as a known
+
+^ Amos 9:1
+mark in the calendar of Judah's past.
+The quake made Amos credible: he'd said
+the posts would shake, the lintels fall. At last
+his words were written down, and kept, and read.
+
+## The Booth of David
+@ 760 · DAVID?, ISR, JUD, EDO · — · north
+
+^ Amos 9:11-12
+The book ends otherwise: in lines, perhaps,
+set down when David's house had fallen too.
+"I'll raise his fallen booth, and close its gaps,"
+and Edom's remnant would be Israel's due;
+
+^ Amos 9:13-15
+the plowman overtake the reaper; vines
+drip from the mountains; and the planted root,
+no more pulled up. The map, in these last lines,
+is David's, not on lease, but absolute.
+
+# Hosea
+
+## Gomer
+@ 755 · ISR, SAMARIA, JEZREEL · c. 755 · levant
+
+^ Hos 1:2-3
+Within that reign a northerner was bid,
+"Go take a wife of whoredoms; for the land
+has gone a-whoring from the Lord." He did:
+took Gomer; and their children's names would stand
+
+^ Hos 1:4-9
+as verdicts: Jezreel, first, a son: the slaughter
+at Jezreel lay on Jehu's house, unpaid;
+Lo-ruhamah, Unpitied, next, a daughter;
+Lo-ammi, last, Not Mine: the bond unmade.
+
+^ 2 Kgs 15:8-12
+The first was called. When Jeroboam died,
+his son reigned half a year; in public view
+one Shallum struck him down; and Jehu's side,
+the four reigns it was promised run, was through.
+
+^ Hos 2:8
+The marriage was the covenant; the wife,
+the land, which thanked its Baals for wool and bread,
+not knowing whence her corn and wine, her life,
+her silver came, which went to Baal instead.
+
+## Four Kings
+@ 745 · ISR, SAMARIA, TIRZAH, ASY · 752–732 · north
+
+^ 2 Kgs 15:13-20
+Then Shallum reigned a month; and Menahem
+came up from Tirzah, slew him, and was king;
+and when Pul came, the rich men paid: from them,
+at fifty shekels each, the reckoning
+
+^ 2 Kgs 15:23-30
+came to a thousand talents: by that sum,
+some sixty thousand men of means. His heir
+reigned two years; Pekah killed him. "Kings have come
+and gone," Hosea said, "and I not there;
+
+^ Hos 8:4; Hos 7:7-9
+they set up kings, but not by me." Four kings
+were murdered in two decades. Ephraim,
+he said, was bread unturned, which baking brings
+out burnt and raw; and grey, unknown to him.
+
+## A Silly Dove
+@ 738 · ISR, EGY, ASY, BETHEL, CALF? · c. 740–730 · east
+
+^ Hos 7:11-12; Hos 12:1
+A silly dove is Ephraim, he said:
+it calls to Egypt, flies to Asshur, swears
+to Asshur, and ships oil to Egypt. Fed
+by neither; and the Lord would spread his snares.
+
+^ Hos 8:7; Hos 5:13
+They sowed the wind; the whirlwind they would reap.
+The north fell sick, sent Asshur for a cure,
+to Jareb, the contentious king, to keep
+it well; who took the fee, and left it poor.
+
+^ Hos 10:5-6; Hos 13:3
+The House of God, at Bethel, he would call
+Beth-aven, House of Nothing; and its calf,
+he said, would go to Jareb, gift and all,
+by cart to Asshur, borne off like the chaff.
+
+## Rezin and Pekah
+@ 734 · DAM, ISR, JUD, JERUSALEM, GIBEAH, RAMAH, BETHEL, SAMARIA, SYROEPH · 735–733 · judah
+
+^ 2 Kgs 16:5; Isa 7:1-6
+Then Pekah made a league with Rezin: both
+would stand against Assyria; and when
+young Ahaz in Jerusalem was loath
+to join, they marched on him, with all their men,
+
+^ 2 Kgs 16:7-8
+and laid him siege. And Ahaz sent the king
+of Asshur silver from the Lord's own house:
+"I am thy servant and thy son." The thing
+was done: a new lord taken, like a spouse.
+
+^ Hos 5:8-10
+"The horn in Gibeah!" Hosea cried;
+"In Ramah, trumpet!" Judah, in return,
+pushed north, it seems, on Benjamin's hillside:
+its princes, movers of the bound, who earn
+
+^ Deut 27:17; Deut 19:14
+the law's own curse: "who moves his neighbor's mark."
+So both the kingdoms shifted lines by force,
+while Asshur, overhead, drew in the dark
+the line that both would follow, in due course.
+
+## Tiglath-pileser
+@ 732 · DAM, ISR, ASY, AMM, MOA, EDO, JUD, PHI, PHO, MEGIDDO, DOR, KARNAIM, TP734, TP732 · 734–732 · north
+
+^ 2 Kgs 15:29; 2 Kgs 16:9
+Tiglath-pileser, since his coup, had turned
+Assyria's raids to conquest: what he took
+he kept, as provinces; whole peoples learned
+to walk to exile, entered in his book.
+
+^ Amos 1:5; Amos 9:7
+Damascus fell in 'thirty-two; its folk
+went off to Kir, as Amos had foretold,
+back where they came from. Israel took the yoke,
+cut to Samaria's hills; the rest, enrolled
+
+as Asshur's provinces. The Ammonite,
+the Moabite, the Edomite, the king
+of Judah, Gaza, Tyre, bowed to his might,
+paid tribute: Amos' ring was Asshur's ring.
+
+## Samaria
+@ 720 · ISR, SAMARIA, BETHEL, GOZAN, HALAH, EXILE, SETTLE · 724–720 · east
+
+^ 2 Kgs 17:3-6
+Hoshea last of all sent south, and quit
+the tribute. Shalmaneser came, and held
+Samaria three years under siege. Then it
+fell. Sargon's annals count those he compelled
+
+to march: some twenty-seven thousand, sent
+to Halah, to the Habor, Gozan's stream,
+and Media's towns; and in their stead there went
+Cuthah's and Hamath's men, by Asshur's scheme.
+
+^ Hos 10:7; 2 Kgs 17:4
+"Samaria's king," Hosea said, "is foam
+upon the water, cut off." So he went:
+seized, bound, in prison, without fight or tomb,
+his end unknown, his kingdom's credit spent.
+
+^ 2 Kgs 17:24-28
+The north did not come back. Its tribes were lost,
+not off the map, but into it. The land
+was let to other tenants, at the cost
+of lions, till, by Asshur's own command,
+
+an exiled priest of Israel's was sent back
+to Bethel, there to teach them how to pray
+the land's own God. So Bethel, in the wrack,
+kept its king's chapel, now on Asshur's pay.
+
+## A Door of Hope
+@ 720 · ACHOR, JERICHO, ISR? · — · levant
+
+^ Hos 11:1-4; Hos 11:8
+The husband would not let her go: "How shall
+I give thee up, O Ephraim?" he said;
+"I called my son from Egypt; taught him all
+his walking; took him by the arms; and led
+
+^ Hos 2:14-15
+with cords of love; my heart is turned in me."
+The wife he'd lure into the wilderness,
+and speak there to her heart, and give, to be
+a door of hope, the valley of Distress.
+
+^ Josh 7:24-26; Hos 2:23; Hos 14:9
+That Achor lay near Jericho, the gate
+where Joshua came in: the land let out
+again, by the old door; and, soon or late,
+"Not mine" be "mine." The wise will work it out.
+
+# Micah
+
+## Moresheth
+@ 730 · MORESHETH, JUD, SAMARIA, JERUSALEM · c. 735–700 · levant
+
+^ Mic 1:1; Jer 26:18
+In Moresheth, where Judah's foothills fall
+away toward Philistia, a man,
+Micah, a countryman, who saw it all
+from down below the hills; and he began
+
+^ Mic 1:5
+with capitals: the sin of Jacob, what
+was it? Samaria. And Judah's shrine
+of sin? Jerusalem. The cities, not
+the country, were the rot. This was his line:
+
+^ Mic 1:6
+"I'll make Samaria a heap, a plot
+for vineyards; pour her stones into the vale,
+uncover her foundations." It was not
+long coming: three years' siege, to no avail.
+
+## They Covet Fields
+@ 730 · JUD, JERUSALEM · c. 730 · judah
+
+^ Mic 2:1-2
+His charge was land. They lay in bed to plan,
+and in the morning, since they could, they did:
+they coveted a field, and took it; man
+and house and heritage went to the bid.
+
+^ Mic 2:5; Josh 18:10
+The sentence matched: when land, by lot, at last
+should be shared out again by cord and line,
+they'd have no one among the Lord's to cast
+the cord for them: no portion. That's the fine.
+
+^ Mic 3:1-3; Mic 3:11
+The rulers, he said, flayed the people, broke
+their bones, and chopped them for the pot like meat;
+the judges judged for bribes; the prophets spoke
+for hire, and called Jerusalem God's seat.
+
+## The Towns of the Shephelah
+@ 701 · JUD, SHEPHELAH, LACHISH, MORESHETH, MARESHAH, ADULLAM, GATH, JERUSALEM, SENN701 · 701 · judah
+
+^ Mic 1:10-15
+He mourned his hill-towns, punning, one by one:
+"Declare it not in Gath"; in Dust-house, "Roll
+in dust"; at Lachish ("Steeds"), "Yoke up, and run";
+and Moresheth, his home, a parting dole.
+
+^ 2 Kgs 18:13-16
+Sennacherib wrote down just what he took:
+some forty-six walled towns of Judah's; penned
+the king up like a caged bird; and the look
+of Lachish under siege, from end to end,
+
+he carved along his palace walls: the ramp,
+the rams, the slingers, and the staked; the trains
+of exiles walking off, with carts; the camp.
+In London hang the slabs; the mound remains.
+
+## The King of Ethiopia
+@ 701 · KUS, EGY, NAPATA, MEMPHIS, THEBES, ELTEKEH, JERUSALEM, TIRHAKAH · 701 · nile
+
+^ 2 Kgs 18:21; Isa 20:5
+What Hezekiah leaned on was a reed,
+said Asshur's envoy: Egypt. And its crown
+was Cush's then: for Pharaohs of the seed
+of Napata had brought the whole Nile down
+
+^ Isa 18:1-2; 2 Kgs 19:9
+beneath one rule, from "past the rivers" (so
+Isaiah) to the sea. Their host came out,
+Tirhakah, Kings says, leading; and the blow
+fell on the plain at Eltekeh: a rout,
+
+^ Nah 3:8-9
+Sennacherib records. The reed had bent,
+as warned. But Cush held Egypt, even so,
+for forty years, till Asshur's army went
+upriver, and to Thebes: the fall of No.
+
+## Zion Plowed
+@ 701 · JERUSALEM, JUD, LACHISH, LACHJER · 701 · judah
+
+^ Mic 3:11-12
+"Is not the Lord among us, and our shield?"
+the city said. He answered, where it stood:
+"For your sake Zion shall be plowed, a field,
+Jerusalem in heaps; its hill, a wood."
+
+^ 2 Kgs 18:14-16; 2 Kgs 19:35-36
+It did not happen. Hezekiah prayed,
+and paid; and Asshur's army went its way.
+A hundred years on, Jeremiah, made
+to answer for the same words, heard men say:
+
+^ Jer 26:18-19
+"Micah said this, in Hezekiah's day.
+Did Hezekiah kill him? Did he not
+fear God, and God repent of it?" And they
+let Jeremiah go. Then Zion's lot
+
+^ 2 Kgs 25:8-10
+came round in 'eighty-seven, Babylon's:
+the stay ran out. Repentance had deferred,
+not voided, the decree; and Zion's stones
+were plowed at last, exactly to the word.
+
+## Swords into Plowshares
+@ 701 · JERUSALEM, N_EGY?, N_ASY?, N_BAB?, N_TYR?, N_EDO?, N_ARB? · — · east
+
+^ Mic 4:1-2; Isa 2:2-3
+The next verse turns it round: the hill that's plowed
+stands over every hill, and nations flow
+uphill to it, like rivers, in a crowd,
+for out of Zion shall the teaching go.
+
+^ Mic 4:3-4; Isa 2:4
+He'll judge among the peoples; they will beat
+their swords to plowshares, pruning-hooks their spears,
+learn war no more; and each man take his seat
+beneath his vine and fig tree, free of fears,
+
+with none to make afraid: what leases call
+quiet enjoyment, owed to those who pay.
+Isaiah has the same lines, nearly all,
+word for word; whose they were, no one can say.
+
+## Bethlehem Ephratah
+@ 701 · BETHLEHEM, JERUSALEM, JUD · — · judah
+
+^ Mic 5:2
+"O Bethlehem Ephratah, though thou be
+too little to be numbered, as a clan,
+of Judah's thousands, yet shall come from thee
+a ruler from of old; and this same man
+
+^ Mic 5:5; Matt 2:4-6
+shall be the peace, when Asshur comes." He chose
+the village over David's capital,
+a countryman again. Then Matthew: those
+who sought the child were sent there, after all.
+
+## The Lord's Controversy
+@ 701 · SHITTIM, GILGAL, CROSSING, JUD · — · levant
+
+^ Mic 6:1-2
+And then the lawsuit. Hear, you hills, the case
+the Lord has with his people; you, the deep
+foundations of the earth, sit in your place
+as witnesses. "What have I done? I keep
+
+^ Mic 6:3-5
+on asking: Wherein have I wearied you?
+Bear witness. Out of Egypt I redeemed
+you, gave you Moses, Miriam, brought you through
+from Shittim into Gilgal." Then, it seemed,
+
+^ Mic 6:6-7
+the people tried to settle out of court:
+a thousand rams? ten thousand streams of oil?
+my firstborn for my sin? The answer, short,
+and binding on whoever holds the soil:
+
+^ Mic 6:8
+He hath shown thee, O man, what's good: and what
+the Lord requires of thee, but justly do,
+love mercy, and walk humbly with thy God.
+That is the rent; and that is all that's due.
+
+## Who Is a God like unto Thee
+@ 701 · GILEAD?, ISR, JUD · — · north
+
+^ Mic 7:18-19
+His name had asked it: Who is like the Lord?
+The book's end asks again: what God, like thee,
+who pardons, keeps not anger, nor has stored
+our sins, but casts them in the deepest sea?
+
+^ Mic 7:14
+"In Bashan let them feed, and Gilead,
+as in the days of old," he prayed: the ground
+Tiglath-pileser took. But Jacob had
+the oath to Abraham, by which it's bound.
+
+^ Mic 7:20
+"Thou wilt perform to Jacob truth, and show
+the mercy sworn to Abraham." Both stand,
+the oath, the lease, one map. Which one would go
+the distance, Babylon would test firsthand.
+
+# Nahum
+
+## No-Amon
+@ 663 · ASY, EGY, THEBES, NINEVEH, MEMPHIS, KUS, ASHURB · 671–663 · east
+
+^ 2 Kgs 19:36-37
+Sennacherib, at home, at prayer, was slain
+by his own sons; and Esarhaddon reigned,
+and marched on Egypt, and in one campaign
+took Memphis, while Taharqa fled; and gained
+
+^ Nah 3:8
+the widest map that Asshur ever drew,
+from Nile to Elam; and his son went on,
+in 'sixty-three, sailed up the Nile, and through
+to hundred-gated Thebes; and Thebes was gone.
+
+## The Burden of Nineveh
+@ 650 · NINEVEH, ASY, JUD, JERUSALEM · c. 660–630 · east
+
+^ Nah 1:1
+Of Nahum we know only his town's name,
+not where his Elkosh was; but in his day
+the empire stood at noon, and, all the same,
+he wrote its burden: it would pass away.
+
+^ Nah 1:2-3; Jonah 4:2
+He took the creed that Jonah took: the Lord
+is slow to anger; but read on, past where
+Jonah left off: "and will not," word for word,
+"at all acquit the wicked." Each half there
+
+^ Exod 34:6-7
+stands side by side in Exodus; the pair
+of books on Nineveh divide the creed
+between them: mercy Jonah could not bear,
+and wrath, by which the nations would be freed.
+
+^ Nah 1:13-15; Isa 52:7
+And on the mountains, look: a runner's feet
+that bring good tidings. "Judah, keep thy feasts;
+the wicked shall not pass through thee": complete
+release; the yoke is snapped, the tribute ceased.
+
+## The Gates of the Rivers
+@ 612 · NINEVEH, ASHUR, ASY, BAB, MED, MEDES612, BAB612 · 614–612 · east
+
+It came. The king who had sacked Thebes was dead,
+his heirs at odds, and Babylon away;
+the Medes came down out of the hills, and spread
+to Ashur, and they sacked it; and the day
+
+came round for Nineveh. In 'twelve, the two,
+the Mede and Babylonian, laid siege;
+three months; and in the month of Ab, broke through,
+and made a mound of it; so died its liege.
+
+^ Nah 2:3-8
+As he had seen it: shields made red; the street
+alive with chariots that run like light;
+the river gates thrown open, and the seat
+of kings dissolved; and "Stand! Stand!" and the flight.
+
+The spade has found the Halzi gate, bricked in
+in haste, and in it bodies where they fell,
+with arrowheads among the bones within;
+and nothing else of the last king to tell.
+
+## Upon Whom
+@ 612 · NINEVEH, THEBES, ASY · 612 · east
+
+^ Nah 3:1-3
+"Woe to the bloody city, full of lies":
+the crack of whips, the rattling wheel, the horse
+at gallop, and the bounding car; then rise
+bright sword and glittering spear; and corpse on corpse.
+
+^ Nah 3:8-10
+"Art thou more than populous No?" he said,
+naming the Thebes that Asshur had laid low,
+whose wall the Nile was; and her great men, led
+in chains, with lots cast for them. Now, the blow
+
+^ Nah 3:19; Jonah 4:11
+came home. "There is no healing for thy wound;
+all clap their hands who hear; on whom has not
+thy evil passed, and passed?" A question, tuned
+to Jonah's: neither book will cut the knot.
+
+Two hundred years went by. Then Xenophon,
+marching his Greeks home, passed a city's bones
+beside the Tigris, vast, and walked straight on.
+His guides said Medes'. None knew whose were the stones.
+
+# Zephaniah
+
+## Of Hezekiah's Line
+@ 630 · JUD, JERUSALEM · c. 640–630 · judah
+
+^ Zeph 1:1; 2 Kgs 21:18, 24
+Back twenty years, before that reckoning,
+in young Josiah's reign: a royal seer,
+four fathers down from Hezekiah, king,
+it's likely; and his opening's severe:
+
+^ Zeph 1:2-3; Gen 1:20-26
+man first, then beast; the birds; and then the fish:
+Creation's days run backward, six to five,
+struck off the land, as by one word, one wish,
+and nothing on the face of it alive.
+
+^ Zeph 1:4-5; 2 Kgs 21:1-5
+Manasseh's fifty-five years left behind
+Baal's remnant; and the stargazers, who bowed
+on rooftops to the stars; and then the kind
+that swore by both: the Lord, and Milcom, vowed.
+
+## Dies Irae
+@ 630 · JERUSALEM, JUD · c. 630 · judah
+
+^ Zeph 1:7
+"Hush at the presence of the Lord," he said.
+"The day is near; the sacrifice is laid;
+the guests are bidden." Judah was the spread,
+and lamps would search the city, every shade,
+
+^ Zeph 1:12
+for men grown thick, like wine left on its lees,
+who said the Lord does neither good nor ill:
+an absentee, who neither comes nor sees,
+their landlord, as they thought. He's coming still.
+
+^ Zeph 1:14-16
+The great day of the Lord is near, and fast:
+a day of wrath, a day of wasteness, gloom,
+of clouds and thickest darkness, and the blast
+of trumpets on the towers, and the doom.
+
+^ Amos 5:18-20
+It was the day of Amos, dark, not light,
+grown louder; Christendom would not forget:
+its rhyme, as Dies irae, served the rite
+of requiem, which Mozart died to set.
+
+## Gaza Shall Be Forsaken
+@ 630 · PHI, MOA, AMM, KUS, ASY, NINEVEH, GAZA, ASHKELON, ASHDOD, EKRON · c. 630 · east
+
+^ Zeph 2:4-6
+He turned the compass. West: the Philistine,
+in puns: forsaken Gaza; Ashkelon
+and Ashdod driven out at noon; the line
+of Ekron rooted; and the coast passed on
+
+^ Zeph 2:7-12
+to Judah's remnant, for its flocks to graze.
+Then east, to Moab, Ammon: they'd be made
+like Sodom, salt pits, nettles, all their days;
+and south: the Cushites, slain by his own blade.
+
+^ Zeph 2:13-14
+And north, to Asshur; Nineveh made dry
+as wilderness, where flocks lie down; the owl
+and bittern in her lintels; passersby
+would hiss and wag the hand, where wild beasts prowl.
+
+^ Zeph 2:15
+"I am, and there is none but me," she said.
+In eighteen years, the joyful town was torn
+down to its lintels, and her people fled,
+and owls and bitterns lodged there, as was sworn.
+
+## Beyond the Rivers of Ethiopia
+@ 630 · KUS, NAPATA, MEROE, SYENE, THEBES, JERUSALEM, SUPPLIANTS? · c. 630 · nile
+
+^ Zeph 1:1; Zeph 2:12
+His father's name was Cushi, "the Cushite":
+no more is known. The south point of his round
+was Cush: thrown out of Egypt in the fight
+for Thebes, but still a kingdom, on its ground,
+
+^ Zeph 3:9-10; Isa 18:1
+the Nile's great bend; and past it, where the Blue
+and White Nile join, and the Atbara: there,
+"beyond the rivers of Ethiopia," too
+(Isaiah's phrase), he saw a people bear
+
+^ Zeph 3:10; Acts 8:27-39; Isa 56:3-5
+an offering north: "my suppliants," his own
+dispersed, with lips made pure, to serve as one.
+In Acts, a eunuch from the Cushite throne
+comes up to worship, and goes home a son.
+
+## The Book in the Temple
+@ 622 · JUD, JERUSALEM, BETHEL, SAMARIA · 622 · levant
+
+^ 2 Kgs 22:8-14
+Josiah's eighteenth year: in the repair,
+the priest Hilkiah found a book of law;
+the scribe read it; the king tore, in despair,
+his clothes, and asked of Huldah; and in awe
+
+^ 2 Kgs 23:1-10
+he read it to the people, and they swore
+the covenant again. Then came the purge:
+Baal's vessels burned in Kidron; Topheth's floor
+defiled, where children burned; and, at the verge
+
+^ 2 Kgs 23:15-16; 1 Kgs 13:2
+of Israel, he came to Bethel, broke
+the altar Jeroboam built, and burned
+upon it dead men's bones, and made it smoke:
+a word three hundred years before, adjourned.
+
+^ Amos 7:13; Hos 10:5; 2 Kgs 17:28
+So ended Bethel, Amaziah's shrine,
+Beth-aven, House of Nothing, which was brought
+to serve on Asshur's payroll; and, in fine,
+by Judah's hand, as both had taught, to nought.
+
+## Megiddo
+@ 609 · MEGIDDO, JUD, EGY, HARRAN, ASY, NECHO609 · 609 · north
+
+^ 2 Kgs 23:29-30; 2 Chr 35:20-24
+Then Necho came from Egypt, marching north
+to help the last of Asshur make a stand;
+Josiah, who would bar the way, went forth,
+and at Megiddo fell by archers' hand.
+
+^ 2 Chr 35:25; Rev 16:16
+They drove him home to die; the mourners sang
+laments "unto this day." The hill would gain
+a later fame: Megiddo's name would hang
+upon the last fight: Armageddon's plain.
+
+^ Zeph 3:14-17
+His book ends singing, as the reign did not:
+"He will rejoice with singing over thee,
+and rest in love." The king's hope had been shot
+with him; the song was for a day to be.
+
+# Habakkuk
+
+## How Long
+@ 605 · JUD, JERUSALEM · c. 608–604 · judah
+
+^ Hab 1:2-4
+Habakkuk turned the office round: he brought
+the case to God, not people: "Lord, how long
+shall I cry out, unheard? The law's for naught,
+and judgment never goes forth; right is wrong."
+
+^ Jer 22:13-17; Jer 36:22-23
+Jehoiakim was king, by Egypt's choice,
+who built a cedar house with unpaid hands,
+and, as they read him Jeremiah's voice,
+cut three leaves at a time to feed the brands.
+
+## The Chaldeans
+@ 605 · BAB, EGY, CARCHEMISH, HAMATH, JUD, ASHKELON, CARCH605 · 605 · east
+
+^ Hab 1:5-6
+The answer was a worse thing: "Watch, and see
+a work in your days, past belief when told:
+I raise up the Chaldean: it is he,
+that bitter, hasty nation, fierce and bold.
+
+^ Hab 1:8-10
+Their horses swifter than the leopard, more
+fierce than the evening wolf; they fly to eat
+as eagles; laugh at strongholds; and they pour
+dust in a heap, and take them." They'd repeat
+
+^ Jer 46:2; 2 Kgs 24:7
+at Lachish, Asshur's work. But first, in 'five,
+their prince broke Necho; Carchemish, the field;
+and chased him south past Hamath, scarce alive;
+and Egypt, to its border, had to yield.
+
+^ 2 Kgs 24:1; Zeph 2:4
+His father died that summer. Back he raced
+across the desert, to be crowned; next year,
+Jehoiakim bowed; Ashkelon, laid waste,
+was Zephaniah's "desolation," here.
+
+## The Watchtower
+@ 605 · JERUSALEM, JUD · c. 605 · judah
+
+^ Hab 1:13-15
+That made it worse, and he said so: "Thine eyes
+are purer than to look on wrong; then why
+keep still while bad men make the just their prize?
+They net men like the fish, and deify
+
+^ Hab 1:16; Hab 2:1-2
+their net, with incense." Then he climbed the stair
+up to the watch, to see what he'd be told.
+"Write down the vision, plain on tablets, where
+who runs may read. And though it tarry, hold
+
+^ Hab 2:3-4; Rom 1:17; Gal 3:11
+and wait for it: it will not tarry long.
+The proud man's soul is lifted up, not right;
+the just shall live by faith." Three words so strong
+that Paul would build on them, and Luther fight.
+
+## The Stone Shall Cry Out
+@ 597 · BAB, JUD, JERUSALEM, BABYLON, EXILE597 · 597 · east
+
+^ Hab 2:6-10
+Five woes for Babylon: on him who heaps
+what is not his, and loads himself with debt,
+whose creditors will rise, and bite; who keeps
+his nest on high; who builds with blood; and yet
+
+^ Hab 2:11; Hab 2:14; Hab 2:20
+the stone cries from the wall; the beam replies.
+The earth shall know his glory, as the sea
+is filled with water; and, before all eyes,
+the Lord is in his temple. Hush; let be.
+
+^ 2 Kgs 24:6-12
+Jehoiakim rebelled and died. His son
+reigned three months and gave up; a scribe set down,
+in Babylon, the day: the second one
+of Adar, 'ninety-seven. From the town
+
+^ 2 Kgs 24:14-17; Ezek 1:1-3
+went king and queen and court, ten thousand men,
+the craftsmen and the smiths; a priest as well,
+Ezekiel by name. The poor stayed; then
+his uncle, Zedekiah, ruled the shell.
+
+## Although the Fig Tree
+@ 597 · TEMAN, PARAN, EDO, JUD, TEMANR?, PARANR? · — · levant
+
+^ Hab 3:3-6
+The book ends in a psalm. From Edom's side,
+from Teman, from mount Paran, came the Lord;
+his glory filled the heavens, far and wide;
+the mountains scattered, and the hills adored.
+
+^ Hab 3:16-17
+Then, trembling to the bone, he said: "Although
+the fig tree shall not blossom, nor the vine
+bear fruit; though olives fail, the fields not grow
+their bread; no flock in fold, no stall of kine,
+
+^ Hab 3:18; Mic 4:4
+yet I will joy in God my saving." So
+the vine and fig tree Micah promised, set
+for every man to sit beneath, could go:
+he'd sing on, with the harvest owing yet.
+
+^ Hab 3:19
+"The Lord God is my strength; he'll make my feet
+like hinds' feet, and he'll have me walk upon
+my high places." Then comes a note, discreet:
+"To the chief singer, on my strings"; and gone.
+
+# Obadiah
+
+## The Day of Jerusalem
+@ 586 · JERUSALEM, JUD, LACHISH, AZEKAH, JERICHO, RIBLAH, ZEDFLIGHT · 588–586 · judah
+
+^ 2 Kgs 25:1; Ezek 17:15; Jer 34:7
+King Zedekiah, trusting Egypt, broke
+his oath to Babylon; in 'eighty-eight
+the siege came. From the hills, an outpost spoke
+in ink on sherds: "For Lachish's fires we wait;
+
+^ 2 Kgs 25:3-5
+Azekah we can't see." Then famine; then
+the wall breached; and the king fled, by the gate
+between two walls, by night, with all his men,
+toward Jordan; but the king, who ran too late,
+
+^ 2 Kgs 25:6-10; Mic 3:12
+was caught near Jericho, was bound, and brought
+to Riblah, saw his sons killed; then his eyes
+were put out. Then the Temple, burned to naught;
+the walls thrown down; and Micah's field likewise.
+
+## Esau
+@ 586 · EDO, H_EDO, JUD, BOZRAH, JERUSALEM · c. 586 · levant
+
+^ Obad 1:10-14
+And Edom, Jacob's brother, stood aside
+that day, and looked, and gloated; then went in
+for plunder; at the crossways, as they tried
+to flee, he cut them off, and sold his kin.
+
+^ Ps 137:7; Gen 25:22-23
+The exiles by the rivers, where they wept,
+remembered "Rase it, rase it, to the ground,"
+said Edom on that day: a grudge long kept,
+old as the twins; and Amos, too, had found
+
+^ Amos 1:11; Obad 1:15
+him hunting down his brother with the sword.
+The Lord's day comes: "As thou hast done, be done
+to thee; thy deed come home, thine own reward."
+The day of Amos turned on everyone.
+
+## The Clefts of the Rock
+@ 586 · EDO, BOZRAH, SELA, TEMAN · c. 586 · levant
+
+^ Obad 1:3-4; Jer 49:16
+Up in the clefts of rock lived Edom, proud,
+and said, "Who'll bring me down?" And he: "Although
+thou nest among the stars, above the cloud,
+I'll bring thee down from there." The same words show
+
+^ Obad 1:8-9; Jer 49:7-16
+in Jeremiah too, or nearly all,
+like Micah's in Isaiah: whose? none knows.
+And Teman, famed for wisdom, was to fall
+in time, when Nabonidus, marching, chose
+
+his likeness for an Edom cliff; it stands.
+Then Arabs held the rock; and Edom went
+west into Judah: Idumea's lands;
+and Herod was of Esau's own descent,
+
+^ Mic 5:2; Matt 2:13-16
+the king who, told what Micah said, sent men
+to Bethlehem, and killed the children there:
+the brothers' quarrel, playing out again,
+and missed the child it sought, the hidden heir.
+
+## Saviours on Mount Zion
+@ 586 · OBAD?, ZAREPHATH, JUD, EDO, JERUSALEM · — · levant
+
+^ Obad 1:17-18
+But on Mount Zion there would be escape,
+and holiness; the house of Jacob, fire,
+and Joseph's, flame; and Esau, straw; the shape
+of land redrawn, and handed back entire:
+
+^ Obad 1:19-20
+the south would hold Mount Esau; the low plain,
+the Philistines; the hills of Ephraim;
+and Benjamin take Gilead again;
+and exiles, Canaan, Zarephath's far rim.
+
+^ Obad 1:20-21
+Those in Sepharad (Sardis, though the name
+went west and came to mean, in Hebrew, Spain)
+would hold the Negev's towns: so runs the claim;
+and saviours stand on Zion, to arraign
+
+^ Obad 1:21; Lev 25:23
+Mount Esau; and the kingdom be the Lord's.
+The shortest of the Twelve, a single page,
+comes back to where the lease began: the words
+"the land is mine," still standing, age on age.
+
+# Haggai
+
+## Cyrus
+@ 539 · CYRUS539, OPIS, BABYLON, BABS, PERS, MEDIA, ECBATANA, RETURN538, JERUSALEM, YEH · 539–537 · empire
+
+^ Ezra 1:1
+In 'thirty-nine the Persian, Cyrus, broke
+the Babylonian line at Opis; then
+took Babylon itself without a stroke,
+the Chronicle records. And to the men
+
+^ Ezra 1:2-3; 2 Chr 36:23
+of Judah, this: "The God of heaven bade
+me build his house; whoever is his own,
+let him go up." The Hebrew canon made
+those words its last. Of gentile kings, alone
+
+^ Isa 44:28; Isa 45:1; Ezra 1:7-11
+this one Isaiah's scroll had called the Lord's
+anointed, and his shepherd. And he sent
+the vessels back; and Ezra's list records
+the households, and the town to which each went:
+
+^ Ezra 2:64; Ezra 3:10-13
+some forty thousand. Then the base was laid;
+the old men wept, who'd seen the first house stand;
+the young men shouted; and the noise they made
+was one noise, heard afar off through the land.
+
+^ Ezra 4:4-5, 24; Mic 3:12
+The neighbours, spurned when they had asked to share
+the work, hired counsellors to block it; so
+it stopped, and stood for sixteen years; and there
+lay Micah's field, the plowed hill, row on row.
+
+## The Panelled Houses
+@ 520-08 · YEH, JERUSALEM · 520 · judah
+
+^ Hag 1:1-2
+Haggai dates every word down to the day,
+as clerks date writs: Darius' second year,
+sixth month, the first. He had a word to say
+to governor and priest: "This people here
+
+^ Hag 1:2-4
+say that the time's not come, not yet, to build."
+"Is it a time for you yourselves to dwell
+in panelled houses, and this house, as you've willed,
+lie waste?" The tenants had been doing well
+
+^ Hag 1:5-6
+by their own roofs, and let the landlord's go.
+"Consider now your ways: you have sown much
+and brought in little; earned, and watched it flow
+out of a bag with holes." The yield was such
+
+^ Hag 1:9-11; Lev 26:19-20
+as owners take for rent unpaid: "Because
+my house lies waste, and each runs to his own,
+the heavens keep their dew." And by those laws
+the drought was called on everything they'd sown.
+
+^ Hag 1:12-15; Jonah 3:5
+They heard, and in the month took work in hand.
+Of all the Twelve, two only had their word
+obeyed at once: Haggai, in his own land,
+and Jonah, when Nineveh's king had heard.
+
+## I Will Shake
+@ 520-10 · PERS, MEDIA, BABS, BEHISTUN, BABYLON, JERUSALEM, YEH · 520 · empire
+
+^ Hag 2:1-3; Ezra 3:12
+Then, at the feast of booths, a month on: "Who
+is left among you saw this house before
+in its first glory? And how do you view
+it now? As nothing?" Sixty years and more
+
+^ Hag 2:4-5
+had gone, and few were left who'd seen. "Be strong,
+and work," he told them, "for I'm with you." Round
+them, Persia had been shaking; all year long
+Darius fought revolt. On rock is found
+
+^ Hag 2:6
+his boast, in three tongues, high at Behistun:
+"In one year nineteen battles; and I took
+nine kings." Then came the word: "Yet once, and soon,
+a little while, and I will shake"; the book
+
+^ Hag 2:6-7
+runs on, "the heavens and the earth, the sea
+and the dry land; all nations; then shall come
+the desire of all nations" (or, may be,
+"their treasures"); "and I'll fill this house." In sum,
+
+^ Hag 2:8-9; Lev 25:23
+"Mine is the silver, and mine is the gold":
+"the land is mine," said over, now in coin.
+"This latter house shall greater glory hold
+than had the first." Hebrews would later join
+
+^ Heb 12:26-27
+the shaking to an end of shaken things,
+removed, that what's not shaken may remain;
+and Handel's bass, with runs on "shake," still sings
+Haggai and Malachi in one long strain.
+
+## The Signet
+@ 520-12 · YEH, JERUSALEM, BABYLON, EXILE597 · 520 · east
+
+^ Hag 2:10-12
+Then, three months on, he put the priests a case:
+if holy meat, borne in a garment's fold,
+should touch your bread, will holiness take place
+in what it touched? "It will not." And behold,
+
+^ Hag 2:13-14
+if one unclean by a dead body lay
+a hand on these, are they unclean? "They are."
+"So is this people." Holiness won't stray
+by touch; uncleanness will, and travels far.
+
+^ Hag 2:15-19
+"Yet mark this day: there is no seed in store;
+the vine and fig and olive bear no fruit,
+nor pomegranate. From this day, therefore,
+I'll bless you." Then a last word, for the root
+
+^ Hag 2:21-23
+of David, Zerubbabel: "I'll overthrow
+the thrones of kingdoms; I will take thee, and
+will make thee as a signet." Long ago,
+of his grandfather, Jeremiah's hand
+
+^ Jer 22:24; 2 Kgs 24:15; Ezra 6:15
+had written: "Though Coniah were the ring
+upon my right hand, yet I'd pluck thee thence."
+The ring put back. But there would be no king.
+The house was done in 'fifteen; ever since,
+
+^ Matt 1:12-16
+Zerubbabel is heard of nowhere. None
+of the thrones fell. But Matthew, setting down
+the names from Abraham to Mary's son,
+writes him, the ring put back, without a crown.
+
+# Zechariah
+
+## The Myrtles
+@ 519-02 · PERS, MEDIA, BABS, ABR, YEH, JERUSALEM · 520–519 · empire
+
+^ Zech 1:1-4; Neh 12:16
+Two months on, Zechariah, priest, the heir
+of Iddo, back from Babylon, began:
+"Turn back to me. Your fathers, tell me, where
+are they? The prophets, do they live?" Each man
+
+^ Zech 1:5-6
+is dead; "but did my words not overtake
+your fathers?" Both the seer and hearer die;
+the writ survives them both, and does not break:
+it's served on heirs. And in a vision, by
+
+^ Zech 1:7-11
+the myrtles in a hollow, on a red
+horse sat a man; and speckled, red, and white,
+the horses at his back had been, they said,
+through all the earth, and found it, left and right,
+
+^ Zech 1:11-12; Jer 25:11
+sitting at rest: Darius' peace, new-made.
+"How long," the angel asked, "will you not show
+Jerusalem your mercy? You have weighed
+her down in wrath threescore and ten years." So
+
+^ Zech 1:13-17
+came comfortable words: "I'm jealous; sore
+displeased with nations at their ease, who, when
+I was but little angry, helped it more.
+My cities shall spread out with good again."
+
+## The Measuring Line
+@ 519-02 · YEH, JERUSALEM · 519 · judah
+
+^ Zech 2:1-4
+A young man with a measuring line in hand
+went out to take Jerusalem's breadth and length.
+"Run, tell him: she'll be open towns, unplanned
+for walls, for men and cattle. And her strength
+
+^ Zech 2:5-7; Neh 2:17
+will be a wall of fire round about,
+the glory in her midst." (Her walls were made
+by Nehemiah later.) "Ho! Come out,
+O Zion, that with Babel's daughter stayed:
+
+^ Zech 2:8, 12
+who touches you, has touched his eye." And then,
+the one time in the Bible, "holy land":
+the Lord shall have his portion, Judah, when
+he takes his heritage again in hand,
+
+^ Zech 2:12-13; Hab 2:20; Zeph 1:7
+and chooses Salem: so, the owner's claim,
+resumed. "Be silent, all flesh; he is stirred
+from out his holy dwelling." Hush: the same
+as Zephaniah's, Habakkuk's: a third.
+
+## The Accuser
+@ 519-02 · YEH, JERUSALEM · 519 · judah
+
+^ Zech 3:1; Ps 109:6; Job 1:6
+He saw the high priest, Joshua, arraigned
+before the angel, and, upon his right,
+the satan, the Adversary, maintained
+the charge: a title, as in Job, not quite
+
+^ Zech 3:2-5; Amos 4:11
+a name. "The Lord rebuke thee! Is not this
+a brand plucked from the fire?" (So Amos said
+before.) His filthy clothes were stripped; for this,
+they set a fair, clean mitre on his head.
+
+^ Zech 3:4, 8-9; Jer 23:5
+"Thy guilt I've made to pass from thee": the case
+dismissed, a change of raiment given. "Now
+my servant, the Branch, comes"; a stone, whose face
+had seven eyes; "and in one day, I vow,
+
+^ Zech 3:9-10; Mic 4:4
+I'll take away the land's iniquity;
+and every man shall call his neighbour then
+to sit beneath the vine and the fig tree":
+Micah's own words: the land let out again.
+
+## The Plummet
+@ 519-02 · YEH, JERUSALEM · 519 · judah
+
+^ Zech 4:1-3
+He woke, as from a sleep, and saw a stand,
+a lampstand all of gold, a bowl on top,
+seven lamps, seven pipes; and, on each hand,
+an olive tree, to feed it, drop by drop.
+
+^ Zech 4:6-7
+"Not by might, nor by power, but by my spirit,"
+the word to Zerubbabel ran. "And thou,
+great mountain? Thou'rt a plain. And he shall rear it,
+the headstone, to the shout of 'Grace!'" And now:
+
+^ Zech 4:9-10
+"His hands have founded it, and they shall crown
+it too. Who has despised the day of small
+things? They'll rejoice to see the plumb hang down
+from Zerubbabel's hand." Once, by a wall,
+
+^ Amos 7:7-8; Zech 4:14
+in Amos, stood the Lord with a plumb line,
+to measure Israel for its fall. The cord
+that measured once for wrecking, now the sign
+of building, in the prince's hand, restored.
+
+## The Flying Roll
+@ 519-02 · YEH, JERUSALEM, BABYLON, EPHAH? · 519 · east
+
+^ Zech 5:1-3; 1 Kgs 6:3
+He saw a flying scroll, ten cubits wide
+and twenty long, which was the very span
+of Solomon's porch; and it bore, each side,
+a curse: on this, against the thieving man;
+
+^ Zech 5:3-4
+on that, the man who falsely swears. And it
+will enter the thief's house, and lodge, and eat
+the timbers and the stones: a landlord's writ,
+self-served, self-executing, and complete.
+
+^ Zech 5:5-8
+Then out there went an ephah, a grain bin,
+lead-lidded; and the lid rose; and there sat
+a woman: "This is Wickedness." Back in
+they thrust her, and the lead weight shut it flat.
+
+^ Zech 5:9-11
+Two women, wind within their stork-like wings,
+bore off the ephah, hung 'twixt earth and air,
+to Shinar, for a house: as Judah's kings
+were carried, now her sin is carried there.
+
+## The Fasts
+@ 518-12 · BETHEL, JERUSALEM, MIZPAH, YEH, N_EGY?, N_ASY?, N_BAB?, N_TYR?, N_EDO?, N_ARB? · 518 · north
+
+^ Zech 7:1-3; Ezra 2:28
+Two years on, men from Bethel, the old seat
+of Jeroboam's calf, came south to pray
+in Zion, and to ask: "Shall we repeat
+the fast of the fifth month, as to this day,
+
+^ Zech 8:19; 2 Kgs 25:1-9, 25
+these many years?" Four fasts: one for the wall
+besieged, one breached, one for the Temple burned,
+and one for Gedaliah's murder. All
+for seventy years. And this was what they learned:
+
+^ Zech 7:5, 9-10
+"When, seventy years, you fasted, was it, then,
+to me you fasted? Judge true judgments; show
+compassion; and do not oppress again
+the widow, orphan, stranger, poor"; and so
+
+^ Zech 7:10-12; Lev 25:23
+the tenants, strangers by their lease, must spare
+the stranger. Once, their fathers' hearts were stone.
+And now: "Old men and women shall sit there
+in the streets, staff in hand, so old they've grown,
+
+^ Zech 8:4-5, 19-22; Mic 4:2
+and boys and girls at play in every square";
+and the four fasts, for siege and breach and flame
+and Gedaliah, turned to feasts. And there
+"strong nations come to seek him": Micah's claim,
+
+^ Zech 8:23; Amos 5:5
+near word for word; ten men, from every tongue,
+shall take a Jew's skirt: "We will go with you,
+for God is with you." Amos, once, had flung
+"Seek not Bethel"; now Bethel's seeking, too.
+
+## Hadrach
+@ 518 · HADRACHR?, HADRACH, HAMATH, DAMASCUS, TYRE, SIDON, ASHKELON, GAZA, EKRON, ASHDOD, JERUSALEM · undated · north
+
+^ Zech 9:1-2
+From here, the book has neither date nor name:
+it speaks in "burdens." First, on Hadrach's ground,
+Asshur's Hatarikka; then, by the same
+road south, on Hamath and Damascus; round
+
+^ Zech 9:3-4
+to Tyre, which "heaped up silver as the dust,
+and fine gold as the mire," and made her stand
+out in the sea: "He'll smite her power": the thrust
+of Alexander's mole tied her to land
+
+^ Zech 9:5-7
+in 'thirty-two; then Gaza, where "the king
+shall perish": Batis, dragged behind a car.
+And so these chapters, some say, have the ring
+of Alexander's age; some date them far
+
+^ Zech 9:9-10
+earlier still. "Rejoice, O Zion: he,
+thy King, comes just and lowly, on an ass,
+a colt"; he'll speak peace, rule "from sea to sea,"
+and cut the war-bow off. And it would pass
+
+^ Matt 21:1-7; Zech 9:13
+on into Matthew, who, to fill the word,
+brings two beasts, ass and colt, for one to ride.
+And three lines on, "thy sons, O Greece," is heard:
+Judah his bow; and Greece the other side.
+
+## Thirty Pieces
+@ 518 · JERUSALEM, MEGIDDO, YEH · undated · levant
+
+^ Zech 11:4, 7, 10-12
+He kept a flock for slaughter, and in hand
+two staffs: the one named Beauty, one named Bands;
+he broke them, covenant and kinship; and
+he asked his wage, "if ye think good." Their hands
+
+^ Zech 11:12-13; Exod 21:32
+weighed thirty silver pieces: by the law,
+a gored slave's price. "A goodly price," he said,
+"that I was prised at." Cast, where all men saw,
+into the Lord's house, to the potter. Read
+
+^ Matt 27:3-10
+in Matthew, it is Judas' thirty, thrown
+back in the Temple, and the potter's field
+bought with it; though in Matthew they are shown
+as "Jeremy the prophet's." Then, revealed:
+
+^ Zech 12:10-11; 2 Chr 35:24-25; Rev 1:7
+"And they shall look on me whom they have pierced,"
+a mourning, Hadadrimmon's, in the plain
+of Megiddon: Josiah, so rehearsed
+unto this day by singers. And again,
+
+^ Zech 13:2-5; Amos 7:14
+the prophets shall be shamed, and each shall plead,
+"I am no prophet; I'm a husbandman":
+the herdsman's very words, now shame: decreed,
+prophecy closes as it once began.
+
+^ Zech 13:7; Matt 26:30-31, 56
+"Awake, O sword, against my shepherd; smite
+the shepherd," and the sheep be scattered, said
+the Lord; quoted on Olivet, the night
+before the cross; and, as it said, they fled.
+
+## Living Waters
+@ 518 · JERUSALEM, LIVE_E?, LIVE_W?, YEH · undated · judah
+
+^ Zech 14:4-5; Amos 1:1
+"His feet shall stand that day on Olivet,
+and it shall cleave in two, from east to west;
+and you shall flee as from the earthquake," yet
+remembered, of Uzziah's day: the test
+
+^ Amos 9:1; Zech 14:8
+that proved the herdsman. Living waters go
+out from Jerusalem: half to the sea
+in front, the Dead; half to the hinder, though
+it's summer, as in winter: the Great Sea.
+
+^ Zech 14:9, 16; Lev 23:42-43
+He'll "be king over all the earth; and one,
+and his name one." The nations, year by year,
+come up to keep the feast of booths, which none
+keep but as strangers, lodgers, camping here;
+
+^ Zech 14:18, 20; Exod 28:36
+and Egypt, staying home, shall have no rain.
+The words the high priest wore upon his brow
+shall be on horses' bells; and pots, the plain
+house-pots, as holy as the altar's; now,
+
+^ Zech 14:21; Lev 18:28
+within the Lord's house there shall be no more
+"the Canaanite," that is, the trader: one
+word does for both, the merchant, and, before,
+the tenants that the land spewed out, long gone.
+
+# Malachi
+
+## Jacob and Esau
+@ 455 · EDO, ARB, IDU, YEH, BOZRAH, SELA · c. 460–450 · levant
+
+^ Mal 1:1-2
+The book that ends the Twelve gives, for a name,
+"my messenger," which is what Malachi
+means; and it's pleaded like a case: a claim,
+a "Yet ye say, Wherein?", and a reply.
+
+^ Mal 1:2-3; Rom 9:13
+"I've loved you." "Wherein?" "Was not Esau brother
+to Jacob? Yet I loved Jacob; Esau, though,
+I hated, laid his mountains waste." Another
+hand did the work: the Arabs'. Edom, so
+
+^ Mal 1:4; Neh 2:19
+put out, says, "Poor we are; but we will come
+again and build the wastes." "Then let them build;
+I will throw down." They never went back home;
+they stayed in Judah's south, the hills they'd filled.
+
+## The Governor
+@ 455 · YEH, JERUSALEM, PERS, BEHISTUN · c. 460–450 · empire
+
+^ Mal 1:6-8
+"A son honours his father: am I one?
+Where is my honour?" "Wherein," say the priests,
+"have we despised thy name?" "In what you've done:
+you bring the blind, the lame, the sickly beasts.
+
+^ Mal 1:8; Neh 5:15
+Try that upon your governor, and see
+if he's well pleased." Their governors would make
+the people find their bread and wine, a fee;
+the Lord got what no governor would take.
+
+^ Mal 1:11, 14
+"From rising sun to setting, great's my name
+among the gentiles; incense, everywhere."
+"I am a great King." In that age, the claim
+was Persia's: Behistun's cliff has it there.
+
+^ Mal 2:7-8
+"The priest's lips should keep knowledge; law be sought
+at his mouth; he's the messenger": the word
+that names the book. "But you have turned, and taught
+many to stumble": messengers who erred.
+
+## The Wife of Thy Youth
+@ 455 · YEH, JERUSALEM · c. 460–450 · judah
+
+^ Mal 2:10-11
+"Have we not all one father? Has not one
+God made us? Why betray, each man, his brother?"
+Judah's profaned the holy, and has gone
+and wed a strange god's daughter for another.
+
+^ Mal 2:13-16
+You weep upon the altar, asking why.
+"The Lord stood witness when the troth was laid
+between you and the wife of youth; and I
+hate putting away": one covenant, twice betrayed.
+
+^ Mal 2:17; Mal 3:1
+"You've wearied him with words." "Wherein?" "You've said,
+Where is the God of judgment?" "See, I send
+my messenger to clear the way ahead;
+the Lord you seek shall suddenly descend
+
+^ Mal 3:1-3; Matt 11:10
+upon his temple. Who'll abide the day
+he comes? For he is like refiner's fire,
+like fullers' soap." Christ, asked of John, would say
+that John was he: the forerunner, the crier.
+
+## The Storehouse
+@ 455 · YEH, JERUSALEM · c. 460–450 · levant
+
+^ Mal 3:6-8
+"I am the Lord, I change not; so the rod
+has spared you, Jacob's sons, still unconsumed.
+Return to me." "Wherein?" "Will a man rob God?
+You've robbed me." "Wherein?" "Tithes." The case resumed:
+
+^ Mal 3:8-10; Lev 27:30
+rent in arrears, as when the song began.
+"The land's tithe is the Lord's," the law records.
+"Bring all the tithes into the storehouse; then
+prove me, if heaven's windows open hoards
+
+^ Mal 3:10, 16
+of blessing, past all room." The faithful folk
+spoke often to each other, and he heard,
+kept their names in a book; and then he spoke:
+"They shall be mine," the same, the owner's word,
+
+^ Mal 3:17; Hag 2:8; Lev 25:23
+in the day "I make up my jewels." Mine,
+the land; the silver, mine, the gold; and those
+who feared him, mine: not tenants, by that sign,
+but jewels. And the book came to its close:
+
+## The Sun of Righteousness
+@ 450 · YEH, JERUSALEM, BEHISTUN, HOREB, EGY · c. 450 · empire
+
+^ Mal 4:1-2
+"The day comes, burning as an oven; all
+the proud are stubble: root and branch, undone.
+But on you, fearers of my name, shall fall
+new light: the Sun of righteousness, the sun
+
+^ Mal 4:2
+with healing in his wings; and you'll go free
+and leap like calves let from the stall." The wings
+on suns were Egypt's emblem; you can see
+the same above Darius, king of kings,
+
+^ Mal 4:4-5
+at Behistun: the prophet may have meant
+the Great King's sign, and lent it to his Lord.
+"Remember Moses' law, that covenant
+at Horeb. And Elijah, by my word,
+
+^ Mal 4:5-6
+I'll send you, ere the great and dreadful day,
+to turn the fathers' hearts to sons, and turn
+the sons' to fathers; lest I come and lay
+the earth beneath a curse." That word, the stern
+
+^ Matt 17:10-13
+last word, where Christians close the Testament
+of old; the synagogue reads over, then,
+Elijah's verse, lest its last word be spent
+on "curse"; and pours his cup, and waits for when.
+
+# Joel
+
+## The Locust
+@ 400 · YEH, JERUSALEM · undated; perhaps c. 400 · levant
+
+^ Joel 1:1, 13-14
+Last here, though second in the Hebrew scroll,
+comes Joel, son of Pethuel: no date,
+no king; the Temple stands; the elders' roll
+is called; a wall stands; Greeks buy slaves; so, late,
+
+^ Joel 3:6, 16, 18; Amos 1:2; Amos 9:13; Obad 1:17; 2 Kgs 11:21
+most say, near the four hundreds; some, the reign
+of the boy Joash, while the priests held sway.
+It shares two lines with Amos, set again,
+and quotes Obadiah, "as the Lord did say."
+
+^ Joel 1:4
+"What palmerworm has left, the locust's eaten;
+what's left by locusts, cankerworm; and that
+the cankerworm left, caterpillar." Beaten
+four times, the fields lay bare; the barns fell flat.
+
+^ Joel 1:5-6
+"Awake, you drunkards, howl: the new wine's gone
+from off your mouth; a nation, numberless
+and strong, is come up on my land." Upon
+the owner's land, then: locusts, as distress
+
+^ Joel 1:7, 12; Mic 4:4; Hab 3:17; Zech 3:10
+for rent unpaid: "He's laid my vine waste, barked
+my fig tree, stripped it bare, the branches white":
+the fig tree that the Twelve have kept and marked,
+Micah's, Zechariah's; and here, a blight.
+
+## Blow the Trumpet
+@ 400 · YEH, JERUSALEM · undated · judah
+
+^ Joel 1:13-15
+"Put on your sackcloth, priests, and howl; lie all
+the night in sackcloth; sanctify a fast;
+assemble elders, people; let them call:
+Alas the day!" The Lord's day, come at last,
+
+^ Joel 1:15-20; Amos 5:18; Zeph 1:15
+that Amos called, and Zephaniah, dark.
+The beasts groan; herds are troubled, pastureless;
+the fire has eaten pasture, tree, and bark;
+the brooks are dry; the wild things cry distress.
+
+^ Joel 2:1-3
+"Blow the trumpet in Zion!" On they come,
+a people great and strong: ahead, a fire,
+behind, a flame; the land like Eden from
+in front; behind them, wilderness entire.
+
+^ Joel 2:4-9; Rev 9:7
+Like horses, and like horsemen, so they run;
+on mountaintops, like chariots, they leap;
+they climb the wall; they march, and break not one
+rank; "at the windows, like a thief," they creep.
+
+^ Joel 2:10-11; Mal 3:2
+The earth shall quake before them, heavens shake,
+the sun and moon go dark, the stars withdraw;
+"Great is the day, and terrible; who'll take
+its weight?": as Malachi had asked, in awe.
+
+## Rend Your Heart
+@ 400 · YEH, JERUSALEM, NORTHARMY? · undated · levant
+
+^ Joel 2:12-13; Jonah 4:2; Nah 1:3
+"Yet even now, turn to me with your whole
+heart, fasting, weeping; rend your heart, and not
+your garments." Then the creed: in Jonah's scroll,
+resented; halved in Nahum's; here, the lot:
+
+^ Joel 2:13-14; Exod 34:6
+"for he is gracious, merciful, and slow
+to anger, of great kindness, and repents
+him of the evil. Who knows if he'll go
+back, and repent, and leave a blessing?" Whence
+
+^ Jonah 3:6-9; Joel 2:15-17
+that "Who knows"? Nineveh's own king, in dust,
+had said it first. The fast is called; the groom
+comes from his chamber; priests weep, as they must,
+between the porch and altar: "Spare them, whom
+
+^ Joel 2:17-20
+thou hast for heritage, to no reproach
+of heathen." Then the Lord was jealous for
+his land: no northern army should encroach;
+he'd drive it to the desert, and restore
+
+^ Joel 2:25-27
+"to you the years the locust ate": the lease
+turned round, the owner pays the damage done;
+"and you shall eat, be satisfied," at peace;
+"and know I am the Lord, and else is none."
+
+## All Flesh
+@ 400 · JERUSALEM, P_PAR?, P_MED?, P_ELA?, P_MES?, P_CAP?, P_PON?, P_ASI?, P_PHR?, P_PAM?, P_EGY?, P_LIB?, P_ROM?, P_CRE?, P_ARB?, ROME, CYRENE · undated · world
+
+^ Joel 2:28-29; Acts 2:16-18
+"And afterward, upon all flesh I'll pour
+my spirit: sons and daughters prophesy,
+old men dream dreams, young men see visions; more,
+on servants, handmaids, too." And in the sky,
+
+^ Joel 2:30-32; Rom 10:13
+and earth: blood, fire, and smoke in pillars; sun
+to darkness, and the moon to blood, before
+the great day of the Lord; and everyone
+who calls on the Lord's name delivered; for
+
+^ Joel 2:32; Obad 1:17; Acts 2:14-16
+"On Zion, there's deliverance, as the Lord
+has said": that's Obadiah, quoted. And,
+at Pentecost, when Peter took the word,
+"This is that" Joel spoke; and, from each land,
+
+^ Acts 2:5-11; Gen 11:9
+the Parthians, Medes, and Elamites, and men
+of Pontus, Asia, Phrygia, and Crete,
+from Egypt, Rome, Arabia; and then
+each heard his own tongue: Babel in retreat.
+
+## The Valley of Decision
+@ 400 · JERUSALEM, PHO, PHI, GRK, SAB, MARIB, SOLDGR, SABA?, YEH · undated · world
+
+^ Joel 3:1-2
+"I'll gather all the nations, bring them down
+to Jehoshaphat's valley, and plead there
+with them" (the name's "Yah judges") "for my own
+heritage, Israel, whom they scattered there,
+
+^ Joel 3:2-3; Amos 2:6
+and parted my land": the owner, in his suit.
+"They cast lots for my people; and they sold
+a boy to buy a harlot; for the fruit
+of vines, a girl": the poor for shoes, of old.
+
+^ Joel 3:4-6
+To Tyre, Sidon, and the Philistine coast:
+"You took my silver and my gold, and sold
+the sons of Judah to the Greeks, now lost
+far from their border." Hear the sale re-sold:
+
+^ Joel 3:7-9
+"Your sons and daughters into Judah's hand
+I'll sell; and they will sell them far away,
+to Sheba": talion. Then the command
+to all the nations: "Sanctify the fray"
+
+^ Joel 3:9-10; Mic 4:3; Isa 2:4
+(the Hebrew word); "beat plowshares into swords,
+your pruning hooks to spears; and let the weak
+say, I am strong": Isaiah's, Micah's words,
+run backwards: war before the peace they seek.
+
+^ Joel 3:13; Rev 14:15-20
+"Put in the sickle, for the harvest's ripe;
+come down and tread: the press is full, and filled
+the vats o'erflow." John took it for a type:
+the sickle, and the press whose blood was spilled.
+
+## The Land Is Mine
+@ 400 · LANDMINE?, JERUSALEM, YEH, SHITTIM, GILGAL, CROSSING, FOUNT? · — · levant
+
+^ Joel 3:14-16; Amos 1:2
+"Multitudes, multitudes," the line runs, "in
+the valley of decision!" Then, "the Lord
+shall roar from Zion": Amos, to begin;
+and then, as Amos ended, word for word,
+
+^ Joel 3:18; Amos 9:13
+"the mountains shall drop new wine, and the hills
+flow down with milk, and Judah's rivers run,
+and from the Lord's house come a spring that fills
+the vale of Shittim": where, the march not done,
+
+^ Josh 3:1; Mic 6:5
+the tribes had lain the last night out, before
+the crossing, "Shittim unto Gilgal"; there,
+the threshold of the lease, the spring would pour,
+back where the tenancy began, and where
+
+^ Joel 3:19-21
+the land was let. And Egypt, Edom, waste;
+but Judah shall be dwelt in evermore,
+Jerusalem from age to age; and, placed
+in Zion, there the Lord dwells, as before.
+
+^ Amos 3:7
+So end the Twelve. The empires came and went,
+Asshur, and Babylon, and Persia; Greece
+was on its way. The tenants, short of rent,
+were put out, and let back. And still the lease
+
+^ Lev 25:23
+ran on beneath them all, its terms the same
+whatever colour overspread the page:
+a tenancy, not title; and the claim,
+"the land is mine," still standing, age on age.
