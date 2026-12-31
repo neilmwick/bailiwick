@@ -14,11 +14,16 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
 Then open <http://localhost:8000>. *Out of Penn’s Woods* and *The Land Is Mine* load their text and maps from separate files, so opening `index.html` straight from disk won't work.
 
+## The home page
+
+The island is drawn by `assets/island.js` from the list of works in the root `index.html`. Each work gets a county of about the same size, filled with its own map. The same list always draws the same island.
+
 ## Add a work
 
 1. Put it in its own folder, with an `index.html` and relative links.
-2. Save a 16:9 picture of it in `assets/`.
-3. Copy one of the `<a class="work">` blocks in the root `index.html` and change the link, picture, title and sentence.
+2. Give it the way back. After its own `<style>`, add `<link rel="stylesheet" href="../assets/bar.css">`, and as the first thing in its `<body>`, `<a class="bar" href="../">Back to Bailiwick</a>`. The strip takes the work's colors from `--paper` and `--ink`, or from `--bar-ground` and `--bar-ink` if it sets them.
+3. Save a picture of its map without lettering, about 1300 pixels wide, as `assets/<folder>-ground.webp`.
+4. Copy one of the `<li>` items in the root `index.html` and change the link, the picture, the title and the sentence. `data-focus` picks the part of the picture that fills the county.
 
 ## Publish
 
