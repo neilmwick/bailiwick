@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tormance: an atlas</title>
+<meta name="claude:search" content="An illustrated atlas of the planet Tormance in David Lindsay's 1920 novel A Voyage to Arcturus. A tall pen-and-ink fantasy strip map in violent color follows Maskull north from the Scarlet Desert to Muspel, moving as the reader scrolls. Includes the two suns and their colors, a gazetteer of invented names, and notes on how the map was reasoned from the text.">
+<meta name="description" content="An atlas of David Lindsay’s A Voyage to Arcturus (1920): Maskull’s road north across Tormance, drawn from the text, with a gazetteer of its names.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Federant;src:url(../assets/federant-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Goudy;src:url(../assets/sorts-mill-goudy-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Goudy;font-style:italic;src:url(../assets/sorts-mill-goudy-latin-400-italic.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#eef2ee;--ink:#1a1024;--soft:#4d4159;--blue:#1238ff;--scarlet:#e4281d;--night:#07050a;--violet:#2b1c49;
+--ulfire:repeating-linear-gradient(118deg,#ff5a14 0 2px,#8b2bff 2px 4px);--jale:repeating-linear-gradient(62deg,#ff3da4 0 2px,#37c6f0 2px 4px);--dolm:repeating-linear-gradient(100deg,#8b2bff 0 2px,#2c6bff 2px 4px,#ff5a14 4px 6px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.5 Goudy,Georgia,serif;overflow-x:clip}
+h1,h2,h3,dt{font-family:Federant,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:clamp(20px,3vw,40px) max(4vw,18px) 0;max-width:1560px;margin:auto}
+.ti{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 48px;align-items:end;margin-bottom:22px}
+h1{font-size:clamp(60px,10vw,148px);letter-spacing:-.02em;line-height:.86}
+.ti p{max-width:34em;padding-bottom:.35em}
+.strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,26px)}
+.strips a{display:block;border-bottom:5px solid var(--ink)}
+.strips a:hover{border-color:var(--blue)}
+.strips img{display:block;width:100%;height:auto}
+.rd{color:var(--soft);padding:14px 0 0;max-width:48em}
+.key{display:flex;flex-wrap:wrap;gap:8px 34px;padding:8px 0 56px;color:var(--soft)}
+.key svg{width:92px;height:12px;margin-right:10px;overflow:visible;vertical-align:.08em}
+@media(max-width:760px){.ti{grid-template-columns:1fr}.strips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px;gap:12px}.strips a{flex:none;width:80vw;scroll-snap-align:center}}
+</style>
+<header>
+  <div class="ti"><h1>Tormance</h1><p>The planet of David Lindsay’s <i>A Voyage to Arcturus</i> (1920), surveyed from the novel, with the road Maskull takes across it in the five days he has to live.</p></div>
+  <div class="strips">
+    <a href="#desert"><img src="strip-1.webp" width="1100" height="1420" alt="First strip, south to north: the Scarlet Desert, Poolingdred, the Lusion Plain and the Ifdawn Marest"></a>
+    <a href="#sant"><img src="strip-2.webp" width="1100" height="1420" alt="Second strip: Disscourn, Sant, the Wombflash Forest, the Sinking Sea with Swaylone’s Island, and Matterplay" loading="lazy"></a>
+    <a href="#boat"><img src="strip-3.webp" width="1100" height="1420" alt="Third strip: Threal, Lichstorm, Barey, Surtur’s Ocean and the black wall of Muspel" loading="lazy"></a>
+  </div>
+  <p class="rd">Read each strip from the foot upward, then begin the next. North is always at the top, and Maskull goes north from first to last: “I have an infallible rule, Corpang. As I come from the south, I always go due north.”</p>
+  <div class="key"><span><svg viewBox="0 0 92 12" aria-hidden="true"><path d="M3 6H92" fill="none" stroke="#1238ff" stroke-width="4.6" stroke-linecap="round" stroke-dasharray=".1 9 .1 9 12 9 .1 17"/></svg>Maskull’s road, in the rhythm of the drum he follows: four beats, the third accented</span><span><svg viewBox="0 0 19 12" style="width:22px;height:14px" aria-hidden="true"><path d="M1 1C3 13 16 13 18 1 13 5 6 5 1 1ZM5 3.6V8M8 4.4V9.6M11 4.4V9.6M14 3.6V8" fill="none" stroke="#1a1024" stroke-width="1.5"/></svg>A death where the book sees Crystalman’s grin on the face; a cross marks the others</span><span>The country stops where nobody in the book can see any farther.</span></div>
+</header>
+
+<style>
+.jr{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);border-top:5px solid var(--ink)}
+.pane{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--paper);border-right:5px solid var(--ink)}
+.pane>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.pane>svg.drag{cursor:grabbing}
+.pane .cn{transition:opacity .5s}.pane .near .cn{opacity:0}
+.load{position:absolute;inset:0;display:grid;place-items:center;font:26px Federant,Georgia,serif}
+.lb{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:17px/1 Federant,Georgia,serif;padding:3px 7px 4px;background:var(--paper);border:1.5px solid var(--ink)}
+.lb.w{font:italic 17px/1 Goudy,Georgia,serif;border-radius:20px;border-color:#0b5e52}
+.lb.d{background:var(--ink);color:#fff;border-color:#fff;font-size:15px}
+.lb.d svg{width:19px;height:12px;margin-right:6px;vertical-align:-1px}
+.lb::after{content:"";position:absolute;width:9px;height:9px;border-radius:9px;background:var(--ink);border:2px solid var(--paper);top:calc(50% - 6.5px)}
+.lb.r::after{left:-17px}.lb.l::after{right:-17px}
+.rule{position:absolute;left:0;top:0;bottom:0;width:54px;background:var(--paper);border-right:2px solid var(--ink);pointer-events:none;overflow:hidden}
+.rule i{position:absolute;right:0;height:2px;width:12px;background:var(--ink)}
+.rule i.b{width:20px}.rule b{position:absolute;right:23px;font:15px/1 Federant,Georgia,serif;transform:translateY(-50%)}
+.rule u{position:absolute;inset:auto 0 0 0;background:var(--ink);color:var(--paper);text-decoration:none;font:13px/1.15 Goudy,Georgia,serif;padding:7px 5px 9px;text-align:center}
+.zm{position:absolute;right:14px;bottom:14px;display:grid;gap:6px}
+.zm button{width:44px;height:44px;font:24px/1 Federant,Georgia,serif;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:0;cursor:pointer;padding:0}
+.zm button:hover{background:var(--ink);color:var(--paper)}
+.tx{padding:0 max(3vw,20px)}
+.tx section{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:48px 0;max-width:35em}
+.tx h2{font-size:clamp(34px,3.4vw,52px);margin:2px 0 14px}
+.dy{color:var(--soft);font-style:italic}
+.tx p+p{margin-top:.75em}
+.tx blockquote{margin:18px 0 0;font:italic 23px/1.36 Goudy,Georgia,serif}
+.ms{margin-top:18px!important;padding-top:12px;border-top:2px solid var(--ink);font-size:17px;color:var(--soft)}
+@media(max-width:860px){.jr{display:block}.pane{height:52vh;height:52svh;z-index:2;border-right:0;border-bottom:5px solid var(--ink)}.tx section{min-height:64vh;padding:34px 0}.rule{width:44px}.rule b{right:18px;font-size:13px}.rule i{width:8px}.rule i.b{width:14px}.zm{grid-auto-flow:column}#zall{display:none}.zm button{width:38px;height:38px}.lb{font-size:14px}.lb.w,.lb.d{font-size:14px}html{scroll-padding-top:54vh}}
+</style>
+<div class="jr" id="road">
+<div class="pane" id="pane"><div class="load" id="load">Drawing the sheet…</div></div>
+<div class="tx">
+
+<section id="desert" data-c="1,20,50"><p class="dy">First day, before dawn, on foot</p><h2>The Scarlet Desert</h2>
+<p>Maskull wakes naked on red sand, too heavy to stand, with a tentacle growing from his heart. Joiwind has come on foot from Poolingdred, forty miles away, to share her thinner blood with him. They pray at Shaping’s Well, a round dark-green pool in a ring of purple trees, then cross the sand before Blodsombre, the four hours about midday when the white sun kills.</p>
+<p>A brook runs out from the mountains and ends as a fountain. The water goes up fifty feet and does not come down.</p>
+<blockquote>“I don’t think our names are very poetic, but they follow nature.”</blockquote>
+<p class="ms">About 40 miles, by Maskull’s eye. Due north, by the sun.</p></section>
+
+<section id="lusion" data-c="2,60,52"><p class="dy">First day, afternoon to dark, on foot</p><h2>Poolingdred and the Lusion Plain</h2>
+<p>Poolingdred is cup-shaped, with a round lake in the cup. From its rim Maskull sees a line of dark mountains far to the north under a blue that has nothing to do with the sky: the afterglow of Alppain, the second sun, which never rises here.</p>
+<p>Below is a forest with crystal leaves, and through it one avenue, perfectly straight. A figure meets him on it and says he is Surtur. Maskull sleeps where the avenue reaches the river.</p>
+<p class="ms">About 30 miles, reckoned: from the river Poolingdred can “just be distinguished” to the south, and Ifdawn is less than a dozen miles off.</p></section>
+
+<section id="ifdawn" data-c="7,89,28"><p class="dy">Second day, morning, by water and by air</p><h2>The Ifdawn Marest</h2>
+<p>He wakes to find that the breve on his forehead has become a third eye, the sorb, and the tentacle a third arm. Oceaxe walks him up the river to its bend, then calls down a shrowk, thirty feet of maned and finned appetite, and they ride it over the painted cliffs.</p>
+<p>The Marest is a high tableland cracked through and through, so that its summits stand like islands in a sea of air. Whole tracts drop without warning. Under the one tree of a peninsula in the air Maskull breaks Crimtyphon’s neck. Tydomin then points Oceaxe the wrong way home, and she walks off the cliff.</p>
+<blockquote>“One may call Ifdawn a place of quick decisions.”</blockquote>
+<p class="ms">River to within 2 miles of the cliffs, as stated. The flight is not measured.</p></section>
+
+<section id="disscourn" data-c="4,103,24"><p class="dy">Second day, through Blodsombre, on foot, carrying a corpse</p><h2>Disscourn</h2>
+<p>The highest point in Ifdawn: a pyramid of black, gold and crimson with green snow at the tip. Tydomin lives in a hole at the foot of it. On the way Maskull absorbs Joiwind’s brother Digrung, whose face, unlike the other dead faces, does not change.</p>
+<p>They go round by the south and west sides, and on the north the mountain breaks off above a lake of green lava. Crimtyphon goes into it. From the brink Maskull sees Sant.</p>
+<p class="ms">The south, west and north faces are walked in that order in the text; the drawing follows them.</p></section>
+
+<section id="causeway" data-c="-21,122,36"><p class="dy">Years earlier, one hot morning: Panawe’s road</p><h2>Shaping’s Causeway</h2>
+<p>A ridge a foot wide and twenty miles long, over a valley eight to ten thousand feet deep. Panawe crossed it as a young man, met a sorcerer coming the other way, and lived.</p>
+<p>He gives no direction, but he gives the light: the valley on his right was in shadow, the one on his left “sparkling with sunlight and dew.” It was morning, so his left was east and he was walking south. That puts his homeland north of Ifdawn, against the Wombflash Forest, which is where a family that walks to the forest ought to live.</p>
+<p class="ms">20 miles, due north and south, as stated. Sant closes the valley “far to the east.”</p></section>
+
+<section id="sant" data-c="17,120,30"><p class="dy">Second day, afternoon to night, on foot</p><h2>Sant</h2>
+<p>The ground rises for hours toward a flat black wall that gets no nearer. Among green columns of walking lightning they meet Spadevil, who gives Maskull a new law, and climb a thousand steps with him to preach it. As they climb, the setting sun rises again.</p>
+<p>Sant is white sand and black rock, closed to women, founded by Hator, who hated pleasure. At its northern lip Catice stands on one leg in a pool, and says in one sentence what Spadevil could not, which is what is wrong with pleasure. Maskull stones Spadevil and Tydomin, and goes down the far stair in the dark.</p>
+<blockquote>“Because in feeling pleasure, we forget our home.”</blockquote>
+<p class="ms">About 25 miles, reckoned from an early-afternoon start and a sunset arrival.</p></section>
+
+<section id="wombflash" data-c="21,141,26"><p class="dy">Third day, morning, on foot</p><h2>The Wombflash Forest</h2>
+<p>He wakes in something like night, under trees a hundred feet round, and follows a drum that nobody is beating. Dreamsinter tells him he came to steal Muspel-fire. Then he sees himself, with Krag and Nightspore, marching: Krag knifes him, and Nightspore walks on alone toward the light.</p>
+<p>The forest slopes down for miles and gains color as it goes, until the trunks are dark red and the leaves ulfire. It ends all at once, squared off above the beach as if by a plane.</p>
+<p class="ms">“Many damp, slippery miles.” Drawn as 20.</p></section>
+
+<section id="island" data-c="20,164,34"><p class="dy">Third day, afternoon to midnight, by raft</p><h2>The Sinking Sea and Swaylone’s Island</h2>
+<p>The sea stands up in pinnacles that sink and leave rings, and there are places where it will not hold a man. A current carries Maskull and Gleameil out to an island littered with the bones of listeners. In a ring of hills lies Irontick, a black half-mile of water that Earthrid plays with a hand on the ground and a foot in the lake.</p>
+<p>The music kills Gleameil in five minutes. Maskull plays next. The lake bed drops out, the island is gouged into craters, and Earthrid is torn apart on the shore.</p>
+<p class="ms">20 miles from the beach, by Maskull’s judgment. The island is “some three or four miles in length”; Irontick, “not more than half a mile” across.</p></section>
+
+<section id="tree" data-c="7,194,50"><p class="dy">Third night, by tree</p><h2>The northern crossing</h2>
+<p>At midnight a living tree drifts past, upright, with eyes all round its crown. Maskull climbs it, blinds every eye but the northern ones, and steers for Matterplay at a mile an hour until he finds a current running northwest and goes to sleep.</p>
+<p>From the first raft he had seen the peaks of Lichstorm far off over the island, salmon-pink in the evening. They stand better than a hundred miles north of him on this sheet. The horizon of Tormance is, as he keeps noticing, enormous.</p>
+<p class="ms">“Possibly forty miles distant.”</p></section>
+
+<section id="matterplay" data-c="0,223,24"><p class="dy">Fourth day, morning, wading</p><h2>Matterplay</h2>
+<p>Bare hills, and running down through them a hundred valleys so fertile that animals condense out of the air. The streams carry life as sparks. Near the source the sparks are too violent to take a body, halfway down they burst into creatures, and by the sea they are spent, which is why the sea is always failing to make a shape.</p>
+<p>Leehallfae, perhaps the last of a third sex older than the other two, has looked for the way into Threal for a lifetime.</p>
+<p class="ms">Ten miles inland when Maskull climbs out to look, as stated; the valley goes on for several more, to a white cliff.</p></section>
+
+<section id="threal" data-c="3,239,20"><p class="dy">Fourth day, afternoon, underground</p><h2>Threal</h2>
+<p>The sheet is torn here because Threal is beneath it: a plain without color or shadow, roofed out of sight, where trees have roots at both ends and brooks run uphill. Leehallfae dies on the threshold, and the body goes out like a breath on glass.</p>
+<p>Corpang takes Maskull along a ledge above a gulf to three statues, thirty feet high and all alike. In the dark they seem to come alive, one after another, with such effect that Maskull weeps. Then the drum starts, Muspel-light comes along the ledge, and all three are wearing Crystalman’s grin.</p>
+<p class="ms">A mile and more of plain, a mile of ledge to the statues, two miles beyond. The black rocks above ground are the ones Maskull sighted from Matterplay.</p></section>
+
+<section id="boat" data-c="6,268,58"><p class="dy">Fourth day, sunset to dark, by air</p><h2>The lich wind</h2>
+<p>A mist that excites the passions comes down off the mountains, and in it a boat, ten feet up. Haunte sails by two male stones, whose sparks eat the female particles by which the earth attracts things. He has been hunting in Matterplay and is going home to Lichstorm, where there is no such thing as a gentle passion.</p>
+<blockquote>“Passion keeps them from falling.”</blockquote>
+<p>Corpang, on the overhanging peaks.</p>
+<p class="ms">Between fifty and a hundred miles from Matterplay to the peaks, by Maskull’s guess. Ninety minutes’ flight to the foothills.</p></section>
+
+<section id="lichstorm" data-c="3.4,312.5,37"><p class="dy">Fourth night, on foot, by moonlight</p><h2>Lichstorm: the ridge</h2>
+<p>Nearly every mountain carries another balanced on its head. Sarclash is a horseshoe open to the west. Haunte’s cave is on the southern arm, and the northern arm runs out as a ridge toward Adage, the highest peak there is. Halfway along, the ridge sags into bog, and a landslip on the north side makes the Mornstab Pass.</p>
+<p>Haunte kisses Sullenbode and it splits his skull. She goes on with the others for love of Maskull. Past the bog, short of the standing stones, he sees Muspel-light and forgets her, and she dies of it. Corpang has gone over the hill toward Adage by then, and the book never mentions him again.</p>
+<p class="ms">The one place described like a survey: compass points, widths and heights. The ridge’s length is not given, and is drawn as 20 miles.</p></section>
+
+<section id="barey" data-c="1,320,20"><p class="dy">Fifth day, morning, on foot</p><h2>Barey</h2>
+<p>Krag is waiting by the spring where Maskull washed the body. They go down the slip into a country of terraces, dark lakes, and forests asleep until the blue sun rises. Gangnet joins them, gentle, beautifully spoken, and hated by Krag.</p>
+<p>Below the terraces a single slope falls four thousand feet through translucent rose-colored branches, so steep that they have to run.</p>
+<p class="ms">2,000 feet of landslip, two hours of terraces, the slide of “at least a couple of miles,” and then flat lakes with a current through them.</p></section>
+
+<section id="muspel" data-c="3,335,24"><p class="dy">Fifth day, toward noon, on a floating island</p><h2>Surtur’s Ocean, and Muspel</h2>
+<p>Alppain comes up out of the northern sea. Gangnet, who is Crystalman, offers it to Maskull as something to dissolve into. Krag lays an arm on his shoulder, and Maskull sees where the drumming has come from all along: Krag, with a hammer, beating on his heart. Maskull asks the ocean’s name, which is told only to those who die beside it, and is told.</p>
+<p>Nightspore wakes in his place. The raft drifts on in the dark to a wall without top or sides, with one oblong of light in it.</p>
+<blockquote>“But what is your name on Earth?” “It is pain.”</blockquote>
+<p class="ms">Two miles an hour for something over two hours to the open sea. After that there are no distances.</p></section>
+</div></div>
+
+<style>
+.suns{display:grid;grid-template-columns:1fr 1fr;color:#fff;border-top:5px solid var(--ink)}
+.sun{display:grid;grid-template-rows:repeat(3,clamp(96px,13vw,170px))}
+.sun div{display:flex;align-items:flex-end;padding:12px max(2.4vw,16px)}
+.sun span{font:clamp(26px,3.6vw,50px)/1 Federant,Georgia,serif;background:var(--paper);color:var(--ink);padding:6px 12px 8px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px 5vw;padding:44px max(4vw,18px) 72px;max-width:1560px;margin:auto}
+.st h2{font-size:clamp(34px,4vw,56px);grid-column:1/-1;margin-bottom:8px}
+.st p{max-width:35em}
+.sw{display:inline-block;width:3.4em;height:.9em;vertical-align:-.08em;margin-right:.35em}
+@media(max-width:700px){.st{grid-template-columns:1fr}}
+</style>
+<div class="suns" id="suns" role="img" aria-label="Two sets of three color bands. Branchspell: blue, yellow, red. Alppain: ulfire, blue, jale.">
+<div class="sun"><div style="background:#1238ff"><span>Blue</span></div><div style="background:#f4c800"><span>Yellow</span></div><div style="background:#e4281d"><span>Red</span></div></div>
+<div class="sun"><div style="background:var(--ulfire)"><span>Ulfire</span></div><div style="background:#1238ff"><span>Blue</span></div><div style="background:var(--jale)"><span>Jale</span></div></div>
+</div>
+<div class="st"><h2>Two suns, five primary colors</h2>
+<p>Corpang explains it in the cave on Sarclash. Branchspell, the white sun, makes blue, yellow and red. Alppain, the blue one, makes ulfire, blue and jale. Blue belongs to both, so there are five primaries in all, and Maskull’s road is drawn in the one color the suns have in common.</p>
+<p>Lindsay says ulfire is to him “wild and painful” and jale “dreamlike, feverish, and voluptuous,” and that they resemble nothing on Earth. No screen has them. Here each is a pair of clashing hues, printed too close together for the eye to settle on either.</p>
+<p><span class="sw" style="background:var(--dolm)"></span>Dolm is the color of Haunte’s skin, a compound of ulfire and blue. It stands to jale, Maskull thinks, as green does to red.</p>
+<p>Alppain keeps to the northern horizon, rising and setting on the same side of the sky. At Poolingdred only its afterglow shows. In Ifdawn it is up but behind the hills, unless one climbs Disscourn. From the Wombflash shore it has already set by midday, and off Barey it rises before noon, in front of him, out of the sea. The farther north Maskull goes the more of it there is, and he has suspected since the beach that he could not look at it and live.</p>
+</div>
+
+<style>
+.nm{background:var(--violet);color:#f1ecf8;--soft:#c3b5dc}
+.in{max-width:1560px;margin:auto;padding:64px max(4vw,18px) 72px}
+.in>h2{font-size:clamp(40px,6vw,84px)}
+.in>p{max-width:42em;margin-top:14px;color:var(--soft)}
+.nm h3{font-size:32px;margin:48px 0 18px;padding-top:14px;border-top:3px solid #ff5a14}
+dl{columns:3 300px;column-gap:44px;margin:0}
+dl div{break-inside:avoid;margin-bottom:20px}
+dt{font-size:25px;color:#fff}dt a{text-decoration:none;border-bottom:2px solid #37c6f0}dt a:hover{color:#37c6f0}
+dd{margin:4px 0 0;font-size:17.5px;line-height:1.45}
+dd i{color:#ffb38f}
+</style>
+<div class="nm" id="names"><div class="in"><h2>The names</h2>
+<p>Lindsay explained almost none of these. <i>Book</i> marks what the novel itself says. <i>Critics</i> marks readings others have published, most of them gathered on Murray Ewing’s violetapple.org.uk. <i>By ear</i> marks what can be heard in the word, which is evidence of nothing but the hearing. Underlined places lead back to the map.</p>
+<h3>Countries, waters, heights</h3><dl>
+<div><dt>Tormance</dt><dd><i>Critics:</i> Harold Bloom hears torment and romance. Lindsay’s first title for the novel was <em>Nightspore in Tormance</em>.</dd></div>
+<div><dt><a href="#desert">Shaping’s Well</a></dt><dd><i>Book:</i> a desert shrine to Shaping, who is Crystalman. The kindest woman on the planet prays to the Devil here and does not know it.</dd></div>
+<div><dt><a href="#lusion">Poolingdred</a></dt><dd><i>By ear:</i> pooling and dread. A mountain with a lake for a summit, and the gentlest country in the book.</dd></div>
+<div><dt><a href="#lusion">Lusion Plain</a></dt><dd><i>By ear:</i> illusion with its head off, or Latin <em>lusio</em>, a playing. It is where a false Surtur introduces himself.</dd></div>
+<div><dt><a href="#ifdawn">Ifdawn Marest</a></dt><dd><i>Critics:</i> Lindsay’s friend the painter Robert Barnes gave it as “mare’s nest,” with the nightmare’s Mara behind it. <i>By ear:</i> <em>if</em> and <em>dawn</em>, for a place where the next morning is in doubt.</dd></div>
+<div><dt><a href="#disscourn">Disscourn</a></dt><dd><i>Critics:</i> Colin Wilson derived many of the names from the Highlands, and thought of this one at Loch Hourn. <i>By ear:</i> scorn, and discern. It is the lookout of the whole land.</dd></div>
+<div><dt><a href="#causeway">Shaping’s Causeway</a></dt><dd><i>Book:</i> so called either because Shaping once crossed it or because it is stupendous. Panawe leaves the choice open.</dd></div>
+<div><dt><a href="#sant">Sant</a></dt><dd><i>Critics:</i> Gary Wolfe suggests French <em>santé</em>. <i>By ear:</i> saint, and Scandinavian <em>sant</em>, “true,” which would suit a country with one truth in a book that borrows Surtur and Muspel from the Norse.</dd></div>
+<div><dt><a href="#wombflash">Wombflash</a></dt><dd><i>By ear:</i> it says what it does. Maskull goes in blind, is pushed downhill for miles, and comes out into light and water.</dd></div>
+<div><dt><a href="#island">Sinking Sea</a></dt><dd><i>Book:</i> its peaks sink, and so do swimmers who find the pouches of light water. Leehallfae calls it the exhausted end of life.</dd></div>
+<div><dt><a href="#island">Swaylone’s Island</a></dt><dd><i>Book:</i> after the first musician on Tormance, whose tunes Krag spoiled into something people could not leave alone. <i>By ear:</i> sway, and alone.</dd></div>
+<div><dt><a href="#island">Irontick</a></dt><dd><i>By ear:</i> iron, and the tick of a metronome. An instrument’s name, for a lake that is one.</dd></div>
+<div><dt><a href="#matterplay">Matterplay</a></dt><dd><i>By ear:</i> the plainest name on the sheet. Life there plays at being matter, and usually loses.</dd></div>
+<div><dt><a href="#threal">Threal</a></dt><dd><i>Book:</i> from Thire, whose world it is. <i>By ear:</i> three and real, for a place that teaches three realities.</dd></div>
+<div><dt><a href="#lichstorm">Lichstorm</a></dt><dd><i>By ear:</i> <em>lich</em> is a corpse, as in lich-gate. The lich wind that blows from it brings on desire.</dd></div>
+<div><dt><a href="#lichstorm">Sarclash</a></dt><dd><i>By ear:</i> Greek <em>sarx</em>, flesh, and clash. A kiss there breaks a man’s head open.</dd></div>
+<div><dt><a href="#lichstorm">Adage</a></dt><dd><i>By ear:</i> an ordinary English word for a thing people say. All anyone has about Muspel-light on Adage is that “they say” it is seen there.</dd></div>
+<div><dt><a href="#lichstorm">Mornstab Pass</a></dt><dd><i>By ear:</i> morn, or mourn, and stab. Maskull buries Sullenbode on it by moonlight and wakes there.</dd></div>
+<div><dt><a href="#barey">Barey</a></dt><dd><i>Critics:</i> Wolfe points to the <em>Younger Edda</em>. Barrey is where Gerd makes Freyr wait nine nights to marry her.</dd></div>
+<div><dt><a href="#muspel">Surtur’s Ocean</a></dt><dd><i>Book:</i> the name “is told only to those who die beside it.”</dd></div>
+<div><dt><a href="#muspel">Muspel</a></dt><dd><i>Critics:</i> on Lindsay’s own word, the Norse world of fire that was there before heaven and earth. The one true name on the map.</dd></div>
+</dl>
+<h3>Suns, moon, hours, substances</h3><dl>
+<div><dt>Branchspell</dt><dd><i>By ear:</i> the spell of light through branches, which is how it can be borne. Otherwise it blinds.</dd></div>
+<div><dt>Alppain</dt><dd><i>By ear:</i> German <em>Alp</em>, the nightmare that sits on a sleeper’s chest, and pain, which is Krag’s name on Earth. Maskull dies under it with Krag beating on his heart.</dd></div>
+<div><dt>Teargeld</dt><dd><i>By ear:</i> tear, and <em>geld</em>, a payment or a tax. The moon, lit white by one sun and green by both.</dd></div>
+<div><dt>Blodsombre</dt><dd><i>By ear:</i> blood and somber, for the brightest hours of the day.</dd></div>
+<div><dt>Gnawl water</dt><dd><i>Book:</i> heavy enough to walk on, and food enough to live on. <i>By ear:</i> gnaw.</dd></div>
+<div><dt>Breve, poigns, magn</dt><dd><i>Book:</i> Joiwind’s organs. The breve on the forehead reads thoughts; the poigns at the neck give fellow-feeling with whatever is alive; the magn at the heart increases love. <i>By ear:</i> brief, poignant, magnet.</dd></div>
+</dl>
+<h3>Persons</h3><dl>
+<div><dt>Maskull</dt><dd><i>Critics:</i> mask and skull; Wolfe adds masculine. He turns out to be what Nightspore was wearing.</dd></div>
+<div><dt>Nightspore</dt><dd><i>Critics:</i> Wilson has it “spore of the night.” What is left when the other one is dead.</dd></div>
+<div><dt>Krag</dt><dd><i>Critics:</i> Bloom proposes Craigenputtoch, Carlyle’s farm. <i>Book:</i> Surtur in one world, the Devil in another, pain in this one.</dd></div>
+<div><dt>Crystalman, Shaping</dt><dd><i>Book:</i> one being. Crystalman is “a name of affection.” His grin comes up on the faces of the dead.</dd></div>
+<div><dt>Surtur</dt><dd>The fire-giant of the <em>Eddas</em>, who guards Muspel’s border with a burning sword and ends the world. Lindsay makes him its only friend.</dd></div>
+<div><dt>Joiwind</dt><dd><i>By ear:</i> joy and wind. Her voice reminds Maskull of an April day.</dd></div>
+<div><dt>Panawe</dt><dd><i>Critics:</i> Pan and awe.</dd></div>
+<div><dt>Broodviol</dt><dd><i>By ear:</i> brood and viol. The wisest man on Tormance, found standing in a pit, thinking.</dd></div>
+<div><dt>Slofork</dt><dd><i>By ear:</i> slow and fork. The sorcerer who “slowly sawed his leg off” and waited for another.</dd></div>
+<div><dt>Oceaxe</dt><dd><i>Critics:</i> ocean and axe, or “she-axe.”</dd></div>
+<div><dt>Crimtyphon</dt><dd><i>By ear:</i> crime, and Typhon, the monster under the volcano. He ends in the lava.</dd></div>
+<div><dt>Tydomin</dt><dd><i>By ear:</i> tide, and <em>domina</em>.</dd></div>
+<div><dt>Digrung</dt><dd>Nothing convincing.</dd></div>
+<div><dt>Spadevil</dt><dd><i>Critics:</i> Wolfe finds a spade, a eunuch (<em>spado</em>), a prophet (<em>spaeman</em>) and a devil.</dd></div>
+<div><dt>Hator</dt><dd><i>By ear:</i> hater, and he hated pleasure. Also Hathor, who was a goddess of it.</dd></div>
+<div><dt>Catice</dt><dd><i>Critics:</i> cat-ice, the thin kind with no water under it.</dd></div>
+<div><dt>Dreamsinter</dt><dd><i>By ear:</i> dreams inter. He appears once, in the dark, to say what Maskull came for.</dd></div>
+<div><dt>Polecrab, Gleameil</dt><dd><i>By ear:</i> a fisherman out of a rock pool, and a gleam he cannot keep.</dd></div>
+<div><dt>Earthrid</dt><dd><i>Critics:</i> rid of earth; or “ear-thrid,” a third ear, since his music goes in threes.</dd></div>
+<div><dt>Leehallfae; phaen</dt><dd><i>Critics:</i> Greek <em>phainein</em>, to show. <i>By ear:</i> fay. The pronouns are <em>ae</em> and <em>aer</em>, in 1920.</dd></div>
+<div><dt>Faceny, Amfuse, Thire</dt><dd><i>Book:</i> the three worlds are theirs, one each. Faceny “is all face,” because on every side he looks at nothing. <i>By ear:</i> Thire is third.</dd></div>
+<div><dt>Corpang</dt><dd><i>Critics:</i> Wilson lists Corpach, by Ben Nevis. <i>By ear:</i> <em>corpus</em> and pang.</dd></div>
+<div><dt>Haunte</dt><dd><i>By ear:</i> haunt, and haunch. A hunter.</dd></div>
+<div><dt>Sullenbode</dt><dd><i>By ear:</i> sullen, and to bode. Her face has no features until someone kisses her.</dd></div>
+<div><dt>Lodd</dt><dd>He came from the east and went up Adage five years ago. Neither name nor man is explained.</dd></div>
+<div><dt>Gangnet</dt><dd><i>Critics:</i> Wolfe suggests Gangleri, a name Odin travels under. <i>By ear:</i> a net for souls.</dd></div>
+</dl></div></div>
+
+<style>
+.wk{background:var(--night);color:#eee9f3;--soft:#b9afc6}
+.wk .g{columns:2 380px;column-gap:56px;margin-top:30px}
+.wk .g p{margin:0 0 1.05em;break-inside:avoid;font-size:18px}
+.wk b{font:22px/1.2 Federant,Georgia,serif;display:block;color:#c9ffdb;margin-bottom:3px}
+</style>
+<div class="wk" id="workings"><div class="in"><h2>How the sheet was drawn</h2>
+<p>Every direction and distance in the novel was collected and plotted at one scale, the width of a strip being 96 miles. Where Lindsay gives a figure it governs. Where he gives hours, they were turned into miles. Everything else is conjecture, and the main conjectures are these.</p>
+<div class="g">
+<p><b>It holds together</b>The book has a reputation for being a dream, but its geography closes. Lichstorm is sighted from the sea, from the hills and from the rocks, always to the north and always in the right order, and the ridge above Barey could be handed to a surveyor.</p>
+<p><b>The length of the road</b>About 330 miles from the landing to the place where Maskull dies, of which Lindsay states or estimates something over a third.</p>
+<p><b>East or west</b>Because the route runs north, very little fixes it sideways. Firm: Sant is northeast of Disscourn, the current off the island runs northwest, the creek is a mile east, Adage is west of Sarclash. The rest, Shaping’s Well included, is placed by eye.</p>
+<p><b>The river</b>It turns out of the west two miles short of Ifdawn and flows south toward a range that ought to stop it. No one says where it goes. It is let out to the east.</p>
+<p><b>Broodviol’s pit</b>Three days’ walk through trees, then the edge of the sea, then evening. Placed in the western forest, on the side of Panawe’s homeland.</p>
+<p><b>The tree and the moon</b>The tree is said to travel toward whatever light its open eyes receive. At midnight the moon is due south, Maskull uncovers only the northern eyes, and the tree goes north. It should not.</p>
+<p><b>What the edges mean</b>The width of the country at each latitude is a guess at how far someone standing on the road could see. Rivers, peaks and valleys away from the road are filled in from the text’s general descriptions of each land.</p>
+<p><b>The text</b>Project Gutenberg’s edition, no. 1329, in the public domain in the United States. According to Murray Ewing it descends from the Ballantine paperback and carries more than two thousand small changes from the first edition of 1920, so the spellings here have not been checked against Methuen’s.</p>
+</div></div></div>
+
+<script>
+{
+const U=16,TOP=346,HALF=48,NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i);
+const pane=$('pane'),X=m=>(m+HALF)*U,Y=n=>(TOP-n)*U;
+// place, x, n, label, kind (w water, d death), smallest scale in px per mile at which it shows, side
+const L=[[0,0,'Landing','',12,'l'],[3.9,.4,'Shaping’s Well','',12,'r'],[4.2,22,'The fountain','w',12,'r'],[-2.6,37.6,'Swamp lake','w',14,'l'],[2.4,44.6,'Poolingdred','',8,'r'],
+[1.5,57.5,'The avenue','',12,'l'],[3.2,72,'First night','',12,'r'],[3.4,80.8,'The black rock','w',16,'r'],[17,80.2,'Shrowk','',16,'r'],
+[11.4,92.6,'The one-tree peninsula','',18,'r'],[8.6,94.2,'Oceaxe','d x',18,'l'],[11.4,90.8,'Crimtyphon','d',18,'r'],[7.7,98,'Digrung','d x',20,'r'],[4.2,99.4,'Tydomin’s cave','',24,'l'],[8,104,'Disscourn','',9,'r'],[7.4,108.4,'The burning lake','w',15,'r'],
+[10.6,111.6,'Hator’s trifork','',20,'r'],[14.6,117,'Walking lightning','',18,'l'],[23.5,121.6,'The thousand steps','',18,'r'],[24.6,128.2,'Catice’s pool','w',22,'l'],[22.6,126.6,'Tydomin','d',20,'l'],[24.2,126.2,'Spadevil','d x',20,'r'],
+[-25,122,'Shaping’s Causeway','',12,'l'],[-26,132.6,'Panawe’s homeland','',12,'l'],
+[24,136.8,'Dreamsinter','',18,'r'],[-13,144,'Broodviol’s pit','',12,'l'],[23,151.2,'Polecrab’s creek','w',12,'r'],
+[20.1,171.2,'Irontick','w',14,'r'],[21.4,170,'Gleameil','d',22,'r'],[19.4,172.6,'Earthrid','d x',22,'l'],[16.4,182,'The living tree','',12,'r'],[-1,215,'Stream mouth','w',18,'l'],
+[-3,223.6,'The lookout','',18,'l'],[.2,230.6,'The white cliff','',20,'r'],[-2.6,234.6,'Leehallfae','d',22,'l'],[8.2,240.4,'The three statues','',22,'r'],[5,243.8,'Way out','',22,'l'],
+[8.6,268,'Haunte’s boat','',10,'r'],[9.8,305.8,'Haunte’s cave','',20,'l'],[17.4,306.4,'Haunte','d x',24,'r'],[18.6,316.6,'Sarclash','',11,'r'],[-9.4,317.6,'Adage','',11,'r'],[-4.8,312.4,'The standing stones','',24,'l'],[-1.4,308.4,'The black spire','',26,'l'],[2,312.8,'Mornstab Pass','',15,'r'],[-2.5,310.6,'Sullenbode','d',22,'l'],
+[1.4,321.3,'The rose forest','',24,'r'],[1.8,329.4,'Maskull','d x',16,'l'],[16.6,333.4,'Alppain','',12,'r'],[.8,339,'The gate','',18,'r']];
+const grin='<svg viewBox="0 0 19 12" aria-hidden="true"><path d="M1 1C3 13 16 13 18 1 13 5 6 5 1 1ZM5 3.6V8M8 4.4V9.6M11 4.4V9.6M14 3.6V8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>';
+const cross='<svg viewBox="0 0 12 12" style="width:11px" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10" stroke="#fff" stroke-width="1.8"/></svg>';
+const secs=[...document.querySelectorAll('.tx section')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let svg,cam=[1,20,50],anim=0,cur=-1,lab=[],rule,W,H;
+const draw=()=>{const[cx,cn,h]=cam,k=H/h,w=W/k;
+  svg.setAttribute('viewBox',`${X(cx-w/2).toFixed(1)} ${Y(cn+h/2).toFixed(1)} ${(w*U).toFixed(1)} ${(h*U).toFixed(1)}`);
+  svg.classList.toggle('near',k>14.5);const left=innerWidth>860?54:44;
+  for(const l of lab){const px=(l.x-cx)*k+W/2,py=(cn-l.n)*k+H/2,on=k*(innerWidth>860?1:1.5)>=l.z&&px>left+4&&px<W-4&&py>14&&py<H-14;let side=l.s;if(side==='r'&&px+l.w+20>W)side='l';if(side==='l'&&px-l.w-20<left)side='r';if(on&&((side==='r'&&px+l.w+20>W)||(side==='l'&&px-l.w-20<left))){l.e.style.display='none';continue}
+    l.e.style.display=on?'':'none';if(!on)continue;l.e.classList.toggle('r',side==='r');l.e.classList.toggle('l',side==='l');l.e.style.transform=`translate(${Math.round(side==='r'?px+13:px-l.w-13)}px,${Math.round(py-l.h/2)}px)`}
+  const st=k>30?2:k>13?5:10,big=st*(st===2?5:2);let s='';for(let n=Math.ceil((cn-h/2)/st)*st;n<=cn+h/2;n+=st){if(n<0||n>330)continue;const y=((cn+h/2-n)*k).toFixed(1),b=n%big===0;s+=`<i class="${b?'b':''}" style="top:${y}px"></i>`+(b?`<b style="top:${y}px">${n}</b>`:'')}
+  rule.innerHTML=s+'<u>miles north</u>'};
+const fit=c=>{const w=innerWidth>860?0:1;return w?[c[0],c[1],c[2]*Math.min(1,H/W*1.02)]:c};
+const go=(to,ms=1100)=>{cancelAnimationFrame(anim);if(still||document.hidden){cam=to;draw();return}const a=cam.slice(),t0=performance.now(),step=t=>{const u=Math.min(1,(t-t0)/ms),e=u<.5?4*u*u*u:1-(-2*u+2)**3/2;cam=[a[0]+(to[0]-a[0])*e,a[1]+(to[1]-a[1])*e,a[2]*(to[2]/a[2])**e];draw();if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+const seek=force=>{const line=innerWidth>860?innerHeight*.55:innerHeight*.76;let i=secs.findIndex(s=>s.getBoundingClientRect().bottom>line);if(i<0)i=secs.length-1;if(i!==cur||force){cur=i;const c=fit(secs[i].dataset.c.split(',').map(Number));force?(cancelAnimationFrame(anim),cam=c,draw()):go(c)}};
+const size=()=>{W=pane.clientWidth;H=pane.clientHeight;for(const l of lab){l.e.style.display='';l.w=l.e.offsetWidth;l.h=l.e.offsetHeight}seek(true)};
+const boot=async()=>{const r=await fetch('map.svg');if(!r.ok)throw 0;const t=await r.text(),d=new DOMParser().parseFromString(t,'image/svg+xml').documentElement;
+  svg=document.importNode(d,true);svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('role','img');svg.setAttribute('aria-label','Map of Tormance, following the text beside it');
+  pane.replaceChildren(svg);
+  for(const[x,n,t,k,z,s]of L){const e=document.createElement('div');e.className='lb '+k;if(k)e.innerHTML=k==='d'?grin:k==='d x'?cross:'';e.append(t);pane.append(e);lab.push({x,n,z,s,e})}
+  rule=document.createElement('div');rule.className='rule';rule.setAttribute('aria-hidden','true');pane.append(rule);
+  const z=document.createElement('div');z.className='zm';z.innerHTML='<button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show the whole sheet">↕</button>';pane.append(z);
+  const zoom=f=>go([cam[0],cam[1],Math.max(8,Math.min(366,cam[2]*f))],350);$('zin').onclick=()=>zoom(.62);$('zout').onclick=()=>zoom(1.6);$('zall').onclick=()=>go([0,167,366],900);
+  let p=null;svg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;cancelAnimationFrame(anim);p=[e.clientX,e.clientY,...cam];svg.setPointerCapture(e.pointerId);svg.classList.add('drag')});
+  svg.addEventListener('pointermove',e=>{if(!p)return;const k=H/cam[2];cam=[p[2]-(e.clientX-p[0])/k,p[3]+(e.clientY-p[1])/k,cam[2]];draw()});
+  for(const ev of['pointerup','pointercancel'])svg.addEventListener(ev,()=>{p=null;svg.classList.remove('drag')});
+  if(document.fonts)await document.fonts.ready;size();new ResizeObserver(size).observe(pane);addEventListener('scroll',()=>seek(),{passive:true})};
+boot().catch(()=>{$('load')&&($('load').textContent='The large map needs a web server. Run “python3 -m http.server” in the site folder.')});
+}
+</script>
+</body>
+</html>

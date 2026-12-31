@@ -4,6 +4,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
 | Folder | Work |
 | --- | --- |
+| `tormance/` | An atlas of David Lindsay's *A Voyage to Arcturus* (1920): the planet, the route, the names |
 | `the-land-is-mine/` | The Twelve Minor Prophets in quatrains, beside a map that changes with the poem |
 | `the-other-wise-man/` | The travels of Artaban, from Henry van Dyke's *The Story of the Other Wise Man* (1895) |
 
@@ -11,7 +12,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
     python3 -m http.server
 
-Then open <http://localhost:8000>. *The Land Is Mine* loads its text and map from separate files, so opening `index.html` straight from disk won't work.
+Then open <http://localhost:8000>. *The Land Is Mine* and *Tormance* load their maps from separate files, so opening `index.html` straight from disk won't work.
 
 ## Add a work
 
@@ -23,6 +24,12 @@ Then open <http://localhost:8000>. *The Land Is Mine* loads its text and map fro
 
 On GitHub: Settings › Pages › Deploy from a branch › `main`, `/ (root)`. Enter the domain under Custom domain on the same page.
 
+## Redraw Tormance
+
+    node tormance/build/build-map.js
+
+writes `tormance/map.svg`. The road is in `tormance/build/route.json`, in miles east and north of Maskull's landing. The three `strip-*.webp` overviews are renderings of the same sheet and need re-shooting if it changes.
+
 ## Sources
 
-Map geography from Natural Earth (public domain). Scripture from the King James Version. Fonts: Goudy Bookletter 1911 and Sorts Mill Goudy; licenses in `assets/`.
+Map geography from Natural Earth (public domain). Scripture from the King James Version. *A Voyage to Arcturus* from Project Gutenberg, no. 1329. Fonts: Goudy Bookletter 1911, Sorts Mill Goudy and Federant; licenses in `assets/`.
