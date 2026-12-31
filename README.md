@@ -1,6 +1,6 @@
 # Bailiwick
 
-Poems and maps by Neil Wick. A static site: no build step, no trackers, no outside requests.
+Artifacts and such like by Neil Wick and A. Clanker. A static site: no build step, no trackers, no outside requests.
 
 | Folder | Work |
 | --- | --- |
