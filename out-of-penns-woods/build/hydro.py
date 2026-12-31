@@ -3,7 +3,7 @@ from numba import njit
 from scipy.ndimage import gaussian_filter
 D=np.load('dem.npz')
 @njit
-def flood(z):
+def flood(z,sea):
     H,W=z.shape; N=H*W
     par=np.full(N,-1,np.int64); done=np.zeros(N,np.uint8); order=np.empty(N,np.int64); k=0
     hz=np.empty(N*2,np.float64); hi=np.empty(N*2,np.int64); n=0
@@ -12,7 +12,7 @@ def flood(z):
     # heap ops inline
     for y in range(H):
         for x in range(W):
-            if y==0 or x==0 or y==H-1 or x==W-1 or zz[y*W+x]<=0:
+            if y==0 or x==0 or y==H-1 or x==W-1 or sea[y,x]:
                 i=y*W+x; done[i]=1
                 c=n; n+=1; v=zz[i]
                 while c>0:
@@ -54,9 +54,39 @@ def flood(z):
         i=order[t]
         if par[i]>=0: acc[par[i]]+=acc[i]
     return par,acc
+from scipy.ndimage import distance_transform_edt
+from PIL import Image,ImageDraw
+from shapely.geometry import shape,box
+from build_util import M
+OCEAN=box(-91,34,-71.5,43.6)
+LAND=[shape(f['geometry']).buffer(0).intersection(OCEAN) for f in json.load(open('dl/ne_10m_land.json'))['features']]
+def seamask(ext,W,H):
+    x0,y0,w,h=ext; res=w/W; im=Image.new('1',(W,H),1); d=ImageDraw.Draw(im)
+    for g in LAND:
+        for p in (g.geoms if hasattr(g,'geoms') else [g]):
+            if p.is_empty or p.geom_type!='Polygon': continue
+            d.polygon([((M(c)[0]-x0)/res,(y0+h-M(c)[1])/res) for c in p.exterior.coords],fill=0)
+            for i in p.interiors: d.polygon([((M(c)[0]-x0)/res,(y0+h-M(c)[1])/res) for c in i.coords],fill=1)
+    return np.array(im,bool)
+LAKE=[shape(f['geometry']).buffer(0) for f in json.load(open('dl/ne_10m_lakes.json'))['features'] if (f['properties'].get('name') or '') in('Lake Erie','Lake Ontario')]
+def lakemask(ext,W,H):
+    x0,y0,w,h=ext; res=w/W; im=Image.new('1',(W,H),0); d=ImageDraw.Draw(im)
+    for g in LAKE:
+        for p in (g.geoms if hasattr(g,'geoms') else [g]):
+            d.polygon([((M(c)[0]-x0)/res,(y0+h-M(c)[1])/res) for c in p.exterior.coords],fill=1)
+    return np.array(im,bool)
 def run(n,ext,thr):
-    z=gaussian_filter(D[n].astype(np.float64),0.8); z[D[n]<=0]=0
-    H,W=z.shape; par,acc=flood(z); PARS[n]=par; zz=D[n].ravel()
+    z=gaussian_filter(D[n].astype(np.float64),0.8); low=D[n]<=0
+    # tidewater lies at zero: give it a channel, deepest in the middle, so that a river runs on through it to the open sea
+    H,W=z.shape; sea=seamask(ext,W,H); z[low]=-0.5*np.minimum(distance_transform_edt(low),12)[low]; z[sea]=-60
+    # dams and narrow gorges block a river at this grain, so the surveyed channels are cut into the ground first
+    if n!='wide':
+        cut=lines(n); cut[:3]=cut[-3:]=0; cut[:,:3]=cut[:,-3:]=0          # not at the edge, where a river coming in would be turned round
+        z[cut]-=120
+    else:
+        a,b,c,d=E_['pa']; yy,xx=np.nonzero(lines('pa')); r=c/2720; q=np.zeros_like(low)
+        q[((ext[1]+ext[3]-(b+d-(yy+.5)*r))/(ext[2]/W)).astype(int),((a+(xx+.5)*r-ext[0])/(ext[2]/W)).astype(int)]=1; z[q]-=120
+    par,acc=flood(z,sea|lakemask(ext,W,H)); PARS[n]=par; zz=D[n].ravel()
     st=(acc>=thr)
     kids=np.zeros(H*W,int)
     idx=np.nonzero(st)[0]
@@ -73,15 +103,15 @@ def run(n,ext,thr):
                 j=par[j]
             if len(p)>1: segs.append((float(acc[p[-2]])*res*res/1e6,[(x0+(q%W+.5)*res, y0+h-(q//W+.5)*res) for q in p], [zz[q] for q in p]))
     return segs
+from burn import lines
 PARS={}
 E_={'pa':(-9006000,4779000,736000,460000),'se':(-8690000,4795000,400000,250000),'wide':(-10090000,4055000,2080000,1300000)}
 from shapely.geometry import LineString
 out={}
-for n,thr in(('pa',2200),('se',2200),('wide',2600)):
+for n,thr in(('pa',1300),('se',2200),('wide',2600)):
     s=run(n,E_[n],thr); res=E_[n][2]/2720
     r=[]
     for a,p,zs in s:
-        if max(zs)<=0: continue
         l=LineString(p)
         # smooth: 5-point moving average, ends fixed
         c=np.array(p); 

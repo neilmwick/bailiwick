@@ -20,6 +20,8 @@ var C = { sea: "#cfd9d3", coast: "#8fa39b", river: "#5d8296", ink: "#2c2418", ha
 
 var GEO, CTY = [], PLACES = [], ROUTES = {}, SECS = [], cur = -1, free = false;
 var YEAR = 1638, NOW = 16381231;            // NOW is the date the county lines are drawn for, YYYYMMDD
+/* basin (Mercator km²), the scale from which a stream of that size is named, size of its lettering */
+var NAMED = [[17000, 0.25, 15], [5000, 0.55, 14], [1700, 0.95, 13.5], [700, 1.6, 13], [380, 2.3, 12.5], [190, 3.2, 12], [0, 4.6, 12]], hot = null;
 var LAYER = { counties: true, purchases: false, lines: false, scull: false }, scullAlpha = 0.88;
 var tags = {}, picked = null, suppressSpy = 0;
 
@@ -55,7 +57,7 @@ function decode(g) {
   Object.keys(g.lines).forEach(function (k) { g.lines[k] = pathOf([local(g.lines[k])], true); });
   g.purchases = g.purchases.map(function (p) { var r = p[2].map(local); return { name: p[0], year: p[1], rings: r, path: pathOf(r), x: p[3] - OX, y: p[4] - OY, note: p[5] }; });
   /* rivers, sorted by the size of their basins into classes that appear one by one as the map comes closer */
-  g.classes = [[30000, 0, 2.6], [9000, 0.2, 1.9], [2600, 0.45, 1.35], [900, 0.85, 1.0], [320, 1.7, 0.8], [0, 3.2, 0.6]];   // basin km², nearest scale, width
+  g.classes = [[30000, 0, 2.6], [9000, 0.2, 1.9], [2600, 0.45, 1.35], [900, 0.8, 1.0], [320, 1.35, 0.8], [120, 2.1, 0.7], [0, 3.2, 0.6]];   // basin km², nearest scale, width
   Object.keys(g.rivers).forEach(function (lv) {
     var ps = g.classes.map(function () { return new Path2D(); });
     g.rivers[lv].forEach(function (r) {
@@ -65,6 +67,14 @@ function decode(g) {
     });
     g.rivers[lv] = ps;
   });
+  /* the named streams: each a line from its head to its mouth, with the size of its basin */
+  g.streams = g.streams.map(function (r) {
+    var x = r[2] - OX, y = r[3] - OY, d = [[x, y]], len = [0];
+    for (var i = 4; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; d.push([x, y]); len.push(len[len.length - 1] + Math.hypot(r[i], r[i + 1])); }
+    var k = 0; while (r[1] < NAMED[k][0]) k++;
+    return { t: r[0], a: r[1], from: NAMED[k][1], fs: NAMED[k][2], d: d, len: len, total: len[len.length - 1], box: boxOf([d]), path: pathOf([d], true) };
+  }).sort(function (a, b) { return b.a - a.a; });
+  g.widePath = pathOf(g.wide.map(local));
   Object.keys(g.routes).forEach(function (id) {
     var r = g.routes[id], d = local(r.d), len = [0];
     for (var i = 1; i < d.length; i++) len.push(len[i - 1] + Math.hypot(d[i][0] - d[i - 1][0], d[i][1] - d[i - 1][1]));
@@ -232,8 +242,11 @@ function draw() {
     ctx.strokeStyle = "rgba(90,50,20,.75)"; ctx.lineWidth = 1.3 / V.s; ctx.stroke(p.path);
   });
   /* water */
-  ctx.fillStyle = C.sea; ctx.fill(GEO.waterPath, "evenodd"); ctx.strokeStyle = C.coast; ctx.lineWidth = 0.8 / V.s; ctx.stroke(GEO.waterPath);
   rivers(km);
+  world(); ctx.lineJoin = "round";
+  if (km > 1.1) { ctx.strokeStyle = C.river; ctx.lineWidth = 1.8 / V.s; ctx.stroke(GEO.widePath); }      // the lower Susquehanna and Delaware at their true breadth
+  ctx.strokeStyle = C.coast; ctx.lineWidth = 1.6 / V.s; ctx.stroke(GEO.waterPath);
+  ctx.fillStyle = C.sea; if (km > 1.1) ctx.fill(GEO.widePath, "evenodd"); ctx.fill(GEO.waterPath, "evenodd");
   screen();
   if (over) { ctx.globalCompositeOperation = "source-over"; picture("scull", SCULL, scullAlpha); if (km > 2.2) { load("scullse", "img/scull-1775-southeast.webp"); picture("scullse", SCULLSE, scullAlpha); } }
   world(); ctx.lineJoin = "round"; ctx.lineCap = "round";
@@ -257,6 +270,7 @@ function draw() {
   drawn.forEach(function (c) {
     if (c === picked || (tags["c:" + c.name] && c.st === "PA")) { ctx.strokeStyle = C.accent; ctx.lineWidth = 3 / V.s; ctx.stroke(isClaim(c) ? c.claimPath : c.path); }
   });
+  if (hot) { ctx.strokeStyle = "rgba(255,252,240,.85)"; ctx.lineWidth = 6 / V.s; ctx.stroke(hot.path); ctx.strokeStyle = C.seaway; ctx.lineWidth = 3 / V.s; ctx.stroke(hot.path); }
   /* routes */
   var grow = reduced ? 1 : Math.min(1, (performance.now() - t0Route) / 1500), any = false;
   Object.keys(ROUTES).forEach(function (id) { if (tags[id]) { any = true; route(ROUTES[id], 1 - Math.pow(1 - grow, 2)); } });
@@ -356,12 +370,27 @@ function labels(km, over) {
       return turned(r.label, m, an, font, r.kind === "sea" ? C.seaway : "#6d2417", false, -13);
     });
   });
+  if (hot) stream(hot, true);
+  if (!over) GEO.streams.forEach(function (r) { if (r.a > 5000) stream(r); });
   if (!over) GEO.names.forEach(function (n) {
     if (km < n.lo || km > n.hi || (n.from && n.from > YEAR) || (LAYER.lines && n.k === "v")) return;
     var st = n.k === "s", font = (n.k === "r" || n.k === "w" ? "italic " : "") + (n.k === "v" ? "italic " : "") + n.fs * (n.k === "r" || n.k === "m" ? 1.12 : 1) + "px " + SERIF;
     turned(n.t, [n.x, n.y], n.a, font, n.k === "r" || n.k === "w" ? "#3f6679" : st ? "rgba(58,36,21,.62)" : "#5a3d22", false, n.k === "r" ? -7 : 0);
   });
   pl.filter(function (p) { return !p.on && p.tier > 1; }).forEach(place);
+  if (!over) GEO.streams.forEach(function (r) { if (r.a <= 5000) stream(r); });
+
+  /* a stream is named along its own water, wherever the line runs straightest, and again farther on if it is long */
+  function stream(r, force) {
+    if ((r === hot) !== !!force || (!force && km < r.from) || !seen(r.box)) return;
+    var fs = r.fs * (VW < 520 ? 0.9 : 1) * (force ? 1.1 : Math.min(1.15, 1 + Math.max(0, km / r.from - 1) * 0.02)), font = "italic " + (force ? "600 " : "") + fs.toFixed(1) + "px " + SERIF, put = [];
+    spots(r, font, fs).some(function (q) {
+      var x = X(q[0]), y = Y(q[1]); if (x < 0 || y < 0 || x > VW || y > VH) return false;
+      if (put.some(function (o) { return Math.hypot(o[0] - x, o[1] - y) < 560; })) return false;
+      if (turned(r.t, q, q[2], font, C.seaway, false, q[3])) put.push([x, y]);
+      return put.length > 2;
+    });
+  }
 
   function turned(t, at, an, font, fill, force, lift) {
     var w = width(t, font), h = +font.match(/([\d.]+)px/)[1], x = X(at[0]) - Math.sin(an) * (lift || 0), y = Y(at[1]) + Math.cos(an) * (lift || 0), bs = [], n = Math.max(1, Math.round(w / h));
@@ -370,6 +399,36 @@ function labels(km, over) {
     bs.forEach(function (b) { boxes.push(b); });
     ctx.save(); ctx.translate(x, y); ctx.rotate(an); text(t, -w / 2, 0, font, fill); ctx.restore(); return true;
   }
+}
+/* places along a stream where its name would sit well at this scale, best first: [x, y, angle, lift] */
+var SPOT = { s: 0, by: {} };
+function spots(r, font, fs) {
+  if (SPOT.s !== V.s) SPOT = { s: V.s, by: {} };
+  var key = r.t + r.a + font; if (SPOT.by[key]) return SPOT.by[key];
+  var w = width(r.t, font), run = Math.min(r.total, w * 1.12 / V.s), step = Math.max(26 / V.s, r.total / 160), out = [];
+  if (r.total * V.s > w * 0.7) for (var m = run / 2; m <= r.total - run / 2 + 1; m += step) {
+    var a = along(r, m - run / 2), b = along(r, m + run / 2); if (b[0] < a[0]) { var c = a; a = b; b = c; }
+    var L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; if (L * V.s < w * (r.a > 17000 ? 0.66 : 0.74)) continue;
+    var ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, up = 0, dn = 0;
+    for (var i = 1; i < 8; i++) { var p = along(r, m - run / 2 + run * i / 8), h = (-(p[0] - a[0]) * uy + (p[1] - a[1]) * ux) * V.s; up = Math.max(up, h); dn = Math.min(dn, h); }
+    [1, -1].forEach(function (side) {                                      // above the water or below it
+      var off = (side > 0 ? up : -dn) + fs * 0.62 + 2; if (off > fs * (r.a > 17000 ? 2.3 : 1.7)) return;
+      out.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, -Math.atan2(uy, ux), -off * side, up - dn + off * 0.6 + Math.abs(uy) * 7 + Math.abs(m / r.total - 0.6) * 4]);
+    });
+  }
+  return SPOT.by[key] = out.sort(function (p, q) { return p[4] - q[4]; });
+}
+/* the named stream under the pointer, if the map is close enough to have drawn it */
+function streamAt(p, reach) {
+  var km = V.s * 1000, x = unX(p[0]), y = unY(p[1]), m = reach / V.s, best = [m, null];
+  if (!(LAYER.scull && scullAlpha > 0.5)) GEO.streams.forEach(function (r) {
+    if (km < r.from * 0.75 || x < r.box[0] - m || x > r.box[2] + m || y < r.box[1] - m || y > r.box[3] + m) return;
+    for (var i = 1; i < r.d.length; i++) {
+      var a = r.d[i - 1], b = r.d[i], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y);
+      if (d < best[0]) best = [d, r];
+    }
+  });
+  return best[1];
 }
 function along(r, m) {
   m = Math.max(0, Math.min(r.total, m)); var i = 1; while (i < r.len.length - 1 && r.len[i] < m) i++;
@@ -419,7 +478,7 @@ function setActive(i, o) {
   o = o || {}; i = Math.max(0, Math.min(SECS.length - 1, i)); var s = SECS[i];
   if (i !== cur || free) {
     if (cur >= 0) SECS[cur].el.classList.remove("cur");
-    cur = i; free = false; picked = null; s.el.classList.add("cur"); tags = {}; s.tags.forEach(function (t) { tags[t] = 1; });
+    cur = i; free = false; picked = null; hot = null; s.el.classList.add("cur"); tags = {}; s.tags.forEach(function (t) { tags[t] = 1; });
     /* a few names are both a road and a place, or need a second handle */
     var alias = { "germantown-place": "germantown", "pequea-place": "pequea", "schoharie-place": "schoharie", "redstone-route": "redstone" };
     var here = {}; s.tags.forEach(function (t) { if (t === "redstone-route") return; if (alias[t]) here[alias[t]] = 1; else if (!ROUTES[t] || t === "redstone") here[t] = 1; });
@@ -540,6 +599,7 @@ function up(e) {
   if (!was || e.type === "pointercancel" || moved >= 5 || Object.keys(ptr).length) return;
   var p = pos(e), reach = e.pointerType === "mouse" ? 9 : 18, best = null;
   hits.forEach(function (h) { var d = Math.hypot(h[0] - p[0], h[1] - p[1]); if (d < reach && (!best || d < best[0])) best = [d, h[2]]; });
+  if (hot) { hot = null; redraw(); }
   if (best) askPoint(best[1].x, best[1].y, p[0], p[1], best[1]); else askPoint(unX(p[0]), unY(p[1]), p[0], p[1]);
 }
 canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
@@ -554,7 +614,9 @@ function hover(p) {
   var x = unX(p[0]), y = unY(p[1]), t = $("tip"), h = "", near = hits.filter(function (q) { return Math.hypot(q[0] - p[0], q[1] - p[1]) < 9; })[0], best = [9, null];
   Object.keys(ROUTES).forEach(function (id) { if (tags[id]) ROUTES[id].d.forEach(function (q) { var d = Math.hypot(X(q[0]) - p[0], Y(q[1]) - p[1]); if (d < best[0]) best = [d, ROUTES[id]]; }); });
   var c = drawn.filter(function (c) { return !isClaim(c) && holds(c, x, y); }).pop(), cl = drawn.filter(function (c) { return isClaim(c) && holds(c, x, y); })[0];
-  if (near) h = esc(near[2].name) + (near[2].also ? "<i>" + esc(near[2].also) + "</i>" : ""); else if (best[1]) h = esc(best[1].label) + (best[1].note ? "<i>" + esc(best[1].note) + "</i>" : "");
+  var st = near || best[1] ? null : streamAt(p, 6);
+  if (st) h = esc(st.t) + (c ? "<i>" + esc(title(c)) + ", " + YEAR + "</i>" : "");
+  else if (near) h = esc(near[2].name) + (near[2].also ? "<i>" + esc(near[2].also) + "</i>" : ""); else if (best[1]) h = esc(best[1].label) + (best[1].note ? "<i>" + esc(best[1].note) + "</i>" : "");
   else if (c) h = esc(title(c)) + "<i>" + (c.st !== "PA" ? esc(STATES[c.st]) + ", " : "") + YEAR + "</i>";
   if (cl) h += "<i>Also " + esc(title(cl)) + ", " + esc(STATES[cl.st]) + "</i>";
   if (!h) { t.classList.remove("on"); return; }
@@ -565,18 +627,25 @@ function hover(p) {
 var INDEX = [], sel = 0, found = [];
 function buildIndex() {
   var by = {}; CTY.forEach(function (c) { if (unset(c)) return; var k = c.name + "|" + c.st; if (!by[k]) by[k] = { t: c.name + (/District|Triangle/.test(c.name) ? "" : " County"), s: STATES[c.st] || c.st, c: c, pa: c.st === "PA" ? 0 : 1, from: c.from }; });
-  INDEX = Object.keys(by).map(function (k) { return by[k]; }).concat(PLACES.map(function (p) { return { t: p.name, s: p.also || "town", p: p, pa: 0.5 }; }));
+  INDEX = Object.keys(by).map(function (k) { return by[k]; }).concat(PLACES.map(function (p) { return { t: p.name, s: p.also || "town", p: p, pa: 0.5 }; }))
+    .concat(GEO.streams.map(function (r) { return { t: r.t, r: r, pa: 0.7 }; }));
+}
+/* where a stream ends, by the modern county or state */
+function mouth(r) {
+  var e = r.d[r.d.length - 1], c = CTY.filter(function (c) { return c.to > 19000000 && !isClaim(c) && !unset(c) && holds(c, e[0], e[1]); })[0];
+  return c ? "ends in " + title(c) + (c.st === "PA" ? "" : ", " + STATES[c.st]) : "stream";
 }
 function suggest() {
   var q = $("q").value.trim().toLowerCase().replace(/['’]/g, ""), ul = $("sug"); sel = 0; found = [];
   if (q) found = INDEX.map(function (e) { var n = e.t.toLowerCase().replace(/['’]/g, ""), a = (e.p && e.p.also || "").toLowerCase(), k = n.indexOf(q) === 0 ? 0 : (" " + n).indexOf(" " + q) >= 0 ? 1 : a.indexOf(q) >= 0 ? 2 : -1; return [k, e]; })
     .filter(function (r) { return r[0] >= 0; }).sort(function (a, b) { return a[0] - b[0] || a[1].pa - b[1].pa || (a[1].t < b[1].t ? -1 : 1); }).slice(0, 9).map(function (r) { return r[1]; });
-  ul.innerHTML = found.length ? found.map(function (e, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + esc(e.t) + "<i>" + esc(e.c && e.pa === 0 ? "Pa., from " + yr(e.from) : e.c ? e.s : e.s) + "</i></li>"; }).join("") : q ? "<li>No county or town by that name</li>" : "";
+  ul.innerHTML = found.length ? found.map(function (e, i) { return '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '">' + esc(e.t) + "<i>" + esc(e.r ? mouth(e.r) : e.c && e.pa === 0 ? "Pa., from " + yr(e.from) : e.c ? e.s : e.s) + "</i></li>"; }).join("") : q ? "<li>No county, town or stream by that name</li>" : "";
   ul.hidden = !q; $("q").setAttribute("aria-expanded", String(!!q));
 }
 function choose(i) {
   var e = found[i]; if (!e) return; $("sug").hidden = true; $("q").value = ""; $("q").blur(); $("q").setAttribute("aria-expanded", "false");
-  if (e.c) { askCounty(e.c, true); return; }
+  hot = null; if (e.c) { askCounty(e.c, true); return; }
+  if (e.r) { stop(); closePop(); hot = e.r; var v = fit(e.r.box, 60); v.s = Math.min(v.s, 0.012); fly(clamp(v)); return; }
   var p = e.p; if (YEAR < p.from || YEAR > p.to) freeYear(YEAR < p.from ? Math.max(1638, p.from) : p.to);
   p.on = true; fly(clamp({ x: p.x, y: p.y, s: Math.max(V.s, 0.0026) })); setTimeout(function () { askPoint(p.x, p.y, X(p.x), Y(p.y), p); }, reduced ? 30 : 1150);
 }

@@ -1,3 +1,4 @@
+import collections
 import json,re,numpy as np,collections
 from shapely.geometry import shape,Polygon,LineString,Point,box,mapping,MultiPolygon
 from shapely.ops import unary_union,transform,split,linemerge
@@ -106,19 +107,111 @@ def pack(rs):
     o.sort(key=lambda r:-r[0]); return o
 # a close-up grid does not see the whole basin: take a big river's size from the wide grid
 from shapely.strtree import STRtree
+CUT={}
+RAW={k:[a for a,p in rv[k]] for k in('pa','se')}
 big=[(a,LineString(p)) for a,p in rv['wide'] if a>2500]; tree=STRtree([b[1] for b in big])
+DN={k:{tuple(p[0]):[i] for i,(a,p) in enumerate(rv[k])} for k in('pa','se')}
 for k in('pa','se'):
-    for r in rv[k]:
-        l=LineString(r[1]); best=0
-        for j in tree.query(l.buffer(1500)):
-            if big[j][0]>best and all(big[j][1].distance(l.interpolate(q,normalized=True))<1500 for q in(.15,.5,.85)): best=big[j][0]
-        # long wide reaches and short close ones: also accept a run of several wide pieces
-        if not best and l.length>4000:
-            hit=[max((big[j][0] for j in tree.query(l.interpolate(q,normalized=True).buffer(1300)) if big[j][1].distance(l.interpolate(q,normalized=True))<1300),default=0) for q in(.1,.3,.5,.7,.9)]
-            if min(hit)>0: best=min(hit)
-        r[0]=max(r[0],best)
+    X0,Y0,W_,H_={'pa':(-9006000,4779000,736000,460000),'se':(-8690000,4795000,400000,250000)}[k]
+    edge=lambda p:min(p[0]-X0,X0+W_-p[0],p[1]-Y0,Y0+H_-p[1])<15000
+    ups=collections.defaultdict(list)
+    for i,r in enumerate(rv[k]): ups[tuple(r[1][-1])].append(i)
+    order=sorted(range(len(rv[k])),key=lambda i:rv[k][i][0]); cut={}
+    for i in order: cut[i]=edge(rv[k][i][1][0]) or any(cut.get(j) for j in ups[tuple(rv[k][i][1][0])])
+    for i,r in enumerate(rv[k]):
+        if not cut[i]: continue
+        l=LineString(r[1]); P=[l.interpolate(q,normalized=True) for q in(.1,.3,.5,.7,.9)]; best=(1300,0)
+        for j in tree.query(l.buffer(1300)):
+            d=[big[j][1].distance(p) for p in P]
+            if max(d)<1500 and sum(d)<3000: best=min(best,(sum(d)/5,big[j][0]))
+        if not best[1]:
+            hit=[min(((big[j][1].distance(p),big[j][0]) for j in tree.query(p.buffer(1300))),default=(9e9,0)) for p in P]
+            if max(h[0] for h in hit)<1300 and sum(h[0] for h in hit)<3000: best=(0,min(h[1] for h in hit))
+        r[0]=max(r[0],best[1])
+    CUT[k]=cut
+    # a river only grows on its way down
+    for i in sorted(order,key=lambda i:rv[k][i][0]):
+        q=i
+        for _ in range(3000):
+            n=[j for j in DN[k].get(tuple(rv[k][q][1][-1]),[])]
+            if not n or rv[k][n[0]][0]>=rv[k][q][0]: break
+            rv[k][n[0]][0]=rv[k][q][0]; q=n[0]
 rivers={k:pack(v) for k,v in rv.items()}
-# ---------- routes ----------
+# ---------- true banks ----------
+from shapely.geometry import Polygon as Pg
+banks=unary_union([Pg(p[0],p[1:]).buffer(0) for p in json.load(open('banks.json'))])
+tide=box(float(mx(-75.66)),4806000,float(mx(-74.6)),4905000)      # the tidal Delaware: the survey's banks, not the small-scale coast
+low=box(float(mx(-75.66)),4806000,float(mx(-74.6)),4851500)
+water=unary_union([water.difference(tide),banks.intersection(low.buffer(300))]).buffer(0)
+wide=banks.difference(box(float(mx(-75.66)),4700000,float(mx(-74.6)),4851000))
+# ---------- named streams: each name follows its own line ----------
+LOG=[]; AR=[]
+from named import on,cover
+def streams():
+    BAND={'A':(190,2600),'B':(90,270),'C':(36,135)}
+    N=[l.rstrip('\n').split('|') for l in open('streams.txt') if l.strip() and l[0]!='#']
+    lv={}
+    for k in('pa','se'):
+        seg=[(a*.58,[tuple(q) for q in p]) for a,p in rv[k]]; up=collections.defaultdict(list)
+        for i,(a,p) in enumerate(seg): up[p[-1]].append(i)
+        lv[k]=(seg,up)
+    sx0,sy0,sw,sh=EX['se']; rows=[]
+    for n,x,y,b,*sheet in N:
+        x,y=-int(x)*100,int(y)*100
+        k='se' if sx0+6000<x<sx0+sw-6000 and sy0+6000<y<sy0+sh-6000 and not (b.isdigit() and int(b)>3000) else 'pa'
+        if sheet: k=sheet[0]
+        lo,hi=BAND[b] if b in BAND else (int(b)*.6,int(b)*1.6); R=(32000 if b.isdigit() and int(b)>=9000 else 8500 if b.isdigit() else 4300)
+        rows.append([n,x,y,k,lo,hi,R,int(b) if b.isdigit() else (lo*hi)**.5])
+    rows.sort(key=lambda r:-r[7]); taken={'pa':{},'se':{}}; miss=[]
+    # name and water are paired all at once, so that two creeks with neighbouring mouths cannot trade names
+    from scipy.optimize import linear_sum_assignment
+    def cost(r,k,i,a,p):
+        d=np.hypot(p[-1][0]-r[1],p[-1][1]-r[2])
+        if d>=r[6] or (k=='se' and CUT['se'][i]): return 1e6            # a river that runs off the sheet is named on the statewide one
+        sure=r[5]/r[4]<3
+        if sure: a=min((a,RAW[k][i]*.58),key=lambda v:abs(np.log(v/r[7])))
+        if not r[4]<=a<=r[5]: return 1e6
+        return d/(2500 if sure else 700)+(1.6 if sure else .5)*abs(np.log(a/r[7]))+(0 if cover(r[0],p)>.6 else 6)
+    for k in('se','pa'):
+        R=[r for r in rows if len(r)==8 and (r[3]==k or k=='pa')]; seg=lv[k][0]
+        K=np.array([[cost(r,k,i,a,p) for i,(a,p) in enumerate(seg)] for r in R])
+        for u,v in zip(*linear_sum_assignment(K)):
+            r=R[u]; r[3]=k
+            if K[u,v]>=1e6: continue
+            r.append(int(v)); taken[k][int(v)]=r[0]; p=seg[v][1][-1]; LOG.append((r[0],k,round(r[7]),round(seg[v][0]),round(np.hypot(p[0]-r[1],p[1]-r[2]))))
+    for r in rows:
+        if len(r)==8: miss.append((r[0],r[3],round(r[7]),sorted((round(np.hypot(p[-1][0]-r[1],p[-1][1]-r[2])),round(a)) for a,p in lv[r[3]][0])[:3])); r.append(None)
+    # where two unlike waters of a like size meet, say so: which is which must be checked by hand
+    for r in rows:
+        if r[8] is None: continue
+        seg,up=lv[r[3]]; a,p=seg[r[8]]; b=[j for j in up[p[-1]] if j!=r[8] and r[4]<=seg[j][0]<=r[5]]
+        if b: print('FORK',r[0],'|',round(r[7]),'| has',round(a),'| other',[(round(seg[j][0]),taken[r[3]].get(j)) for j in b],r[1],r[2])
+    out=[]
+    own=[(r[0],LineString(lv[r[3]][0][r[8]][1]),lv[r[3]][0][r[8]][0]) for r in rows if r[8] is not None]; ot=STRtree([o[1] for o in own])
+    def theirs(p,n,a):
+        """does this reach already belong to another name, on either sheet?"""
+        l=LineString(p); q=[l.interpolate(t,normalized=True) for t in(.2,.4,.6,.8)]
+        return any(own[j][0]!=n and .6<own[j][2]/a<1.7 and max(own[j][1].distance(x) for x in q)<330 for j in ot.query(l.buffer(330)))
+    for r in rows:
+        if r[8] is None: continue
+        seg,up=lv[r[3]]; i=r[8]; path=list(seg[i][1])
+        while True:
+            u=[j for j in up[seg[i][1][0]] if j not in taken[r[3]] and cover(r[0],seg[j][1])>.45]
+            if not u and cover(r[0],path)<.1: u=[j for j in up[seg[i][1][0]] if j not in taken[r[3]]]      # nothing named yet: still in a modern reservoir
+            if not u: break
+            j=max(u,key=lambda j:seg[j][0])
+            path=seg[j][1][:-1]+path; i=j
+        AR.append((r[0],r[3],round(r[7]),round(RAW[r[3]][r[8]]*.58),round(LineString(path).length*.76/1000)))
+        while len(path)>2 and not on(r[0],*path[0]) and not on(r[0],*path[1]): path=path[1:]      # the head carries another name, or none
+        cv=cover(r[0],path,40)
+        if cv<.8: print('UNPROVED',r[0],r[3],round(seg[r[8]][0]),'covered',round(cv,2),r[1],r[2])
+        l=LineString(path).simplify(130); q=[(round(a),round(b)) for a,b in l.coords]
+        d=[q[0][0],q[0][1]]
+        for u,v in zip(q,q[1:]): d+=[v[0]-u[0],v[1]-u[1]]
+        out.append([r[0].replace(' (east)',''),round(r[7]/.58) if r[7]>=9000 or r[5]/r[4]<3 else round(RAW[r[3]][r[8]]),*d])
+    print('BAND',[q for q in AR if q[2]==703 or q[4]<1.0*q[3]**.5*.55])
+    print('streams',len(out),'missed',miss); print('LOOSE',[l for l in LOG if l[4]>2500 or not .72<l[3]/l[2]<1.4 and l[2] not in(703,156,70)]); return out
+STREAMS=streams()# ---------- routes ----------
 par=np.load('par.npz')
 def node(n,ll):
     x0,y0,w,h=EX[n]; res=w/2720; x,y=M(ll); return int((x-x0)/res),int((y0+h-y)/res)
@@ -240,5 +333,5 @@ for (n,a),(m_,b) in zip(way,way[1:]):
 mk.append(['Pittsburgh',round(d0,1)]); print('profile',len(prof),d0,max(p[1] for p in prof))
 json.dump({'w':way and mk,'p':prof},open('profile.json','w'))
 T=t['arcs']
-geo={'ext':EX,'q':[sx,sy,tx,ty],'arcs':[[v for d in a for v in d] for a in T],'cty':cty,'claims':claims,'water':flat(water),'rivers':rivers,'routes':R_,'purchases':PUR,'lines':L,'state':state,'fam':[tc(n) for n in rn],'profile':{'towns':mk,'pts':prof}}
+geo={'ext':EX,'q':[sx,sy,tx,ty],'arcs':[[v for d in a for v in d] for a in T],'cty':cty,'claims':claims,'water':flat(water.simplify(60)),'wide':flat(wide),'streams':STREAMS,'rivers':rivers,'routes':R_,'purchases':PUR,'lines':L,'state':state,'fam':[tc(n) for n in rn],'profile':{'towns':mk,'pts':prof}}
 s=json.dumps(geo,separators=(',',':'),ensure_ascii=False); open('out/geo.json','w').write(s); print(len(s))

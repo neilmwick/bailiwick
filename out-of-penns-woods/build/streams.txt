@@ -1,0 +1,403 @@
+# name | mouth x | mouth y (Web Mercator, hundreds of metres, x west) | basin km2 where the service gave it, or the band it fell in
+Delaware|83730|48470|26000
+Schuylkill|83708|48480|4900
+Lehigh|83716|49666|3500
+Susquehanna|84700|48040|70000
+North Branch Susquehanna|85489|49946|29000
+West Branch Susquehanna|85489|49941|18000
+Juniata|85733|49238|8800
+Allegheny|89076|49306|30000
+Monongahela|89076|49306|19000
+Ohio|90060|48101|40000
+Potomac|86330|47820|20000
+Youghiogheny|88911|49177|4500
+Beaver River|89378|49674|8100
+Shenango River|89478|50061|2700
+Mahoning River|89479|50067|2900
+Kiskiminetas River|88688|49651|4900
+Conemaugh River|88448|49367|3560
+Clarion River|88698|50287|3200
+French Creek|88855|50703|3200
+Cheat River|88947|48287|3600
+Chemung River|85176|51492|6700
+Tioga River|85824|51834|3570
+Lackawaxen River|83474|50844|1500
+Callicoon Creek|83557|51257|290
+Beaver Kill|83636|51596|780
+East Branch Delaware River|83800|51519|2100
+West Branch Delaware River|83843|51540|1630
+Neversink River|83151|50651|900
+Mongaup River|83216|50753|530
+Shohola Creek|83389|50824|220
+Bush Kill|83480|50260|A
+McMichael Creek|83636|50110|290
+Brodhead Creek|83694|50105|700
+Musconetcong River|83702|49523|400
+Paulins Kill|83588|50005|460
+Tohickon Creek|83557|49274|290
+Assunpink Creek|83236|48973|235
+Pequest River|83583|49870|405
+Pohopoco Creek|84238|49851|285
+Jordan Creek|83989|49532|215
+Little Lehigh Creek|84003|49537|490
+Tobyhanna Creek|84212|50303|334
+Crosswicks Creek|83181|48875|375
+Neshaminy Creek|83392|48762|600
+Rancocas Creek|83472|48720|900
+Perkiomen Creek|84004|48834|940
+Manatawny Creek|84223|49012|237
+Maiden Creek|84546|49276|560
+Little Schuylkill River|84632|49504|355
+Tulpehocken Creek|84548|49162|570
+Brandywine Creek|84083|48270|840
+East Branch Brandywine Creek|84213|48548|320
+West Branch Brandywine Creek|84213|48548|330
+Christina River|84051|48243|A
+Cayuta Creek|85166|51583|370
+Cowanesque River|85845|51612|780
+Crooked Creek|85860|51495|350
+Tunkhannock Creek|84544|50916|1070
+South Branch Tunkhannock Creek|84463|50958|265
+Meshoppen Creek|84660|51031|295
+Wyalusing Creek|84901|51103|570
+Wysox Creek|85028|51269|260
+Sugar Creek|85114|51311|480
+Mehoopany Creek|84666|50973|320
+Bowman Creek|84540|50886|310
+Towanda Creek|85079|51235|720
+Roaring Creek|85193|50036|225
+Catawissa Creek|85125|50054|395
+Nescopeck Creek|84863|50201|450
+Lackawanna River|84374|50627|900
+Huntington Creek|85005|50278|295
+Fishing Creek|85122|50088|1000
+Chest Creek|87643|49942|335
+Clearfield Creek|87273|50160|1020
+Moshannon Creek|86937|50231|710
+Sinnemahoning Creek|86720|50511|2700
+Driftwood Branch Sinnemahoning|86977|50621|790
+First Fork Sinnemahoning|86919|50592|640
+Kettle Creek|86648|50569|640
+Bald Eagle Creek|86161|50324|2000
+Beech Creek|86348|50220|445
+Spring Creek|86593|50040|375
+Fishing Creek|86253|50305|470
+Pine Creek|86015|50376|2540
+Little Pine Creek|86121|50578|465
+Babb Creek|86141|50944|335
+Chillisquaque Creek|85562|50023|290
+Loyalsock Creek|85654|50470|1280
+Lycoming Creek|85760|50460|700
+Larrys Creek|85961|50443|230
+Muncy Creek|85498|50433|530
+Wiconisco Creek|85684|49441|300
+Mahantango Creek|85653|49552|425
+Mahanoy Creek|85544|49715|405
+Shamokin Creek|85506|49890|355
+Penns Creek|85554|49755|1400
+Middle Creek|85554|49749|440
+West Branch Mahantango Creek|85645|49582|230
+Standing Stone Creek|86835|49360|340
+Little Juniata River|86905|49478|890
+Frankstown Branch Juniata|86905|49478|1020
+Spruce Creek|86981|49548|285
+Yellow Creek|87129|48860|250
+Dunning Creek|87359|48688|510
+Raystown Branch Juniata|86802|49322|2500
+Great Trough Creek|86981|49175|225
+Aughwick Creek|86644|49191|800
+Kishacoquillas Creek|86357|49525|490
+Honey Creek|86380|49625|240
+Tuscarora Creek|86139|49437|700
+Swatara Creek|85420|48924|1480
+Little Swatara Creek|85143|49248|255
+Shermans Creek|85742|49217|630
+Conodoguinet Creek|85611|49047|1310
+Yellow Breeches Creek|85556|48990|565
+Conestoga River|85023|48524|1230
+Cocalico Creek|84855|48827|360
+Pequea Creek|85017|48497|400
+Octoraro Creek|84780|48150|540
+Muddy Creek|84928|48355|357
+Deer Creek|84775|48093|440
+Chiques Creek|85193|48734|325
+Codorus Creek|85316|48749|720
+South Branch Codorus Creek|85439|48548|300
+Conewago Creek|85386|48822|1340
+Bermudian Creek|85636|48673|285
+Conococheague Creek|86627|48095|1450
+West Branch Conococheague Creek|86606|48308|527|pa
+Back Creek|86608|48437|241
+Antietam Creek|86506|47936|750
+Monocacy River|86142|47940|1900
+Wills Creek|87680|48150|655
+Town Creek|87435|47969|406
+Elk Creek|89470|51646|255
+Conneaut Creek|89663|51558|495
+Potato Creek|87267|51429|580
+Oswayo Creek|87216|51651|640
+Brokenstraw Creek|88231|51359|850
+Conewango Creek|88105|51372|2300
+Kinzua Creek|87913|51404|480
+East Sandy Creek|88800|50616|265
+Oil Creek|88733|50761|850
+Pine Creek|88670|51040|231
+Sandy Creek|88881|50603|415
+South Branch Tionesta Creek|87981|51126|235
+Tionesta Creek|88455|50843|1240
+Sugar Creek|88919|50742|430
+Muddy Creek|89049|51311|217
+Cussewago Creek|89236|51070|250
+Conneaut Outlet|89171|50924|260
+Little Toby Creek|87747|50666|320
+Spring Creek|87867|50715|226
+West Branch Clarion River|87585|50851|252
+Crooked Creek|88563|49759|750
+Mahoning Creek|88458|50023|1100
+Little Mahoning Creek|88162|49970|275
+Redbank Creek|88556|50095|1480
+North Fork Redbank Creek|88028|50358|255
+Quemahoning Creek|87871|48947|255
+Shade Creek|87829|48974|240
+Stonycreek River|87859|49141|1215
+Little Conemaugh River|87859|49142|490
+Blacklick Creek|88278|49318|1000
+Two Lick Creek|88158|49362|500
+Loyalhanna Creek|88448|49367|770
+Buffalo Creek|88713|49636|443
+Tenmile Creek|89054|48635|870
+South Fork Tenmile Creek|89100|48622|515
+Dunkard Creek|88983|48319|610
+Turtle Creek|88894|49227|380
+Redstone Creek|88918|48712|285
+Laurel Hill Creek|88346|48390|325
+Casselman River|88349|48391|1000
+Indian Creek|88514|48613|320
+Jacobs Creek|88771|48844|255
+Sewickley Creek|88808|48992|435
+Raccoon Creek|89450|49628|475
+Chartiers Creek|89107|49348|715
+Little Beaver Creek|89625|49596|1285
+North Fork Little Beaver Creek|89661|49701|480
+Neshannock Creek|89450|50113|630
+Little Shenango River|89493|50722|290
+Connoquenessing Creek|89414|49908|2170
+Slippery Rock Creek|89342|49916|1050
+Wolf Creek|89169|50184|250
+Buffalo Creek|89725|49005|420
+Equinunk Creek|83740|51396|B
+Tenmile River|83512|50945|B
+Calkins Creek|83556|51120|B
+Dyberry Creek|83772|50979|B
+Middle Creek|83693|50832|B
+Wallenpaupack Creek|83662|50828|590
+West Branch Wallenpaupack Creek|83881|50661|B
+Flat Brook|83455|50265|B
+Paradise Creek|83734|50223|109
+Pocono Creek|83708|50095|137
+Pohatcong Creek|83700|49568|B
+Martins Creek|83684|49792|B
+Aquashicola Creek|84172|49817|B
+Black Creek|84320|50043|B
+Lizard Creek|84229|49823|B
+Saucon Creek|83864|49565|B
+Monocacy Creek|83904|49559|B
+Assiscunk Creek|83335|48781|B
+Little Neshaminy Creek|83523|49029|111
+Raccoon Creek|83928|48384|B
+Mantua Creek|83751|48452|B
+Darby Creek|83838|48464|196
+Chester Creek|83885|48423|B
+Pennypack Creek|83493|48699|B
+Oldmans Creek|83983|48348|B
+Wissahickon Creek|83721|48678|B
+East Branch Perkiomen Creek|83998|49020|B
+West Branch Schuylkill River|84804|49586|B
+French Creek|84057|48858|B
+Sacony Creek|84463|49427|B
+Skippack Creek|83987|48876|B
+Swamp Creek|84008|49050|B
+Unami Creek|84021|49127|B
+Buck Run|84351|48567|B
+White Clay Creek|84130|48232|270
+Red Clay Creek|84209|48235|B
+Starrucca Creek|84146|51554|B
+Snake Creek|84364|51637|B
+Wappasening Creek|85006|51647|B
+Mill Creek|85857|51428|B
+South Creek|85495|51694|B
+North Branch Wyalusing Creek|84727|51296|B
+Schrader Creek|85166|51174|B
+South Branch Towanda Creek|85126|51175|B
+Sugar Run Creek|84860|51084|B
+East Branch Tunkhannock Creek|84290|51078|B
+Martins Creek|84363|51043|B
+Little Fishing Creek|85132|50150|B
+Harveys Creek|84621|50447|B
+Spring Brook|84310|50652|B
+Roaring Brook|84239|50719|B
+Little Wapwallopen Creek|84746|50261|B
+Big Wapwallopen Creek|84755|50232|B
+Anderson Creek|87408|50083|B
+Little Clearfield Creek|87282|50080|B
+Mosquito Creek|86950|50297|B
+Black Moshannon Creek|86894|50177|B
+East Fork Sinnemahoning Creek|86854|50908|B
+Sinnemahoning Portage Creek|87078|50872|B
+Trout Run|87257|50588|B
+West Creek|87098|50876|B
+Young Womans Creek|86495|50672|B
+Cross Fork|86629|50839|B
+Marsh Creek|86379|50210|B
+Marsh Creek|86193|51226|B
+Slate Run|86277|50823|B
+Little Muncy Creek|85433|50430|B
+Little Loyalsock Creek|85282|50852|B
+White Deer Creek|85564|50242|B
+White Deer Hole Creek|85591|50272|B
+Antes Creek|85985|50403|B
+Pine Creek|85377|49628|B
+Elk Creek|86224|49929|B
+Shaver Creek|86881|49483|B
+Bald Eagle Creek|87094|49637|B
+Clover Creek|87026|49355|B
+Bobs Creek|87450|48869|B
+Little Aughwick Creek|86781|48852|B
+Blacklog Creek|86730|49029|B
+East Licking Creek|86154|49430|B
+Buffalo Creek|85866|49373|B
+Jacks Creek|86338|49510|B
+Cocolamus Creek|85880|49441|B
+Clark Creek|85668|49191|B
+Middle Spring Creek|86339|48812|B
+Mountain Creek|85914|48870|125
+Muddy Run|86381|48763|108
+Quittapahilla Creek|85288|49167|B
+Conewago Creek (east)|85400|48835|B
+Little Conestoga Creek|85013|48588|B
+Little Chiques Creek|85176|48752|113
+East Branch Codorus Creek|85431|48508|113
+Muddy Creek|84732|48881|133
+South Branch Conewago Creek|85801|48504|B
+Little Conewago Creek|85411|48786|B
+Mill Creek|84943|48660|B
+West Branch Octoraro Creek|84658|48373|B
+Little Wills Creek|87624|48396|B
+Big Cove Creek|86936|48360|B
+Rock Creek|85958|48253|B
+Marsh Creek|85958|48253|200
+Little Brokenstraw Creek|88369|51360|B
+Allegheny Portage Creek|87141|51319|B
+Marvin Creek|87308|51324|B
+East Branch Oil Creek|88796|51215|B
+Hemlock Creek|88566|50793|B
+East Hickory Creek|88396|50980|B
+South Branch French Creek|88945|51465|B
+West Branch French Creek|88846|51609|B
+East Branch Sugar Creek|88900|50870|B
+Conneauttee Creek|89144|51327|B
+Woodcock Creek|89217|51171|B
+LeBoeuf Creek|89040|51464|B
+Licking Creek|88565|50314|B
+Deer Creek|88476|50377|B
+Elk Creek|87646|50747|B
+Mill Creek|88301|50471|B
+Piney Creek|88470|50374|B
+Millstone Creek|88023|50646|B
+Little Sandy Creek|88199|50191|B
+Bear Creek|88691|50246|B
+Cowanshannock Creek|88511|49905|B
+Mill Creek|88002|50354|B
+Plum Creek|88309|49631|B
+South Branch Blacklick Creek|87857|49365|122
+Yellow Creek|88129|49449|170
+Tubmill Creek|88113|49242|B
+South Fork Little Conemaugh|87716|49192|B
+Bens Creek|87861|49074|B
+Beaver Run|88574|49501|B
+Blacklegs Creek|88449|49390|B
+Bull Creek|88786|49530|B
+Pine Creek|89002|49371|B
+Deer Creek|88886|49428|B
+Pigeon Creek|88965|48951|B
+Whiteley Creek|88985|48431|B
+Georges Creek|88962|48351|B
+Peters Creek|88924|49112|B
+Brush Creek|88795|49221|B
+Coxes Creek|88113|48534|B
+Little Chartiers Creek|89209|49065|B
+Cool Spring Creek|89308|50455|B
+Little Neshannock Creek|89408|50251|B
+Little Connoquenessing Creek|89175|49828|B
+Muddy Creek|89256|50094|B
+Brush Creek|89330|49857|B
+Breakneck Creek|89165|49825|B
+Cooks Creek|83708|49505|C
+Tinicum Creek|83558|49364|C
+Bushkill Creek|83730|49680|200
+Little Bushkill Creek|83776|49752|47
+Coplay Creek|84026|49617|C
+Hokendauqua Creek|84035|49648|C
+Trout Creek|84160|49758|C
+North Branch Neshaminy Creek|83718|49071|84
+Mill Creek|83511|49021|56
+Cooper River|83631|48604|C
+Pennsauken Creek|83557|48645|C
+Crum Creek|83850|48458|97
+Ridley Creek|83874|48445|97
+West Branch Chester Creek|83982|48503|49
+Cobbs Creek|83773|48522|C
+Poquessing Creek|83463|48730|C
+Frankford Creek|83567|48633|C
+Northkill Creek|84728|49280|C
+Allegheny Creek|84464|49081|C
+Antietam Creek|84434|49071|C
+Cacoosing Creek|84597|49194|C
+Hay Creek|84382|49054|C
+Hosensack Creek|84076|49278|C
+Mill Creek|84604|49415|C
+Monocacy Creek|84341|49037|C
+Pine Creek|84461|49546|C
+Valley Creek|84003|48809|C
+Willow Creek|84537|49282|C
+Irish Creek|84577|49323|C
+Pickering Creek|84037|48843|C
+Little Northkill Creek|84733|49295|C
+Mill Creek|84786|49673|66
+Stony Creek|83881|48825|C
+East Branch White Clay Creek|84346|48295|85
+Beaver Creek|84277|48671|C
+Doe Run|84378|48544|C
+Valley Creek|84232|48612|C
+Marsh Creek|84290|48732|52
+Deep Creek|85289|49589|C
+Little Wiconisco Creek|85660|49441|C
+Schwaben Creek|85486|49709|C
+Rattling Creek|85399|49486|42
+Armstrong Creek|85650|49357|C
+Powells Creek|85708|49254|C
+Raccoon Creek|85887|49453|C
+Little Buffalo Creek|85856|49352|C
+Laurel Run|86080|49155|C
+Alexanders Spring Creek|85988|48965|C
+Crosskill Creek|84994|49308|C
+Hogestown Run|85745|49030|C
+Letort Spring Run|85874|49002|C
+Manada Creek|85346|49103|C
+Spring Creek|85359|49077|C
+Fishing Creek|85622|49153|C
+Stony Creek|85640|49184|C
+Paxton Creek|85573|49009|C
+Lower Little Swatara Creek|85036|49443|C
+Beaver Creek|85414|49047|C
+Middle Creek|84861|48899|C
+Mill Creek|85408|48638|C
+South Branch Muddy Creek|85133|48380|C
+West Branch Codorus Creek|85579|48391|C
+Conoy Creek|85343|48768|C
+Hammer Creek|84861|48895|C
+Big Beaver Creek|84883|48584|C
+Opossum Creek|85934|48557|C
+Latimore Creek|85784|48664|C
+Beaver Creek|85682|48568|C
+Middle Creek|86047|48203|C

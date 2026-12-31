@@ -26,4 +26,4 @@ On GitHub: Settings › Pages › Deploy from a branch › `main`, `/ (root)`. E
 
 ## Sources
 
-Map geography from Natural Earth (public domain). For *Out of Penn’s Woods*: county boundaries from the Newberry Library's *Atlas of Historical County Boundaries* (CC0), heights from NOAA, and the 1775 map of Pennsylvania from the Library of Congress, Geography and Map Division. Scripture from the King James Version. Fonts: Goudy Bookletter 1911 and Sorts Mill Goudy; licenses in `assets/`.
+Map geography from Natural Earth (public domain). For *Out of Penn’s Woods*: county boundaries from the Newberry Library's *Atlas of Historical County Boundaries* (CC0), heights from NOAA, streams from the USGS National Hydrography Dataset (public domain), and the 1775 map of Pennsylvania from the Library of Congress, Geography and Map Division. Scripture from the King James Version. Fonts: Goudy Bookletter 1911 and Sorts Mill Goudy; licenses in `assets/`.
