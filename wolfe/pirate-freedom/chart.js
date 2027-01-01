@@ -248,7 +248,7 @@ function fly(to, then) {
   if (T < 10 || document.hidden) { V = { x: to.x, y: to.y, k: to.k }; moving = false; hold(); ask(); then && then(); return; }
   moving = true;
   (function step(t) {
-    if (id !== run) return; var u = Math.min(1, (t - t0) / T), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    if (id !== run) return; var u = Math.max(0, Math.min(1, (t - t0) / T)), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
     var lk = Math.log(a.k) * (1 - e) * (1 - e) + Math.log(to.k) * e * e + 2 * e * (1 - e) * (2 * Math.log(mid) - (Math.log(a.k) + Math.log(to.k)) / 2);
     V.k = Math.exp(Math.min(Math.max(Math.log(a.k), Math.log(to.k)), lk)); V.x = a.x + (to.x - a.x) * e; V.y = a.y + (to.y - a.y) * e; hold();
     if (u < 1) { paint(); requestAnimationFrame(step); } else { V = { x: to.x, y: to.y, k: to.k }; moving = false; hold(); paint(); then && then(); }
