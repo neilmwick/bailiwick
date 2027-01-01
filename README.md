@@ -4,7 +4,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
 | Folder | Work |
 | --- | --- |
-| `tormance/` | *A Romance in Tormance*: an atlas of David Lindsay's *A Voyage to Arcturus* (1920), with the route and the names |
+| `tormance/` | *A Romance on Tormance*: an atlas of David Lindsay's *A Voyage to Arcturus* (1920), with the route and the names |
 | `out-of-penns-woods/` | The settling of Pennsylvania, 1638–1878: counties, roads and record sources on a relief map |
 | `the-land-is-mine/` | The Twelve Minor Prophets in quatrains, beside a map that changes with the poem |
 | `the-other-wise-man/` | The travels of Artaban, from Henry van Dyke's *The Story of the Other Wise Man* (1895) |
@@ -13,7 +13,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
     python3 -m http.server
 
-Then open <http://localhost:8000>. *A Romance in Tormance*, *Out of Penn’s Woods* and *The Land Is Mine* load their text and maps from separate files, so opening `index.html` straight from disk won't work.
+Then open <http://localhost:8000>. *A Romance on Tormance*, *Out of Penn’s Woods* and *The Land Is Mine* load their text and maps from separate files, so opening `index.html` straight from disk won't work.
 
 ## The home page
 
@@ -34,7 +34,7 @@ On GitHub: Settings › Pages › Deploy from a branch › `main`, `/ (root)`. E
 
     node tormance/build/build-map.js
 
-writes `tormance/map.svg`. The road is in `tormance/build/route.json`, in miles east and north of Maskull's landing. The three `strip-*.webp` overviews and `assets/tormance-ground.webp` are renderings of the same sheet and need making again if it changes.
+writes `tormance/map.svg`, the survey, and `node tormance/build/build-panorama.js` writes `tormance/panorama.svg`, the picture at the head of the page. The road is in `tormance/build/route.json`, in miles east and north of Maskull's landing. The three `strip-*.webp` overviews and `assets/tormance-ground.webp` are renderings of the same sheet and need making again if it changes.
 
 ## Sources
 

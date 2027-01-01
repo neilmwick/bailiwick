@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Romance in Tormance</title>
-<meta name="claude:search" content="An illustrated atlas of the planet Tormance in David Lindsay's 1920 novel A Voyage to Arcturus. A tall pen-and-ink fantasy strip map in violent color follows Maskull north from the Scarlet Desert to Muspel, moving as the reader scrolls. Includes the two suns and their colors, a gazetteer of invented names, and notes on how the map was reasoned from the text.">
+<title>A Romance on Tormance</title>
+<meta name="claude:search" content="An illustrated atlas of the planet Tormance in David Lindsay's 1920 novel A Voyage to Arcturus. A one-page pen-and-ink panorama in violent color looks north from the Scarlet Desert to Muspel; below it a fantasy strip map follows Maskull as the reader scrolls. Includes the two suns and their colors, a gazetteer of invented names, and notes on how the map was reasoned from the text.">
 <meta name="description" content="An atlas of David Lindsay’s A Voyage to Arcturus (1920): Maskull’s road north across Tormance, drawn from the text, with a gazetteer of its names.">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <style>
@@ -26,29 +26,39 @@ p{margin:0}a{color:inherit}
 <body>
 <a class="bar" href="../">Back to Bailiwick</a>
 <style>
-header{padding:clamp(20px,3vw,40px) max(4vw,18px) 0;max-width:1560px;margin:auto}
-.ti{display:grid;gap:18px;margin-bottom:24px}
-h1{font-size:clamp(52px,8.5vw,136px);letter-spacing:-.02em;line-height:.92}
-.ti p{max-width:none}
-.strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,26px)}
+header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:var(--night);color:#f1ecf8}
+.ti{position:sticky;top:var(--bar,0px);align-self:start;padding:clamp(24px,4vw,60px) max(2.6vw,18px) 32px max(4vw,18px)}
+h1{font-size:clamp(54px,7.4vw,124px);letter-spacing:-.02em;line-height:.94}
+.ti p{margin-top:1.1em;max-width:30em}
+.ti .key{margin-top:1.5em;color:#c3b5dc;font-size:17px}
+.key svg{width:92px;height:12px;margin-right:10px;overflow:visible;vertical-align:.08em}
+.pic{display:block}.pic img{display:block;width:100%;height:auto}
+.sv{max-width:1560px;margin:auto;padding:64px max(4vw,18px) 56px}
+.sv h2{font-size:clamp(34px,4vw,56px)}
+.sv>p{max-width:42em;margin-top:12px}
+.strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,26px);margin-top:28px}
 .strips a{display:block;border-bottom:5px solid var(--ink)}
 .strips a:hover{border-color:var(--blue)}
 .strips img{display:block;width:100%;height:auto}
-.rd{color:var(--soft);padding:14px 0 0;max-width:48em}
-.key{display:flex;flex-wrap:wrap;gap:8px 34px;padding:8px 0 56px;color:var(--soft)}
-.key svg{width:92px;height:12px;margin-right:10px;overflow:visible;vertical-align:.08em}
-@media(max-width:760px){.strips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px;gap:12px}.strips a{flex:none;width:80vw;scroll-snap-align:center}}
+.sv .key{color:var(--soft);margin-top:16px}
+@media(max-width:860px){header{display:block}.ti{position:static;padding-bottom:26px}h1{font-size:clamp(50px,14.5vw,110px)}}
+@media(max-width:760px){.strips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:0 18px;gap:12px}.strips a{flex:none;width:80vw;scroll-snap-align:center}}
 </style>
 <header>
-  <div class="ti"><h1>A Romance in Tormance</h1><p>The planet of David Lindsay’s <i>A Voyage to Arcturus</i> (1920), surveyed from the novel, with the road Maskull takes across it in the five days he has to live.</p></div>
+  <div class="ti"><h1>A Romance on Tormance</h1>
+  <p>The planet of David Lindsay’s <i>A Voyage to Arcturus</i> (1920), seen from above the place where Maskull lands, looking north along the road he takes across it in the five days he has to live.</p>
+  <p class="key"><svg viewBox="0 0 92 12" aria-hidden="true"><path d="M3 6H92" fill="none" stroke="#eef2ee" stroke-width="11" stroke-linecap="round"/><path d="M3 6H92" fill="none" stroke="#1238ff" stroke-width="4.6" stroke-linecap="round" stroke-dasharray=".1 9 .1 9 12 9 .1 17"/></svg>Maskull’s road, in the rhythm of the drum he follows: four beats, the third accented.</p></div>
+  <a class="pic" href="panorama.svg" aria-label="Open the picture by itself, full size"><img src="panorama.svg" width="1600" height="2640" alt="Tormance on one page, looking north. In the foreground the Scarlet Desert, then Poolingdred, the crystal trees of the Lusion Plain, the painted tablelands of the Ifdawn Marest with the pyramid of Disscourn, Shaping’s Causeway on the left and the black cliff of Sant on the right, the Wombflash Forest, the Sinking Sea with Swaylone’s Island, Matterplay, Threal showing through a tear in the ground, the top-heavy peaks of Lichstorm, and beyond the ridge rose-colored Barey, Surtur’s Ocean, the blue sun Alppain rising, and the black wall of Muspel with its lighted gate."></a>
+</header>
+<div class="sv"><h2>The survey</h2>
+  <p>The same country from straight overhead, at one scale. Read each strip from the foot upward, then begin the next. North is always at the top, and Maskull goes north from first to last: “I have an infallible rule, Corpang. As I come from the south, I always go due north.”</p>
   <div class="strips">
-    <a href="#desert"><img src="strip-1.webp" width="1100" height="1420" alt="First strip, south to north: the Scarlet Desert, Poolingdred, the Lusion Plain and the Ifdawn Marest"></a>
+    <a href="#desert"><img src="strip-1.webp" width="1100" height="1420" alt="First strip, south to north: the Scarlet Desert, Poolingdred, the Lusion Plain and the Ifdawn Marest" loading="lazy"></a>
     <a href="#sant"><img src="strip-2.webp" width="1100" height="1420" alt="Second strip: Disscourn, Sant, the Wombflash Forest, the Sinking Sea with Swaylone’s Island, and Matterplay" loading="lazy"></a>
     <a href="#boat"><img src="strip-3.webp" width="1100" height="1420" alt="Third strip: Threal, Lichstorm, Barey, Surtur’s Ocean and the black wall of Muspel" loading="lazy"></a>
   </div>
-  <p class="rd">Read each strip from the foot upward, then begin the next. North is always at the top, and Maskull goes north from first to last: “I have an infallible rule, Corpang. As I come from the south, I always go due north.”</p>
-  <div class="key"><span><svg viewBox="0 0 92 12" aria-hidden="true"><path d="M3 6H92" fill="none" stroke="#1238ff" stroke-width="4.6" stroke-linecap="round" stroke-dasharray=".1 9 .1 9 12 9 .1 17"/></svg>Maskull’s road, in the rhythm of the drum he follows: four beats, the third accented</span><span><svg viewBox="0 0 19 12" style="width:22px;height:14px" aria-hidden="true"><path d="M1 1C3 13 16 13 18 1 13 5 6 5 1 1ZM5 3.6V8M8 4.4V9.6M11 4.4V9.6M14 3.6V8" fill="none" stroke="#1a1024" stroke-width="1.5"/></svg>A death where the book sees Crystalman’s grin on the face; a cross marks the others</span><span>The country stops where nobody in the book can see any farther.</span></div>
-</header>
+  <p class="key">The country stops where nobody in the book can see any farther. In the close views that follow, <svg viewBox="0 0 19 12" style="width:22px;height:14px;margin:0 2px" aria-label="a grin"><path d="M1 1C3 13 16 13 18 1 13 5 6 5 1 1ZM5 3.6V8M8 4.4V9.6M11 4.4V9.6M14 3.6V8" fill="none" stroke="#1a1024" stroke-width="1.5"/></svg> marks a death where the book sees Crystalman’s grin on the face, and a cross marks the others.</p>
+</div>
 
 <style>
 .jr{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);border-top:5px solid var(--ink)}
@@ -266,10 +276,11 @@ dd i{color:#ffb38f}
 .wk .g p{margin:0 0 1.05em;break-inside:avoid;font-size:18px}
 .wk b{font:22px/1.2 Federant,Georgia,serif;display:block;color:#c9ffdb;margin-bottom:3px}
 </style>
-<div class="wk" id="workings"><div class="in"><h2>How the sheet was drawn</h2>
-<p>Every direction and distance in the novel was collected and plotted at one scale, the width of a strip being 96 miles. Where Lindsay gives a figure it governs. Where he gives hours, they were turned into miles. Everything else is conjecture, and the main conjectures are these.</p>
+<div class="wk" id="workings"><div class="in"><h2>How the maps were drawn</h2>
+<p>Every direction and distance in the novel was collected and plotted at one scale, the width of a strip being 96 miles. That is the survey, and the picture at the head of the page is taken from it. Where Lindsay gives a figure it governs. Where he gives hours, they were turned into miles. Everything else is conjecture, and the main conjectures are these.</p>
 <div class="g">
 <p><b>It holds together</b>The book has a reputation for being a dream, but its geography closes. Lichstorm is sighted from the sea, from the hills and from the rocks, always to the north and always in the right order, and the ridge above Barey could be handed to a surveyor.</p>
+<p><b>The picture and the survey</b>In the picture distance closes up as it recedes, and the north is helped: Adage, Sarclash and Swaylone’s Island are drawn far larger than perspective would allow, and the ridge is lowered at the Mornstab Pass so that Barey can be seen over it. Order and direction are kept. For miles, use the survey.</p>
 <p><b>The length of the road</b>About 330 miles from the landing to the place where Maskull dies, of which Lindsay states or estimates something over a third.</p>
 <p><b>East or west</b>Because the route runs north, very little fixes it sideways. Firm: Sant is northeast of Disscourn, the current off the island runs northwest, the creek is a mile east, Adage is west of Sarclash. The rest, Shaping’s Well included, is placed by eye.</p>
 <p><b>The river</b>It turns out of the west two miles short of Ifdawn and flows south toward a range that ought to stop it. No one says where it goes. It is let out to the east.</p>
