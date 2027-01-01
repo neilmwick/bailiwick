@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirate Freedom: a chart of the voyage</title>
+<meta name="description" content="A sea chart of Gene Wolfe’s Pirate Freedom: every voyage Father Chris makes, from Havana round South America and back to Havana, with what the book says about the course and what the chart had to guess.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Fell;src:url(../../assets/im-fell-english-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;font-style:italic;src:url(../../assets/im-fell-english-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Goudy;src:url(../../assets/sorts-mill-goudy-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Goudy;font-style:italic;src:url(../../assets/sorts-mill-goudy-latin-400-italic.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+  --paper:light-dark(#f4f7ec,#14302f); --ink:light-dark(#1d2a22,#f3ecd2); --soft:light-dark(#4b5c52,#b3c2b0); --red:light-dark(#a80f29,#ffa79c);
+  --rule:light-dark(#b9c9b6,#3a5a55); --land:light-dark(#efc650,#b8913a); --sail:light-dark(#fffdf3,#f7efd6); --sea:light-dark(#cde2da,#14343a)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:18px/1.5 Goudy,Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-family:Fell,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+.split{display:grid;grid-template-columns:clamp(360px,33vw,500px) minmax(0,1fr);height:100vh;height:100dvh}
+#read{overflow-y:auto;overscroll-behavior:contain;padding:30px clamp(20px,2.2vw,34px) 62vh clamp(22px,2.45vw,36px)}
+h1{font-size:clamp(50px,4.9vw,74px);line-height:.92;letter-spacing:-.015em;margin-left:-.03em}
+.by{font-size:20px;line-height:1.36;margin-top:16px}
+.by+p{margin-top:12px}
+.key{display:grid;grid-template-columns:54px 1fr;gap:5px 12px;align-items:center;margin-top:18px;font-size:16.5px;line-height:1.3;color:var(--soft)}
+.key svg{display:block;width:54px;height:14px;overflow:visible}
+h2{font-size:31px;line-height:1.08;margin:54px 0 2px;padding-top:15px;border-top:5px solid var(--land)}
+.en{padding:20px 0 4px;scroll-margin-top:26vh}
+.en h3,.nt h3{font-size:23px;line-height:1.15}
+.hd{font-family:inherit}
+.hd:hover,.en.cur .hd{color:var(--red)}
+.mt{font-size:15.5px;line-height:1.35;color:var(--soft);margin:2px 0 8px}
+.rig{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.3;color:var(--soft);margin:2px 0 9px}
+.rig svg{flex:none;width:58px;height:44px}
+.rig .ms path{fill:#4a2d16;stroke:light-dark(#1d2a22,#0b1413);stroke-width:1}.rig .sl path{fill:var(--sail);stroke:light-dark(#1d2a22,#0b1413);stroke-width:2.4;stroke-linejoin:round}.rig .hl{fill:#5a2f17;stroke:light-dark(#1d2a22,#0b1413);stroke-width:2.4;stroke-linejoin:round}
+.rk{margin-top:9px;font-size:16.5px;line-height:1.42;color:var(--soft)}
+.pl{display:inline;text-decoration:underline;text-decoration-color:var(--land);text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.pl:hover{color:var(--red);text-decoration-color:currentColor}
+.nt{padding:16px 0 2px}.nt p{margin-top:5px}
+#gaz{list-style:none;margin:10px 0 0;padding:0;font-size:16.5px;line-height:1.4}
+#gaz li{padding:5px 0 5px 1.1em;text-indent:-1.1em}#gaz .pl{font-size:18px;text-indent:0}
+.src{margin-top:12px;font-size:16px;line-height:1.45;color:var(--soft)}
+#sea{order:1;position:relative;min-width:0;overflow:hidden;background:var(--sea)}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px;opacity:0;transition:opacity .35s}
+.ready canvas{opacity:1}canvas:active{cursor:grabbing}
+.over{position:absolute;z-index:2}
+#zoom{right:20px;top:20px;display:grid;background:var(--paper);border:1px solid var(--ink)}
+#zoom button{width:40px;height:40px;text-align:center;font:26px/1 Fell,serif}#zoom button+button{border-top:1px solid var(--ink)}#zoom button:hover{color:var(--red)}
+#plates{left:20px;bottom:28px;display:flex;max-width:calc(100% - 200px);overflow-x:auto;scrollbar-width:none;background:var(--paper);border:1px solid var(--ink)}
+#plates::-webkit-scrollbar{display:none}
+#plates button{flex:none;font-family:Fell,serif;font-size:17px;line-height:1;padding:11px 12px 10px;white-space:nowrap}#plates button+button{border-left:1px solid var(--rule)}
+#plates button:hover{color:var(--red)}#plates button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#bar{right:22px;bottom:29px;text-align:center;font:14px/1.2 Fell,serif;color:var(--ink);background:var(--paper);padding:4px 9px 7px;pointer-events:none}
+#bar b{font-weight:400;display:block}#bar i{display:block;height:5px;margin:2px auto 0;border:1.5px solid var(--ink);border-top:0}
+#slip{position:absolute;z-index:3;left:20px;top:20px;width:min(330px,calc(100% - 90px));max-height:60%;overflow:auto;background:var(--paper);border:1px solid var(--ink);padding:13px 16px 14px;font-size:17px;line-height:1.4}
+#slip[hidden]{display:none}
+#slip h3{font-size:24px;line-height:1.1;padding-right:26px;margin-bottom:4px}#slip .mt{margin:5px 0 0}
+#slip .x{position:absolute;right:4px;top:4px;width:36px;height:36px;text-align:center;font-size:24px;line-height:1}
+#slip .go{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:9px}#slip .go button{color:var(--red);text-decoration:underline;text-underline-offset:3px;min-height:28px}
+#fail{position:absolute;inset:40% 10% auto;text-align:center}
+@media (max-width:860px){
+  html,body{height:auto}
+  .split{display:block;height:auto}
+  #sea{position:sticky;top:var(--bar,0px);z-index:5;height:50vh;height:50svh;border-bottom:1px solid var(--ink)}
+  #read{overflow:visible;padding:22px 20px 45vh}
+  h1{font-size:clamp(50px,15vw,74px)}
+  .en{scroll-margin-top:calc(50svh + var(--bar,0px) + 14px)}
+  #zoom{right:13px;top:13px}#plates{left:13px;bottom:13px;max-width:calc(100% - 26px)}#plates button{font-size:16px;padding:10px 10px 9px}
+  #bar{right:13px;bottom:56px;font-size:13px}#slip{left:13px;top:13px;max-height:74%;width:min(300px,calc(100% - 76px));font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../../assets/bar.css">
+</head>
+<body>
+<a class="bar" href="../">Back to Wolfe’s Archipelago</a>
+<main class="split" id="split">
+<div id="sea">
+  <canvas id="chart" tabindex="0" role="img" aria-label="Sea chart of the Americas with the courses of the voyage. The log beside it says the same in words."></canvas>
+  <p id="fail" hidden>The chart needs to be opened from a web server, not straight from disk.</p>
+  <div id="zoom" class="over"><button type="button" id="in" aria-label="Closer">+</button><button type="button" id="out" aria-label="Farther">−</button></div>
+  <div id="plates" class="over" role="group" aria-label="Plates"></div>
+  <div id="bar" class="over" aria-hidden="true"><b></b><i></i></div>
+  <div id="slip" hidden></div>
+</div>
+<div id="read">
+  <h1>Pirate Freedom</h1>
+  <p class="by">Gene Wolfe, 2007. A novice walks out of a monastery near Havana into the seventeenth century, turns pirate, and years later writes it all down as Fr. Chris, a parish priest in America with a plane to catch.</p>
+  <p>This is a chart of everywhere he goes. Scroll the log and the chart follows. It gives away the ending.</p>
+  <div class="key">
+    <svg viewBox="0 0 54 14" aria-hidden="true"><path d="M2 7H52" stroke="var(--red)" stroke-width="3.4" stroke-linecap="round"/></svg><span>the book tells the way</span>
+    <svg viewBox="0 0 54 14" aria-hidden="true"><path d="M2 7H52" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 8.2"/></svg><span>the book gives the ends, and the chart supplies the course</span>
+    <svg viewBox="0 0 54 14" aria-hidden="true"><circle cx="14" cy="7" r="4.6" fill="var(--red)"/><circle cx="38" cy="7" r="4.6" fill="var(--ink)"/></svg><span>a place he goes to, and one only spoken of</span>
+    <svg viewBox="0 0 54 14" aria-hidden="true"><circle cx="26" cy="7" r="4.6" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/></svg><span>somewhere near here; the spot is a guess</span>
+  </div>
+  <div id="log"></div>
+  <section id="end">
+    <h2>Where the book and the globe disagree</h2>
+    <div id="notes"></div>
+    <h2>Places</h2>
+    <ul id="gaz"></ul>
+    <h2>Sources</h2>
+    <p class="src">The novel is cited by chapter from the Tor edition; its glossary settles several names. The ground is modern: coasts from GSHHS (Wessel and Smith), depths and rivers from Natural Earth, hills placed from NOAA’s ETOPO1. Mercator’s projection, so a straight line is a steady compass course. The manner, with green shores, yellow land and sugarloaf hills, is that of William Hack, who copied out the Spanish charts Bartholomew Sharp’s buccaneers brought home from the South Sea. Islands at the bar of Maracaibo after Exquemelin; the buccaneers at Santa Maria in 1680 after Basil Ringrose; Will the Moskito after Dampier. Set in IM Fell English, from types Oxford was buying in the 1670s.</p>
+  </section>
+</div>
+</main>
+<script src="voyage.js"></script>
+<script src="chart.js"></script>
+</body>
+</html>

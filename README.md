@@ -4,6 +4,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
 | Folder | Work |
 | --- | --- |
+| `wolfes-archipelago/` | *Wolfe's Archipelago*: maps for the books of Gene Wolfe, one folder to a book. So far `pirate-freedom/` (2007) |
 | `tormance/` | *A Romance on Tormance*: an atlas of David Lindsay's *A Voyage to Arcturus* (1920), with the route and the names |
 | `out-of-penns-woods/` | The settling of Pennsylvania, 1638–1878: counties, roads and record sources on a relief map |
 | `the-land-is-mine/` | The Twelve Minor Prophets in quatrains, beside a map that changes with the poem |
@@ -13,7 +14,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
     python3 -m http.server
 
-Then open <http://localhost:8000>. *A Romance on Tormance*, *Out of Penn’s Woods* and *The Land Is Mine* load their text and maps from separate files, so opening `index.html` straight from disk won't work.
+Then open <http://localhost:8000>. *Pirate Freedom*, *A Romance on Tormance*, *Out of Penn’s Woods* and *The Land Is Mine* load their text and maps from separate files, so opening `index.html` straight from disk won't work.
 
 ## The home page
 
@@ -36,6 +37,13 @@ On GitHub: Settings › Pages › Deploy from a branch › `main`, `/ (root)`. E
 
 writes `tormance/map.svg`, the survey, and `node tormance/build/build-panorama.js` writes `tormance/panorama.svg`, the picture at the head of the page. The road is in `tormance/build/route.json`, in miles east and north of Maskull's landing. The three `strip-*.webp` overviews and `assets/tormance-ground.webp` are renderings of the same sheet and need making again if it changes.
 
+## Add a book to Wolfe's Archipelago
+
+1. Give it a folder inside `wolfes-archipelago/`, with an `index.html`. Its way back is `<a class="bar" href="../">Back to Wolfe’s Archipelago</a>`, and shared files are at `../../assets/`.
+2. Add an `<li>` to `wolfes-archipelago/index.html`. `archipelago.js` draws an island for each item, shaped by its title and filled with its picture.
+
+In *Pirate Freedom*, `voyage.js` holds the places, the courses and the words; `chart.js` draws them. `build/geo.py` makes `geo.json`, the ground, and says at its head what it needs.
+
 ## Sources
 
-Map geography from Natural Earth (public domain). For *Out of Penn’s Woods*: county boundaries from the Newberry Library's *Atlas of Historical County Boundaries* (CC0), heights from NOAA, streams from the USGS National Hydrography Dataset (public domain), and the 1775 map of Pennsylvania from the Library of Congress, Geography and Map Division. Scripture from the King James Version. *A Voyage to Arcturus* from Project Gutenberg, no. 1329. Fonts: Goudy Bookletter 1911, Sorts Mill Goudy and Federant; licenses in `assets/`.
+Map geography from Natural Earth (public domain). For *Out of Penn’s Woods*: county boundaries from the Newberry Library's *Atlas of Historical County Boundaries* (CC0), heights from NOAA, streams from the USGS National Hydrography Dataset (public domain), and the 1775 map of Pennsylvania from the Library of Congress, Geography and Map Division. Scripture from the King James Version. *A Voyage to Arcturus* from Project Gutenberg, no. 1329. For *Pirate Freedom*: coastlines from GSHHS (Wessel and Smith, LGPL), hills placed from NOAA's ETOPO1, and short quotations from the novel, copyright 2007 by Gene Wolfe. Fonts: Goudy Bookletter 1911, Sorts Mill Goudy, Federant and IM Fell English; licenses in `assets/`.
