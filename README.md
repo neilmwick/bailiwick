@@ -4,7 +4,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
 | Folder | Work |
 | --- | --- |
-| `tormance/` | An atlas of David Lindsay's *A Voyage to Arcturus* (1920): the planet, the route, the names |
+| `tormance/` | *A Romance in Tormance*: an atlas of David Lindsay's *A Voyage to Arcturus* (1920): the planet, the route, the names |
 | `the-land-is-mine/` | The Twelve Minor Prophets in quatrains, beside a map that changes with the poem |
 | `the-other-wise-man/` | The travels of Artaban, from Henry van Dyke's *The Story of the Other Wise Man* (1895) |
 
@@ -12,7 +12,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
     python3 -m http.server
 
-Then open <http://localhost:8000>. *The Land Is Mine* and *Tormance* load their maps from separate files, so opening `index.html` straight from disk won't work.
+Then open <http://localhost:8000>. *The Land Is Mine* and *A Romance in Tormance* load their maps from separate files, so opening `index.html` straight from disk won't work.
 
 ## Add a work
 
@@ -24,7 +24,7 @@ Then open <http://localhost:8000>. *The Land Is Mine* and *Tormance* load their 
 
 On GitHub: Settings › Pages › Deploy from a branch › `main`, `/ (root)`. Enter the domain under Custom domain on the same page.
 
-## Redraw Tormance
+## Redraw the Tormance map
 
     node tormance/build/build-map.js
 
