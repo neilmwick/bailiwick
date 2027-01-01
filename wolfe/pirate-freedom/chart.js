@@ -296,7 +296,7 @@ function round(n) { var u = n < 30 ? 1 : n < 200 ? 5 : n < 1500 ? 10 : 100; retu
 function loop() {
   var t = "", i; for (i = 0; i < 72; i++) t += '<path d="M0 -' + (i % 6 ? 64 : 61) + "V-68" + '" transform="rotate(' + i * 5 + ')"/>';
   return '<button type="button" class="again"><svg viewBox="-90 -98 180 180" aria-hidden="true"><defs><clipPath id="yr"><rect x="-46" y="-19" width="92" height="38"/></clipPath></defs><circle r="68"/><circle r="58" class="thin"/><g class="tk">' + t + '</g>' +
-    '<g clip-path="url(#yr)"><g class="roll">' + [20, 19, 18, 17, 16].map(function (c, k) { return '<text x="1" y="' + (13 + k * 40) + '" text-anchor="end">' + c + "</text>"; }).join("") + '</g><text x="3" y="13">––</text></g>' +
+    '<g clip-path="url(#yr)"><g class="roll">' + [20, 19, 18, 17, 16].map(function (c, k) { return '<text x="1" y="' + (13 + k * 52) + '" text-anchor="end">' + c + "</text>"; }).join("") + '</g><text x="3" y="13">––</text></g>' +
     '<g class="orbit"><g transform="translate(0 -69) scale(-.48 .48) translate(-50 -70)">' + RIG.brig.s.concat(RIG.brig.h).map(function (d) { return '<path class="sh" d="' + d + '"/>'; }).join("") + "</g></g></svg>" +
     "<span><b>Begin the time loop again</b>Out of the gate, and into the wrong century.</span></button>";
 }
