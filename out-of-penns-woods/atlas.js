@@ -152,7 +152,7 @@ function drawProfile() {
 }
 
 /* ---------- the view ---------- */
-var canvas = $("map"), ctx = canvas.getContext("2d"), VW = 0, VH = 0, DPR = 1, V = { x: 0, y: 0, s: 0.001 }, anim = 0, dirty = false;
+var canvas = $("map"), ctx = canvas.getContext("2d"), VW = 0, VH = 0, DPR = 1, V = { x: 0, y: 0, s: 0.001 }, flight = null, dirty = false;
 function fit(b, pad) {
   pad = pad == null ? 0 : pad;
   var foot = VW < 520 ? 40 : 46, s = Math.min((VW - 2 * pad) / (b[2] - b[0]), (VH - foot - 2 * pad) / (b[3] - b[1]));   // clear of the buttons
@@ -170,24 +170,29 @@ function X(x) { return (x - V.x) * V.s + VW / 2; }
 function Y(y) { return VH / 2 - (y - V.y) * V.s; }
 function unX(px) { return (px - VW / 2) / V.s + V.x; }
 function unY(py) { return (VH / 2 - py) / V.s + V.y; }
-function redraw() { if (!dirty) { dirty = true; requestAnimationFrame(function () { dirty = false; draw(); }); } }
+/* one clock: whatever asks for a redraw, the map is drawn once a frame */
+function redraw() { if (!dirty) { dirty = true; requestAnimationFrame(frame); } }
+function frame(now) { dirty = false; if (flight) advance(now); draw(); if (flight) redraw(); }
 function fly(to, ms) {
-  cancelAnimationFrame(anim);
-  if (reduced || ms === 0) { V = to; redraw(); return; }
-  var a = { x: V.x, y: V.y, s: V.s }, t0 = performance.now(); ms = ms || 1100;
-  (function step(now) {
-    var t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, s = Math.exp(Math.log(a.s) + (Math.log(to.s) - Math.log(a.s)) * e);
-    /* move in step with the zoom, so the target stays in view */
-    var k = Math.abs(to.s - a.s) / a.s < 0.02 ? e : (1 / a.s - 1 / s) / (1 / a.s - 1 / to.s);
-    V = clamp({ x: a.x + (to.x - a.x) * k, y: a.y + (to.y - a.y) * k, s: s }); draw();
-    if (t < 1) anim = requestAnimationFrame(step);
-  })(t0);
+  flight = null;
+  if (reduced || ms === 0) V = to; else flight = { a: { x: V.x, y: V.y, s: V.s }, to: to, t0: performance.now(), ms: ms || 1100 };
+  redraw();
 }
+function advance(now) {
+  var a = flight.a, to = flight.to, t = Math.max(0, Math.min(1, (now - flight.t0) / flight.ms)), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  var s = Math.exp(Math.log(a.s) + (Math.log(to.s) - Math.log(a.s)) * e);
+  /* move in step with the zoom, so the target stays in view */
+  var k = Math.abs(to.s - a.s) / a.s < 0.02 ? e : (1 / a.s - 1 / s) / (1 / a.s - 1 / to.s);
+  V = clamp({ x: a.x + (to.x - a.x) * k, y: a.y + (to.y - a.y) * k, s: s }); if (t >= 1) flight = null;
+}
+/* Changing a canvas's size wipes it, so the map is drawn again at once: left to the next frame, the blank would show. */
 function resize() {
-  var r = $("mapcard").getBoundingClientRect(), first = !VW, c = VW ? { x: V.x, y: V.y } : null, fw = VW;
-  VW = r.width; VH = r.height; DPR = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.round(VW * DPR); canvas.height = Math.round(VH * DPR);
-  if (!first && c) V = clamp({ x: c.x, y: c.y, s: V.s * (fw ? VW / fw : 1) });
+  var r = $("mapcard").getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
+  if (!w || !h || (w === canvas.width && h === canvas.height && VW)) return;
+  var c = VW ? { x: V.x, y: V.y } : null, fw = VW;
+  VW = r.width; VH = r.height; DPR = d; canvas.width = w; canvas.height = h;
+  if (c) V = clamp({ x: c.x, y: c.y, s: V.s * (fw ? VW / fw : 1) });
+  if (cur >= 0) draw();
 }
 
 /* ---------- pictures ---------- */
@@ -474,6 +479,7 @@ function freeYear(y) {
   if (picked && !live(picked, NOW)) picked = null;
   legend(); redraw();
 }
+var mark = 0;
 function setActive(i, o) {
   o = o || {}; i = Math.max(0, Math.min(SECS.length - 1, i)); var s = SECS[i];
   if (i !== cur || free) {
@@ -489,7 +495,7 @@ function setActive(i, o) {
     $("nowtt").textContent = s.title;
     ["purchases", "lines", "scull"].forEach(function (k) { setLayer(k, !!tags[k]); }); setLayer("counties", !tags.lines);
     t0Route = performance.now(); closePop(); legend(); fly(fit(frameBox(s.frame)), o.now ? 0 : 1100); redraw();
-    try { history.replaceState(null, "", "#" + s.id); } catch (e) {}
+    clearTimeout(mark); mark = setTimeout(function () { try { history.replaceState(null, "", "#" + s.id); } catch (e) {} }, 350);      // once the reader has settled
   }
   if (o.scroll) scrollTo_(s);
 }
@@ -504,6 +510,8 @@ function spy() {
   if (Date.now() < suppressSpy || playing) return;
   var b = box(), line = b ? b.getBoundingClientRect().top + 110 : $("side").getBoundingClientRect().bottom + 40, k = 0;
   SECS.forEach(function (s, i) { if (s.el.getBoundingClientRect().top <= line) k = i; });
+  /* a little slack at the boundary, so a small move back and forth does not send the map back and forth */
+  if (Math.abs(k - cur) === 1 && Math.abs(SECS[Math.max(k, cur)].el.getBoundingClientRect().top - line) < 20) return;
   if (k !== cur) setActive(k);
 }
 
@@ -579,8 +587,8 @@ $("pop").addEventListener("click", function (e) {
 /* ---------- hands on the map ---------- */
 var ptr = {}, moved = 0, pinch = null;
 function pos(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-function zoomAt(px, py, k) { cancelAnimationFrame(anim); var x = unX(px), y = unY(py), s = V.s; V = clamp({ x: V.x, y: V.y, s: s * k }); V = clamp({ x: x - (px - VW / 2) / V.s, y: y + (py - VH / 2) / V.s, s: V.s }); redraw(); }
-canvas.addEventListener("pointerdown", function (e) { canvas.setPointerCapture(e.pointerId); ptr[e.pointerId] = pos(e); moved = Object.keys(ptr).length > 1 ? 99 : 0; pinch = null; cancelAnimationFrame(anim); $("tip").classList.remove("on"); });
+function zoomAt(px, py, k) { flight = null; var x = unX(px), y = unY(py), s = V.s; V = clamp({ x: V.x, y: V.y, s: s * k }); V = clamp({ x: x - (px - VW / 2) / V.s, y: y + (py - VH / 2) / V.s, s: V.s }); redraw(); }
+canvas.addEventListener("pointerdown", function (e) { canvas.setPointerCapture(e.pointerId); ptr[e.pointerId] = pos(e); moved = Object.keys(ptr).length > 1 ? 99 : 0; pinch = null; flight = null; $("tip").classList.remove("on"); });
 canvas.addEventListener("pointermove", function (e) {
   var p = pos(e), ids = Object.keys(ptr);
   if (!ptr[e.pointerId]) { if (e.pointerType === "mouse") hover(p); return; }
@@ -666,7 +674,7 @@ $("zout").addEventListener("click", function () { zoomAt(VW / 2, VH / 2, 1 / 1.6
 $("home").addEventListener("click", function () { fly(fit(frameBox(free ? "pa" : SECS[cur].frame))); });
 $("full").addEventListener("click", function () {
   var on = $("split").classList.toggle("full"); $("full").setAttribute("aria-pressed", String(on)); closePop(); resize();
-  if (!on) { drawProfile(); scrollTo_(SECS[cur]); } V = fit(frameBox(free ? "pa" : SECS[cur].frame)); redraw();
+  if (!on) { drawProfile(); scrollTo_(SECS[cur]); } flight = null; V = fit(frameBox(free ? "pa" : SECS[cur].frame)); redraw();
 });
 ["counties", "purchases", "lines", "scull"].forEach(function (k) { $("l-" + k).addEventListener("click", function () { setLayer(k, !LAYER[k]); legend(); redraw(); }); });
 $("fade").addEventListener("input", function (e) { scullAlpha = e.target.value / 100; redraw(); });
@@ -685,6 +693,6 @@ Promise.all([fetch("geo.json").then(function (r) { if (!r.ok) throw new Error("g
   drawProfile(); var want = location.hash.slice(1), k = 0; SECS.forEach(function (s, i) { if (s.id === want) k = i; });
   setActive(k, { now: true, scroll: k > 0 });
   var pr = $("prof"); if (pr) new ResizeObserver(drawProfile).observe(pr);
-  new ResizeObserver(function () { resize(); redraw(); }).observe($("mapcard"));
+  new ResizeObserver(resize).observe($("mapcard"));
 }).catch(function (err) { $("text").innerHTML = '<p style="color:var(--accent)">The text or the map could not be loaded (' + esc(err.message || err) + ").</p>"; });
 })();
