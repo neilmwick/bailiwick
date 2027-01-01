@@ -221,7 +221,7 @@ var PARTS = [
   r:"The book names neither the city nor the state. Chicago is a guess. See “Which city” below."},
  {id:"return",t:"Havana, again",ch:"34",ship:"plane",view:[-100,18.5,-71,44.5],again:1,legs:[{f:0,p:[[-87.75,41.75],[-85.8,36.5],[-82.8,30.5],[-80.25,25.85]]},{f:1,p:[[-80.25,25.75],[-81.2,24.6],[-82.33,23.18]]}],at:"havana",
   b:"They fall. He dresses as a layman, finishes the manuscript on the plane to {miami}, mails it during a three-hour layover, and takes another to {havana}. He will go in at Our Lady of Bethlehem as a lay brother, tend the pigs with a boy named Christopher, and walk out of the gate behind him when the time comes. “When he needs someone in Veracruz, I will be there.”",
-  r:"Brother Ignacio is Fr. Chris, and the voyage is a loop."}
+  r:"Brother Ignacio is Fr. Chris. He has been at the gate since the first entry."}
 ]]
 ];
 

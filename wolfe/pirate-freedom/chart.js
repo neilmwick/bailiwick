@@ -84,7 +84,7 @@ function rhumbs() {
 function rose(c) {
   var x = X(c[0]), y = Y(c[1]), r = Math.max(26, Math.min(120, V.k * 4.6)), i, a, q;
   if (x < -r || y < -r || x > W + r || y > H + r) return;
-  cx.save(); cx.translate(x, y); cx.lineWidth = 1; cx.strokeStyle = C.ink;
+  cx.save(); cx.translate(x, y); cx.rotate(spin); cx.lineWidth = 1; cx.strokeStyle = C.ink;
   cx.beginPath(); cx.arc(0, 0, r * .62, 0, 7); cx.fillStyle = C.deep[0]; cx.fill(); cx.stroke();
   for (q = 2; q >= 0; q--) for (i = 0; i < 16; i++) {
     if ((q === 0 && i % 4) || (q === 1 && i % 4 !== 2) || (q === 2 && i % 2 === 0)) continue;
@@ -220,7 +220,11 @@ function paint() {
   } else land(G.far, null, quick);
   cx.strokeStyle = C.river; cx.lineWidth = 1.5 / V.k; cx.stroke(G.river[0]); if (V.k > 22) { cx.lineWidth = 1 / V.k; cx.stroke(G.river[1]); }
   px(); hills(quick); ROSE.forEach(rose);
-  if (courses) {
+  if (back !== null) {
+    var sum = LEG.reduce(function (a, l) { return a + Math.sqrt(l.len); }, 0), rest = back * sum, tip = null;
+    LEG.forEach(function (l) { var q = Math.sqrt(l.len); if (rest > 0) { var d = l.len * Math.min(1, rest / q); draw1(l, d, rest < q); tip = [l, d]; } rest -= q; });
+    if (tip) { var ta = along(tip[0], tip[1]); ship(SHIPS[tip[0].ship][2], sx(ta), sy(ta) + 3, W < 560 ? 40 : 50, ta[2] > 0, 0); }
+  } else if (courses) {
     var n = cur ? cur.n : all ? 999 : -1;
     LEG.forEach(function (l) { if (l.e !== cur && (all || l.e.n < n)) draw1(l, l.len, false); });
     if (cur) { var tot = cur.runs.reduce(function (a, l) { return a + Math.sqrt(l.len); }, 0), left = prog * tot, at = null;
@@ -262,11 +266,40 @@ function go(n) {
   fly(fit(e.view), sail);
 }
 
+/* ---------- round again: the centuries run down and every course comes undone, last leg first ---------- */
+var back = null, spin = 0, yr = $("#year");
+function undo() {
+  shut(); var from = wide.matches ? rd.scrollTop : scrollY, first = document.getElementById(E[0].id);
+  function done() { back = null; spin = 0; held = 0; moving = false; yr.hidden = true; cur = null; all = false; first.scrollIntoView({ behavior: "instant", block: "start" }); here = -1; watch(); first.querySelector(".hd").focus({ preventScroll: true }); }
+  if (still || document.hidden) return done();
+  first.scrollIntoView({ behavior: "instant", block: "start" }); var to = wide.matches ? rd.scrollTop : scrollY;
+  function roll(y) { if (wide.matches) rd.scrollTop = y; else scrollTo(0, y); }
+  held = Infinity; roll(from); document.querySelectorAll(".en.cur").forEach(function (d) { d.classList.remove("cur"); }); document.querySelectorAll("#plates button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+  cur = null; all = false; back = 1; yr.textContent = "20––"; yr.hidden = false;
+  fly(fit(PLATES[0][1]), function () {
+    var id = run, t0 = performance.now(), T = 5600; moving = true;
+    (function step(t) {
+      if (id !== run) return done();
+      var u = Math.max(0, Math.min(1, (t - t0) / T)), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      back = 1 - e; spin = -e * Math.PI * 6; yr.textContent = (20 - Math.min(4, Math.floor(e * 5))) + "––"; roll(from + (to - from) * e); paint();
+      if (u < 1) requestAnimationFrame(step); else done();
+    })(t0);
+  });
+}
+
 /* ---------- the log ---------- */
 function esc(s) { return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;"); }
 function linked(s) { return s.replace(/\{(\w+)(?:\|([^}]*))?\}/g, function (m, k, w) { return '<button type="button" class="pl" data-p="' + k + '">' + (w || PLACES[k][2]) + "</button>"; }); }
 function miles(l) { var t = 0, a, b, i; for (i = 1; i < l.q.length; i++) { a = l.q[i - 1]; b = l.q[i]; var la = lat_(a[1]), lb = lat_(b[1]), dx = (b[0] - a[0]) * Math.cos((la + lb) / 2 * R), dy = lb - la; t += Math.hypot(dx, dy) * 60; } return t; }
 function round(n) { var u = n < 30 ? 1 : n < 200 ? 5 : n < 1500 ? 10 : 100; return (Math.round(n / u) * u).toLocaleString("en-US"); }
+/* the way back to the first entry: an astrolabe ring with a ship going round it, and the century rolling from 20 to 16 */
+function loop() {
+  var t = "", i; for (i = 0; i < 72; i++) t += '<path d="M0 -' + (i % 6 ? 64 : 61) + "V-68" + '" transform="rotate(' + i * 5 + ')"/>';
+  return '<button type="button" class="again"><svg viewBox="-90 -98 180 180" aria-hidden="true"><defs><clipPath id="yr"><rect x="-46" y="-19" width="92" height="38"/></clipPath></defs><circle r="68"/><circle r="58" class="thin"/><g class="tk">' + t + '</g>' +
+    '<g clip-path="url(#yr)"><g class="roll">' + [20, 19, 18, 17, 16].map(function (c, k) { return '<text x="1" y="' + (13 + k * 40) + '" text-anchor="end">' + c + "</text>"; }).join("") + '</g><text x="3" y="13">––</text></g>' +
+    '<g class="orbit"><g transform="translate(0 -69) scale(-.48 .48) translate(-50 -70)">' + RIG.brig.s.concat(RIG.brig.h).map(function (d) { return '<path class="sh" d="' + d + '"/>'; }).join("") + "</g></g></svg>" +
+    "<span><b>Begin the time loop again</b>Out of the gate, and into the wrong century.</span></button>";
+}
 function rigsvg(k) { var r = RIG[k]; return r ? '<svg viewBox="0 0 104 78" aria-hidden="true"><g class="ms">' + r.m.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><g class="sl">' + r.s.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><path class="hl" d="' + r.h + '"/></svg>' : ""; }
 (function () {
   var h = "", last = "";
@@ -277,7 +310,7 @@ function rigsvg(k) { var r = RIG[k]; return r ? '<svg viewBox="0 0 104 78" aria-
       var news = (kinds.length ? kinds : [e.ship]).filter(function (k) { if (!SHIPS[k][1] || last.indexOf("|" + k + "|") >= 0) return false; last += "|" + k + "|"; return true; });
       h += '<article class="en" id="' + e.id + '" data-n="' + e.n + '"><h3><button type="button" class="hd">' + e.t + '</button></h3><p class="mt">Chapter' + (/[–,]/.test(e.ch) ? "s " : " ") + e.ch + (sea ? ". About " + round(sea) + " sea miles" : "") + (lnd ? (sea ? ", and " : ". About ") + round(lnd) + " miles by land" : "") + "</p>";
       news.forEach(function (k) { h += '<p class="rig">' + rigsvg(SHIPS[k][2]) + "<span><i>" + SHIPS[k][0] + "</i>, " + SHIPS[k][1] + "</span></p>"; });
-      h += "<p>" + linked(e.b) + "</p>" + (e.r ? '<p class="rk">' + linked(e.r) + "</p>" : "") + (e.again ? '<button type="button" class="again">Begin again</button>' : "") + "</article>";
+      h += "<p>" + linked(e.b) + "</p>" + (e.r ? '<p class="rk">' + linked(e.r) + "</p>" : "") + (e.again ? loop() : "") + "</article>";
     });
     h += "</section>";
   });
@@ -300,7 +333,7 @@ function open(k, move) {
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest("button"); if (!b) return;
   if (b.classList.contains("x")) shut();
-  else if (b.classList.contains("again")) { shut(); document.getElementById(E[0].id).scrollIntoView({ behavior: "instant", block: "start" }); here = -1; watch(); document.querySelector(".en .hd").focus({ preventScroll: true }); }
+  else if (b.classList.contains("again")) undo();
   else if (b.closest("#slip")) { var d = document.getElementById(E[+b.dataset.n].id); jump(d); }
   else if (b.classList.contains("pl")) open(b.dataset.p, true);
   else if (b.classList.contains("hd") && b.closest(".en")) { cur = null; go(+b.closest(".en").dataset.n); }

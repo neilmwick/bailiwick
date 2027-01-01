@@ -40,8 +40,16 @@ h2{font-size:31px;line-height:1.08;margin:54px 0 2px;padding-top:15px;border-top
 .rk{margin-top:9px;font-size:16.5px;line-height:1.42;color:var(--soft)}
 .pl{display:inline;text-decoration:underline;text-decoration-color:var(--land);text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-skip-ink:none}
 .pl:hover{color:var(--red);text-decoration-color:currentColor}
-.again{margin-top:16px;min-height:44px;padding:0 18px;border:1px solid var(--ink);font-family:Fell,Georgia,serif;font-size:20px}
-.again:hover{background:var(--ink);color:var(--paper)}
+.again{--g:light-dark(#14302f,#efc650);--f:light-dark(#f4f7ec,#14302f);--y:light-dark(#efc650,#14302f);display:flex;align-items:center;gap:16px;width:100%;margin-top:20px;padding:14px 18px 14px 14px;background:var(--g);color:var(--f);font-size:17px;line-height:1.35}
+.again b{display:block;font:400 27px/1.06 Fell,Georgia,serif;margin-bottom:7px;text-wrap:balance}
+.again svg{flex:none;width:clamp(118px,37%,158px);height:auto;overflow:visible}
+.again circle,.again .tk path{fill:none;stroke:var(--y);stroke-width:1.2}.again .thin{stroke-width:.7}
+.again text{font:37px Fell,Georgia,serif;fill:var(--f)}
+.again .sh{fill:var(--f);stroke:var(--g);stroke-width:3;stroke-linejoin:round}
+.orbit{animation:orbit 14s linear infinite}.roll{animation:roll 7s cubic-bezier(.7,0,.3,1) infinite}
+.again:hover .orbit{animation-duration:5s}.again:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--y)}
+@keyframes orbit{to{transform:rotate(-360deg)}}
+@keyframes roll{0%,22%{transform:none}56%,90%{transform:translateY(-160px)}100%{transform:none}}
 .nt{padding:16px 0 2px}.nt p{margin-top:5px}
 #gaz{list-style:none;margin:10px 0 0;padding:0;font-size:16.5px;line-height:1.4}
 #gaz li{padding:5px 0 5px 1.1em;text-indent:-1.1em}#gaz .pl{font-size:18px;text-indent:0}
@@ -63,6 +71,7 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-acti
 #slip h3{font-size:24px;line-height:1.1;padding-right:26px;margin-bottom:4px}#slip .mt{margin:5px 0 0}
 #slip .x{position:absolute;right:4px;top:4px;width:36px;height:36px;text-align:center;font-size:24px;line-height:1}
 #slip .go{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:9px}#slip .go button{color:var(--red);text-decoration:underline;text-underline-offset:3px;min-height:28px}
+#year{position:absolute;z-index:2;left:0;right:0;top:9%;text-align:center;font:clamp(76px,11vw,168px)/1 Fell,Georgia,serif;letter-spacing:.01em;color:var(--red);-webkit-text-stroke:10px var(--paper);paint-order:stroke fill;pointer-events:none}
 #fail{position:absolute;inset:40% 10% auto;text-align:center}
 @media (max-width:860px){
   html,body{height:auto}
@@ -74,7 +83,7 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-acti
   #zoom{right:13px;top:13px}#plates{left:13px;bottom:13px;max-width:calc(100% - 26px)}#plates button{font-size:16px;padding:10px 10px 9px}
   #bar{right:13px;bottom:56px;font-size:13px}#slip{left:13px;top:13px;max-height:74%;width:min(300px,calc(100% - 76px));font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.roll{transform:translateY(-160px)}}
 </style>
 <link rel="stylesheet" href="../../assets/bar.css">
 </head>
@@ -87,6 +96,7 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-acti
   <div id="zoom" class="over"><button type="button" id="in" aria-label="Closer">+</button><button type="button" id="out" aria-label="Farther">−</button></div>
   <div id="plates" class="over" role="group" aria-label="Plates"></div>
   <div id="bar" class="over" aria-hidden="true"><b></b><i></i></div>
+  <div id="year" aria-hidden="true" hidden>20––</div>
   <div id="slip" hidden></div>
 </div>
 <div id="read">
@@ -110,7 +120,7 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-acti
   </section>
 </div>
 </main>
-<script src="voyage.js?v=3"></script>
-<script src="chart.js?v=3"></script>
+<script src="voyage.js?v=4"></script>
+<script src="chart.js?v=4"></script>
 </body>
 </html>
