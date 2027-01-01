@@ -46,6 +46,11 @@ h2{font-size:31px;line-height:1.08;margin:54px 0 2px;padding-top:15px;border-top
 .again circle,.again .tk path{fill:none;stroke:var(--y);stroke-width:1.2}.again .thin{stroke-width:.7}
 .again text{font:37px Fell,Georgia,serif;fill:var(--f)}
 .again .sh{fill:var(--f);stroke:var(--g);stroke-width:1.3;stroke-linejoin:round}
+.other{--i:light-dark(#14653f,#7fe0a8);display:flex;align-items:center;gap:16px;width:100%;margin-top:12px;padding:14px 18px 14px 14px;border:2px solid var(--i);font-size:17px;line-height:1.35}
+.other svg{flex:none;width:clamp(118px,37%,158px);height:74px}.other svg path{fill:none;stroke:var(--i);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.other svg .way{stroke-width:3.2;stroke-dasharray:.1 6}
+.other b{display:block;font:400 24px/1.08 Fell,Georgia,serif;margin-bottom:5px;color:var(--i);text-wrap:balance}.other:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#coda{--i:light-dark(#14653f,#7fe0a8)}#coda h2{border-color:var(--i)}#coda .cur>h3 .hd,#coda h3 .hd:hover{color:var(--i)}
+[hidden]{display:none!important}
 .orbit{animation:orbit 14s linear infinite}.roll{animation:roll 7s cubic-bezier(.7,0,.3,1) infinite}
 .again:hover .orbit{animation-duration:5s}.again:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--y)}
 @keyframes orbit{to{transform:rotate(-360deg)}}
@@ -116,11 +121,11 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-acti
     <h2>Places</h2>
     <ul id="gaz"></ul>
     <h2>Sources</h2>
-    <p class="src">The novel is cited by chapter from the Tor edition; its glossary settles several names. The ground is modern: coasts from GSHHS (Wessel and Smith), depths and rivers from Natural Earth, hills placed from NOAA’s ETOPO1. Mercator’s projection, so a straight line is a steady compass course. The manner, with green shores, yellow land and sugarloaf hills, is that of William Hack, who copied out the Spanish charts Bartholomew Sharp’s buccaneers brought home from the South Sea. Islands at the bar of Maracaibo after Exquemelin; the buccaneers at Santa Maria in 1680 after Basil Ringrose; Will the Moskito after Dampier. Set in IM Fell English, from types Oxford was buying in the 1670s.</p>
+    <p class="src">The novel is cited by chapter from the Tor edition; its glossary settles several names. The ground is modern: coasts from GSHHS (Wessel and Smith), depths, rivers and the Great Lakes from Natural Earth, hills placed from NOAA’s ETOPO1. Mercator’s projection, so a straight line is a steady compass course. The manner, with green shores, yellow land and sugarloaf hills, is that of William Hack, who copied out the Spanish charts Bartholomew Sharp’s buccaneers brought home from the South Sea. Islands at the bar of Maracaibo after Exquemelin; the buccaneers at Santa Maria in 1680 after Basil Ringrose; Will the Moskito after Dampier. Set in IM Fell English, from types Oxford was buying in the 1670s.</p>
   </section>
 </div>
 </main>
-<script src="voyage.js?v=4"></script>
-<script src="chart.js?v=4"></script>
+<script src="voyage.js?v=5"></script>
+<script src="chart.js?v=5"></script>
 </body>
 </html>

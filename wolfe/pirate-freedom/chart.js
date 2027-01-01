@@ -9,9 +9,9 @@ var my = function (lat) { return Math.log(Math.tan(Math.PI / 4 + lat * R / 2)) /
 /* ---------- inks ---------- */
 var INK = {
  light: { deep: ["#f4f7ec", "#dfece1", "#cde2da", "#bcd7d2"], land: "#efc650", wash: "#c98f22", shore: "#5d8f5a", coast: "#33230f", hill: "#f8dd8a", hillink: "#6b4a1e", shade: "#bd8529", river: "#3f7f8f",
-  route: "#b5122e", past: "#6d2b35", case: "#fbf8ea", ink: "#1d2a22", red: "#a80f29", halo: "#fbf7e2", water: "#2c6570", rh: ["#1d2a22", "#2f7d4f", "#b5122e"], rha: .17, frame: "#1d2a22", mark: "#fffdf2" },
+  route: "#b5122e", ig: "#14653f", past: "#6d2b35", case: "#fbf8ea", ink: "#1d2a22", red: "#a80f29", halo: "#fbf7e2", water: "#2c6570", rh: ["#1d2a22", "#2f7d4f", "#b5122e"], rha: .17, frame: "#1d2a22", mark: "#fffdf2" },
  dark: { deep: ["#25504f", "#1b4043", "#14343a", "#0f2a31"], land: "#b8913a", wash: "#8b6420", shore: "#3f7350", coast: "#0d1210", hill: "#cba650", hillink: "#3d2a10", shade: "#8a6220", river: "#1f4d59",
-  route: "#ff5a62", past: "#d99a8c", case: "#10201f", ink: "#f3ecd2", red: "#ffb3a8", halo: "#14211d", water: "#a9d3cf", rh: ["#f3ecd2", "#6fc08e", "#ff8a8a"], rha: .13, frame: "#f3ecd2", mark: "#14211d" }
+  route: "#ff5a62", ig: "#7fe0a8", past: "#d99a8c", case: "#10201f", ink: "#f3ecd2", red: "#ffb3a8", halo: "#14211d", water: "#a9d3cf", rh: ["#f3ecd2", "#6fc08e", "#ff8a8a"], rha: .13, frame: "#f3ecd2", mark: "#14211d" }
 };
 var C = INK[dark.matches ? "dark" : "light"];
 
@@ -50,7 +50,7 @@ function path(list, closed) {
   return p;
 }
 function load(g) {
-  G = { far: path(g.far, 1), mid: path(g.mid.land, 1), midlake: path(g.mid.lake, 1), midbox: g.mid.box, deep: g.deep.map(function (d) { return path(d, 1); }), deepnear: g.deepnear.map(function (d) { return path(d, 1); }), deepbox: g.deepbox, hill: g.hill };
+  G = { far: path(g.far, 1), farlake: path(g.farlake, 1), mid: path(g.mid.land, 1), midlake: path(g.mid.lake, 1), midbox: g.mid.box, deep: g.deep.map(function (d) { return path(d, 1); }), deepnear: g.deepnear.map(function (d) { return path(d, 1); }), deepbox: g.deepbox, hill: g.hill };
   G.near = g.near.map(function (n) { return { box: n.box, land: path(n.land, 1), lake: path(n.lake, 1) }; });
   G.river = [path(g.river.filter(function (r) { return r[0] <= 3; }).map(function (r) { return r[1]; })), path(g.river.filter(function (r) { return r[0] > 3; }).map(function (r) { return r[1]; }))];
 }
@@ -114,7 +114,7 @@ function hills(quick) {
 
 /* ---------- the courses ---------- */
 var E = [], LEG = [];
-PARTS.forEach(function (p, pi) { p[1].forEach(function (e) { e.part = pi; e.n = E.length; E.push(e); e.runs = e.legs.map(function (l) { var o = smooth(l); o.ship = l.ship || e.ship; o.e = e; LEG.push(o); return o; }); }); });
+PARTS.forEach(function (p, pi) { p[1].forEach(function (e) { e.part = pi; e.coda = !!p[2]; e.n = E.length; E.push(e); e.runs = e.legs.map(function (l) { var o = smooth(l); o.ship = l.ship || e.ship; o.coda = e.coda; o.e = e; LEG.push(o); return o; }); }); });
 function smooth(l) {
   var p = l.p.map(function (q) { return [q[0], my(q[1])]; }), out = [], i, t, n = p.length;
   for (i = 0; i < n - 1; i++) {
@@ -135,11 +135,11 @@ function draw1(l, upto, now) {
   var w = now ? 3.4 : 1.9, e = along(l, upto), i;
   cx.beginPath(); cx.moveTo(sx(l.q[0]), sy(l.q[0])); for (i = 1; i < e[4]; i++) cx.lineTo(sx(l.q[i]), sy(l.q[i])); cx.lineTo(sx(e), sy(e));
   cx.lineJoin = cx.lineCap = "round"; cx.setLineDash([]); cx.strokeStyle = C.case; cx.globalAlpha = now ? .85 : .5; cx.lineWidth = w + 3.4; cx.stroke(); cx.globalAlpha = now ? 1 : .8;
-  cx.strokeStyle = now ? C.route : C.past; cx.lineWidth = l.f ? w : w + .7; if (!l.f) cx.setLineDash([.1, now ? 7.6 : 5.6]); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
+  cx.strokeStyle = l.coda ? C.ig : now ? C.route : C.past; cx.lineWidth = l.f ? w : w + .7; if (!l.f) cx.setLineDash([.1, now ? 7.6 : 5.6]); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
   if (now || all) { /* barbs to show the way */
     var L = l.len * V.k, n = Math.max(1, Math.min(4, Math.floor(L / 190)));
     for (i = 0; i < n; i++) { var d = l.len * (i + .5) / n; if (d > upto || L < 46) continue; var a = along(l, d), th = Math.atan2(-a[3], a[2]), x = sx(a), y = sy(a), z = now ? 7.5 : 5.5;
-      cx.save(); cx.translate(x, y); cx.rotate(th); cx.beginPath(); cx.moveTo(z, 0); cx.lineTo(-z * .8, -z * .78); cx.lineTo(-z * .35, 0); cx.lineTo(-z * .8, z * .78); cx.closePath(); cx.lineWidth = 3; cx.strokeStyle = C.case; cx.stroke(); cx.fillStyle = now ? C.route : C.past; cx.fill(); cx.restore(); }
+      cx.save(); cx.translate(x, y); cx.rotate(th); cx.beginPath(); cx.moveTo(z, 0); cx.lineTo(-z * .8, -z * .78); cx.lineTo(-z * .35, 0); cx.lineTo(-z * .8, z * .78); cx.closePath(); cx.lineWidth = 3; cx.strokeStyle = C.case; cx.stroke(); cx.fillStyle = l.coda ? C.ig : now ? C.route : C.past; cx.fill(); cx.restore(); }
   }
 }
 
@@ -201,7 +201,7 @@ function scale() {
 }
 
 /* ---------- a frame ---------- */
-var cur = null, prog = 1, all = false, pick = null, moving = false, asked = 0, courses = true;
+var opened = false, cur = null, prog = 1, all = false, pick = null, moving = false, asked = 0, courses = true;
 function paint() {
   asked = 0; if (!G || !W) return;
   var s = seen(), quick = moving, useMid = V.k > 12 && s[2] < G.midbox[2] + 8 && meets(s, G.midbox), b = G.midbox;
@@ -209,7 +209,7 @@ function paint() {
   geo(); if (V.k < 300) { var dn = V.k > 14 && meets(s, G.deepbox); if (dn) { cx.save(); clipbox(G.deepbox); G.deepnear.forEach(function (d, i) { cx.fillStyle = C.deep[i + 1]; cx.fill(d); }); cx.restore(); cx.save(); clipout([G.deepbox]); } G.deep.forEach(function (d, i) { cx.fillStyle = C.deep[i + 1]; cx.fill(d); }); if (dn) cx.restore(); }
   px(); rhumbs(); geo();
   if (useMid && V.k > 12) {
-    if (!(s[0] >= b[0] && s[2] <= b[2] && s[1] >= b[1] && s[3] <= b[3])) { cx.save(); clipout([b]); land(G.far, null, quick); cx.restore(); }
+    if (!(s[0] >= b[0] && s[2] <= b[2] && s[1] >= b[1] && s[3] <= b[3])) { cx.save(); clipout([b]); land(G.far, G.farlake, quick); cx.restore(); }
     var near = V.k > 70 ? G.near.filter(function (n) { return meets(s, n.box); }) : [];
     var inside = near.filter(function (n) { return s[0] >= n.box[0] && s[2] <= n.box[2] && s[1] >= n.box[1] && s[3] <= n.box[3]; });
     if (inside.length) { near = [inside.sort(function (p, q) { return (p.box[2] - p.box[0]) - (q.box[2] - q.box[0]); })[0]]; land(near[0].land, near[0].lake, quick); }
@@ -217,16 +217,16 @@ function paint() {
       cx.save(); clipout(near.map(function (n) { return n.box; })); cx.save(); clipbox(b); land(G.mid, G.midlake, quick); cx.restore(); cx.restore();
       near.forEach(function (n) { cx.save(); clipbox(n.box); land(n.land, n.lake, quick); cx.restore(); });
     }
-  } else land(G.far, null, quick);
+  } else land(G.far, G.farlake, quick);
   cx.strokeStyle = C.river; cx.lineWidth = 1.5 / V.k; cx.stroke(G.river[0]); if (V.k > 22) { cx.lineWidth = 1 / V.k; cx.stroke(G.river[1]); }
   px(); hills(quick); ROSE.forEach(rose);
   if (back !== null) {
-    var sum = LEG.reduce(function (a, l) { return a + Math.sqrt(l.len); }, 0), rest = back * sum, tip = null;
-    LEG.forEach(function (l) { var q = Math.sqrt(l.len); if (rest > 0) { var d = l.len * Math.min(1, rest / q); draw1(l, d, rest < q); tip = [l, d]; } rest -= q; });
+    var main = LEG.filter(function (l) { return !l.coda; }), sum = main.reduce(function (a, l) { return a + Math.sqrt(l.len); }, 0), rest = back * sum, tip = null;
+    main.forEach(function (l) { var q = Math.sqrt(l.len); if (rest > 0) { var d = l.len * Math.min(1, rest / q); draw1(l, d, rest < q); tip = [l, d]; } rest -= q; });
     if (tip) { var ta = along(tip[0], tip[1]); ship(SHIPS[tip[0].ship][2], sx(ta), sy(ta) + 3, W < 560 ? 40 : 50, ta[2] > 0, 0); }
   } else if (courses) {
     var n = cur ? cur.n : all ? 999 : -1;
-    LEG.forEach(function (l) { if (l.e !== cur && (all || l.e.n < n)) draw1(l, l.len, false); });
+    LEG.forEach(function (l) { if (l.coda && !opened) return; if (l.e !== cur && (all || l.e.n < n)) draw1(l, l.len, false); });
     if (cur) { var tot = cur.runs.reduce(function (a, l) { return a + Math.sqrt(l.len); }, 0), left = prog * tot, at = null;
       cur.runs.forEach(function (l) { var q = Math.sqrt(l.len); if (left > 0) { var d = l.len * Math.min(1, left / q); draw1(l, d, true); at = [l, d]; } left -= q; });
       if (lettering) names(cur);
@@ -267,10 +267,11 @@ function go(n) {
 }
 
 /* ---------- round again: the centuries run down and every course comes undone, last leg first ---------- */
+function coda(on) { opened = on; $("#coda").hidden = !on; $(".other").setAttribute("aria-expanded", on ? "true" : "false"); }
 var back = null, spin = 0, yr = $("#year");
 function undo() {
   shut(); var from = wide.matches ? rd.scrollTop : scrollY, first = document.getElementById(E[0].id);
-  function done() { back = null; spin = 0; held = 0; moving = false; yr.hidden = true; cur = null; all = false; first.scrollIntoView({ behavior: "instant", block: "start" }); here = -1; watch(); first.querySelector(".hd").focus({ preventScroll: true }); }
+  function done() { back = null; spin = 0; held = 0; moving = false; yr.hidden = true; coda(false); cur = null; all = false; first.scrollIntoView({ behavior: "instant", block: "start" }); here = -1; watch(); first.querySelector(".hd").focus({ preventScroll: true }); }
   if (still || document.hidden) return done();
   first.scrollIntoView({ behavior: "instant", block: "start" }); var to = wide.matches ? rd.scrollTop : scrollY;
   function roll(y) { if (wide.matches) rd.scrollTop = y; else scrollTo(0, y); }
@@ -293,10 +294,14 @@ function linked(s) { return s.replace(/\{(\w+)(?:\|([^}]*))?\}/g, function (m, k
 function miles(l) { var t = 0, a, b, i; for (i = 1; i < l.q.length; i++) { a = l.q[i - 1]; b = l.q[i]; var la = lat_(a[1]), lb = lat_(b[1]), dx = (b[0] - a[0]) * Math.cos((la + lb) / 2 * R), dy = lb - la; t += Math.hypot(dx, dy) * 60; } return t; }
 function round(n) { var u = n < 30 ? 1 : n < 200 ? 5 : n < 1500 ? 10 : 100; return (Math.round(n / u) * u).toLocaleString("en-US"); }
 /* the way back to the first entry: an astrolabe ring with a ship going round it, and the century rolling from 20 to 16 */
-function loop() {
+/* the other door: the coda, in which Ignacio tells on himself */
+function gate() {
+  return '<button type="button" class="other" aria-expanded="false" aria-controls="coda"><svg viewBox="0 0 90 84" aria-hidden="true"><path d="M4 80V34H24V24Q24 4 45 4Q66 4 66 24V34H86V80H62V50Q62 33 45 33Q28 33 28 50V80Z"/><path d="M45 12V22M40 16H50"/><path class="way" d="M45 78Q40 68 46 60Q50 54 46 48"/></svg><span><b>Or stay with Brother Ignacio</b>A coda, from the man at the gate.</span></button>';
+}
+function loop(id) {
   var t = "", i; for (i = 0; i < 72; i++) t += '<path d="M0 -' + (i % 6 ? 64 : 61) + "V-68" + '" transform="rotate(' + i * 5 + ')"/>';
-  return '<button type="button" class="again"><svg viewBox="-90 -98 180 180" aria-hidden="true"><defs><clipPath id="yr"><rect x="-46" y="-19" width="92" height="38"/></clipPath></defs><circle r="68"/><circle r="58" class="thin"/><g class="tk">' + t + '</g>' +
-    '<g clip-path="url(#yr)"><g class="roll">' + [20, 19, 18, 17, 16].map(function (c, k) { return '<text x="1" y="' + (13 + k * 52) + '" text-anchor="end">' + c + "</text>"; }).join("") + '</g><text x="3" y="13">––</text></g>' +
+  return '<button type="button" class="again"><svg viewBox="-90 -98 180 180" aria-hidden="true"><defs><clipPath id="yr' + id + '"><rect x="-46" y="-19" width="92" height="38"/></clipPath></defs><circle r="68"/><circle r="58" class="thin"/><g class="tk">' + t + '</g>' +
+    '<g clip-path="url(#yr' + id + ')"><g class="roll">' + [20, 19, 18, 17, 16].map(function (c, k) { return '<text x="1" y="' + (13 + k * 52) + '" text-anchor="end">' + c + "</text>"; }).join("") + '</g><text x="3" y="13">––</text></g>' +
     '<g class="orbit"><g transform="translate(0 -69) scale(-.48 .48) translate(-50 -70)">' + RIG.brig.s.concat(RIG.brig.h).map(function (d) { return '<path class="sh" d="' + d + '"/>'; }).join("") + "</g></g></svg>" +
     "<span><b>Begin the time loop again</b>Out of the gate, and into the wrong century.</span></button>";
 }
@@ -304,13 +309,13 @@ function rigsvg(k) { var r = RIG[k]; return r ? '<svg viewBox="0 0 104 78" aria-
 (function () {
   var h = "", last = "";
   PARTS.forEach(function (p) {
-    h += '<section><h2>' + p[0] + "</h2>";
+    h += '<section' + (p[2] ? ' id="coda" hidden' : "") + '><h2>' + p[0] + "</h2>";
     p[1].forEach(function (e) {
       var kinds = [], sea = 0, lnd = 0; e.runs.forEach(function (l) { if (kinds.indexOf(l.ship) < 0) kinds.push(l.ship); if (e.off) return; if (l.land) lnd += miles(l) * 1.151; else if (l.ship !== "plane") sea += miles(l); });
       var news = (kinds.length ? kinds : [e.ship]).filter(function (k) { if (!SHIPS[k][1] || last.indexOf("|" + k + "|") >= 0) return false; last += "|" + k + "|"; return true; });
       h += '<article class="en" id="' + e.id + '" data-n="' + e.n + '"><h3><button type="button" class="hd">' + e.t + '</button></h3><p class="mt">Chapter' + (/[–,]/.test(e.ch) ? "s " : " ") + e.ch + (sea ? ". About " + round(sea) + " sea miles" : "") + (lnd ? (sea ? ", and " : ". About ") + round(lnd) + " miles by land" : "") + "</p>";
       news.forEach(function (k) { h += '<p class="rig">' + rigsvg(SHIPS[k][2]) + "<span><i>" + SHIPS[k][0] + "</i>, " + SHIPS[k][1] + "</span></p>"; });
-      h += "<p>" + linked(e.b) + "</p>" + (e.r ? '<p class="rk">' + linked(e.r) + "</p>" : "") + (e.again ? loop() : "") + "</article>";
+      h += "<p>" + linked(e.b) + "</p>" + (e.r ? '<p class="rk">' + linked(e.r) + "</p>" : "") + (e.again ? loop(e.id) : "") + (e.id === "return" ? gate() : "") + "</article>";
     });
     h += "</section>";
   });
@@ -324,7 +329,7 @@ function rigsvg(k) { var r = RIG[k]; return r ? '<svg viewBox="0 0 104 78" aria-
 var slip = $("#slip");
 function shut() { slip.hidden = true; if (pick) { pick = null; ask(); } }
 function open(k, move) {
-  var p = PLACES[k], u = (USED[k] || []).slice().sort(function (a, b) { return a - b; }); run++; moving = false; prog = 1; pick = /^[wc]\d/.test(k) ? null : k;
+  var p = PLACES[k], u = (USED[k] || []).filter(function (n) { return opened || !E[n].coda; }).sort(function (a, b) { return a - b; }); run++; moving = false; prog = 1; pick = /^[wc]\d/.test(k) ? null : k;
   slip.innerHTML = '<button type="button" class="x" aria-label="Close">×</button><h3>' + p[2] + "</h3>" + (p[3] ? "<p>" + p[3].replace(/\.$/, "") + ".</p>" : "") + (p[6] ? '<p class="mt">' + (p[6].match(/[–,]/) ? "Chapters " : "Chapter ") + p[6] + (p[5] ? "" : ". The mark is a guess") + "</p>" : "") +
     (u.length ? '<p class="go">' + u.slice(0, 9).map(function (n) { return '<button type="button" data-n="' + n + '">' + E[n].t + "</button>"; }).join("") + "</p>" : "");
   slip.hidden = false;
@@ -334,6 +339,7 @@ document.addEventListener("click", function (ev) {
   var b = ev.target.closest("button"); if (!b) return;
   if (b.classList.contains("x")) shut();
   else if (b.classList.contains("again")) undo();
+  else if (b.classList.contains("other")) { coda(true); document.getElementById("gate").scrollIntoView({ behavior: "instant", block: "start" }); here = -1; watch(); document.querySelector("#gate .hd").focus({ preventScroll: true }); }
   else if (b.closest("#slip")) { var d = document.getElementById(E[+b.dataset.n].id); jump(d); }
   else if (b.classList.contains("pl")) open(b.dataset.p, true);
   else if (b.classList.contains("hd") && b.closest(".en")) { cur = null; go(+b.closest(".en").dataset.n); }
@@ -373,7 +379,7 @@ var rd = $("#read"), wide = matchMedia("(min-width:861px)"), held = 0, here = -1
 function line() { if (wide.matches) { var r = rd.getBoundingClientRect(); return r.top + r.height * .34; } return box.getBoundingClientRect().bottom + 70; }
 function watch() {
   if (performance.now() < held || !G) return; var y = line(), n = -1;
-  document.querySelectorAll(".en").forEach(function (d) { if (d.getBoundingClientRect().top <= y) n = +d.dataset.n; });
+  document.querySelectorAll(".en").forEach(function (d) { if (d.offsetParent && d.getBoundingClientRect().top <= y) n = +d.dataset.n; });
   var nt = $("#end").getBoundingClientRect().top; if (nt < y) n = E.length; if (n === here) return; here = n;
   if (n < 0 || n >= E.length) { if (!all) plate(0); } else go(n);
 }
@@ -383,9 +389,9 @@ function size() { D = Math.min(2.5, devicePixelRatio || 1); var w = box.clientWi
 new ResizeObserver(size).observe(box); size();
 dark.addEventListener("change", function () { C = INK[dark.matches ? "dark" : "light"]; ask(); });
 
-Promise.all([fetch("geo.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }), document.fonts.load("16px Fell"), document.fonts.load("italic 16px Fell")]).then(function (v) {
+Promise.all([fetch("geo.json?v=2").then(function (r) { if (!r.ok) throw 0; return r.json(); }), document.fonts.load("16px Fell"), document.fonts.load("italic 16px Fell")]).then(function (v) {
   load(v[0]); V = fit(PLATES[0][1]); hold(); all = true; $("#plates button").setAttribute("aria-pressed", "true"); paint(); box.classList.add("ready");
-  var h = location.hash.slice(1), d = h && document.getElementById(h); if (d && d.classList.contains("en")) d.scrollIntoView(); watch();
+  var h = location.hash.slice(1), d = h && document.getElementById(h); if (d && d.classList.contains("en")) { if (E[+d.dataset.n].coda) coda(true); d.scrollIntoView(); } watch();
 }).catch(function () { $("#fail").hidden = false; });
 document.fonts.ready.then(ask);
 /* for the home page's picture: the chart with no lettering and no courses */

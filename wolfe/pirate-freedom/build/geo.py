@@ -4,7 +4,7 @@
 
 The first is mpl_toolkits/basemap_data out of the basemap-data and basemap-data-hires wheels on PyPI
 (the GSHHS coastline at every grade, and a picture of ETOPO1). The second holds ne_50m_land,
-ne_10m_rivers_lake_centerlines and ne_10m_bathymetry_{K_200,I_2000,G_4000} from nvkelso/natural-earth-vector.
+ne_10m_rivers_lake_centerlines, ne_10m_lakes and ne_10m_bathymetry_{K_200,I_2000,G_4000} from nvkelso/natural-earth-vector.
 
 Rings are lists of whole numbers, in ten-thousandths of a degree: the first point, then steps from point to point.
 """
@@ -64,6 +64,9 @@ out = {'q': Q}
 land = unary_union([g for _, g in ne('ne_50m_land')]).intersection(box(*W))
 out['far'] = [enc(r) for r in rings(land, .045) if len(r) > 3]
 M = (-101, -57, -56, 32.5)
+# the large natural lakes, for the ground north of the middle sheet
+big = [make_valid(g) for p, g in ne('ne_10m_lakes') if p['scalerank'] <= 1 and p['featurecla'] == 'Lake']
+out['farlake'] = [enc(r) for g in big for r in rings(g.intersection(box(*W)), .02, .02) if len(r) > 3 and Polygon(r).area > .03]
 mid = gshhs('h', M, .8); mid = [unary_union([g, CANAL]) if g.intersects(CANAL) and g.area > 1 else g for g in mid]
 out['mid'] = {'box': M, 'land': [enc(r) for g in mid for r in rings(g, .008) if len(r) > 3],
               'lake': [enc(r) for g in gshhs('h', M, 60, 2) if old(g) for r in rings(g, .008)]}
@@ -91,9 +94,11 @@ for n in ('K_200', 'I_2000', 'G_4000'):
     out['deepnear'].append([enc(r) for r in rings(g.intersection(box(*CB)), .012, .002) if len(r) > 5 and Polygon(r).area > .002])
 riv = []
 for p, g in ne('ne_10m_rivers_lake_centerlines'):
-    c = g.intersection(box(-118, -56, -34, 33))
-    if c.is_empty or p['scalerank'] > 6 or c.intersects(CANAL): continue
-    for r in rings(c, .02): riv.append([p['scalerank'], enc(r)])
+    far = p['name'] in ('Mississippi', 'Missouri', 'Ohio', 'St. Lawrence', 'Saint Lawrence', 'Allegheny', 'Rio Grande')
+    if not far and g.intersects(LineString([(-120, 33), (-70, 33)])): continue  # a river cut off by the edge of the sheet is worse than none
+    c = g if far else g.intersection(box(-118, -56, -34, 33))
+    if c.is_empty or (p['scalerank'] > 6 and not far) or c.intersects(CANAL): continue
+    for r in rings(c, .02): riv.append([1 if far else p['scalerank'], enc(r)])
 out['river'] = riv
 # hills: where the ETOPO1 picture is brown and rough. [lon, lat, size 1-3] at three spacings
 from PIL import Image
@@ -105,7 +110,7 @@ up = uniform_filter((r - gr) * (r > b + 15), 5); rough[:] = rough * (up > -2)
 rng = np.random.default_rng(1672); out['hill'] = []
 from shapely.prepared import prep
 wet = unary_union([g for g in gshhs('h', M, 60, 2) if old(g)]).buffer(.04)
-pl = prep(unary_union(mid).buffer(-.035).difference(wet)) ; pfar = prep(land.buffer(-.25))
+pl = prep(unary_union(mid).buffer(-.035).difference(wet)) ; pfar = prep(land.buffer(-.25).difference(unary_union(big).buffer(.35)))
 for step, bb, ins, lim in ((1.5, (-168, -56, 41, 68), pfar, 13.5), (.55, M, pl, 9), (.17, (-98, 6.5, -60, 21.5), pl, 5.5)):
     pts = []
     for j, lat in enumerate(np.arange(bb[3], bb[1], -step * .62)):
@@ -113,6 +118,7 @@ for step, bb, ins, lim in ((1.5, (-168, -56, 41, 68), pfar, 13.5), (.55, M, pl, 
             x, y = lon + rng.uniform(-.24, .24) * step, lat + rng.uniform(-.14, .14) * step
             i, k = int((90 - y) / 180 * H), int((x + 180) / 360 * WW)
             v, u = rough[i, k], up[i, k]
+            if step == .55 and y > 28.6 and x > -99.8: continue  # the Gulf plain, which is flat
             if v > lim and ins.contains(Polygon([(x - .01, y), (x, y + .01), (x + .01, y)]).centroid):
                 s = v + u * .25
                 pts += [round(x * 100), round(y * 100), 3 if s > 30 else 2 if s > 20 else 1]

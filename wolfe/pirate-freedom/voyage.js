@@ -83,6 +83,7 @@ var PLACES = {
  w11:[-73.25,19.1,"Gulf of Gonâve","","w",1,"",2,45],w12:[-73.95,19.95,"Windward Passage","","w",1,"",2,34],
  w13:[-75.55,18.25,"Jamaica Channel","","w",1,"",3,34],w14:[-85.9,21.75,"Yucatan Channel","","w",1,"",3,16],
  w15:[-73.35,18.64,"Canal du Sud","","w",1,"",3,120],w16:[-79.2,8.1,"Gulf of Panama","","w",1,"",4,34],
+ w17:[-91.2,36.6,"Mississippi","","w",1,"",4,14],w18:[-99.6,44.2,"Missouri","","w",1,"",4,14],w19:[-84.3,39.3,"Ohio","","w",1,"",4,14],w20:[-83.2,46.9,"The Great Lakes","","w",1,"",3,9],
  c1:[-76.9,21,"Cuba","","c",1,"",1,8],c2:[-70.9,19,"Hispaniola","","c",1,"",1,16],c3:[-77.35,18.17,"Jamaica","","c",1,"",1,28],
  c4:[-101.2,22.5,"New Spain","","c",1,"",1,0],c5:[-89.1,20.2,"Yucatan","","c",1,"",2,13],c6:[-86.6,14.85,"Honduras","","c",1,"",3,13],
  c7:[-78.05,8.75,"Darien","","c",1,"",1,26],c8:[-64.8,8,"Venezuela","","c",1,"",2,9],c9:[-75.3,-10.3,"Peru","","c",1,"",1,0],
@@ -103,7 +104,8 @@ var SHIPS = {
  sabina:["Sabina","the San Vincente de Zaragozza, refitted, fifteen guns a side","ship"],
  longboat:["Longboat","","boat"],
  princess:["Princess","Harker’s sloop","sloop"], boat:["A fishing boat","with Hoodahs at the tiller","boat"],
- horse:["On horseback","","foot"], own:["A small sloop","bought in Veracruz, sailed alone","sloop"], mexican:["Mexican boats","","boat"], plane:["By air","","plane"]
+ horse:["On horseback","","foot"], own:["A small sloop","bought in Veracruz, sailed alone","sloop"], ignacio:["Ignacio’s ship","","ship"], keys:["With Sabina and the child","","sloop"],
+ mexican:["Mexican boats","","boat"], plane:["By air","","plane"]
 };
 
 var PARTS = [
@@ -216,13 +218,28 @@ var PARTS = [
  {id:"hurricane",t:"Five days out",ch:"34",ship:"own",view:[-97.5,10.5,-81,25.5],legs:[{f:0,p:[[-96.1,19.22],[-94.3,20.1],[-91.6,21.8],[-89.5,22.5],[-88.2,22.5]]}],at:"hurricane",
   b:"He buys a sloop he can handle alone and sails for Burt’s chests. “I hit {hurricane|the storm} on the fifth day out.” He hangs on to the ringbolt he had put in for his jib, the largest piece of her left, until some Mexican fishermen pull him aboard. They have a radio.",
   r:"The Pearls mean doubling Yucatan. Five days from Veracruz in a small boat against the trades comes to about the top of it."},
- {id:"priest",t:"Fr. Chris",ch:"1–34, between the voyages",ship:"foot",off:1,view:[-102,19.5,-71,44.5],legs:[{f:0,ship:"mexican",p:[[-88.2,22.5],[-91.5,23],[-95,23],[-97.6,23.9]]},{f:0,land:1,p:[[-97.7,24],[-98.6,26.6],[-97.3,30.5],[-94.3,35],[-90.8,39],[-87.75,41.8]]}],at:"chicago",
+ {id:"priest",t:"Fr. Chris",ch:"1–34, between the voyages",ship:"foot",off:1,view:[-102,20.5,-70,49],legs:[{f:0,ship:"mexican",p:[[-88.2,22.5],[-91.5,23],[-95,23],[-97.6,23.9]]},{f:0,land:1,p:[[-97.7,24],[-98.6,26.6],[-97.3,30.5],[-94.3,35],[-90.8,39],[-87.75,41.8]]}],at:"chicago",
   b:"He works on Mexican boats, crosses the border, and talks his way into a seminary by saying he grew up in Cuba, where nobody can check. Most of this has been written with a ballpoint in two rectories. At {chicago|Saint Teresa’s}, in a city, he referees the pool table and watches baseball. At Holy Family, out among the farms, he has pigs for neighbors again. All the while his father is still in {newjersey}, and so is he, a boy, four hours off by monorail and train. He must not go, or none of this happens. He waits for the communists to fall.",
   r:"The book names neither the city nor the state. Chicago is a guess. See “Which city” below."},
- {id:"return",t:"Havana, again",ch:"34",ship:"plane",view:[-100,18.5,-71,44.5],again:1,legs:[{f:0,p:[[-87.75,41.75],[-85.8,36.5],[-82.8,30.5],[-80.25,25.85]]},{f:1,p:[[-80.25,25.75],[-81.2,24.6],[-82.33,23.18]]}],at:"havana",
+ {id:"return",t:"Havana, again",ch:"34",ship:"plane",view:[-101,18.5,-70,47.5],again:1,legs:[{f:0,p:[[-87.75,41.75],[-85.8,36.5],[-82.8,30.5],[-80.25,25.85]]},{f:1,p:[[-80.25,25.75],[-81.2,24.6],[-82.33,23.18]]}],at:"havana",
   b:"They fall. He dresses as a layman, finishes the manuscript on the plane to {miami}, mails it during a three-hour layover, and takes another to {havana}. He will go in at Our Lady of Bethlehem as a lay brother, tend the pigs with a boy named Christopher, and walk out of the gate behind him when the time comes. “When he needs someone in Veracruz, I will be there.”",
   r:"Brother Ignacio is Fr. Chris. He has been at the gate since the first entry."}
-]]
+]],
+/* the coda: shut until asked for, and drawn in Ignacio's own ink */
+["Coda: Brother Ignacio",[
+ {id:"gate",t:"The gate",ch:"1",ship:"foot",view:[-83,22.85,-81.6,23.45],legs:[],at:"havana",
+  b:"Go back to the first morning. The abbot calls for Brother Ignacio, who walks the boy out and never says a word to him. When Chris turns to wave, he is crying. “There have been times since then when I thought I understood how he felt.” He ought to. He is watching himself leave, and he knows what is down the road: the slaver, Novia, Valentin in the cave, the hurricane. Then he goes out of the gate after him."},
+ {id:"chicken",t:"The chicken",ch:"1, 34",ship:"foot",view:[-82.6,23,-82.1,23.22],legs:[],at:"havana",
+  b:"Chris’s second day in the wrong century. In the market at {havana} he waits for the chicken woman to roast one for a customer, a lanky man with no basket, and has it off the spit and gone before the man can take it. If he had been grabbed from behind, he thinks that night, “it would have been all over.” Nobody grabs him. The lanky man has paid for that chicken knowing perfectly well who is going to eat it."},
+ {id:"goodword",t:"A good word",ch:"11, 34",ship:"foot",view:[-64.53,18.4,-64.33,18.53],legs:[],at:"virgin",
+  b:"On the wagon ride out of {spanishtown}, nervous and talking too much, Chris tells Novia about the monastery and Brother Ignacio, “how good he was.” He would trust the man further than himself, he says. She remembers it. He has just recommended her next husband to her, and it is him."},
+ {id:"table",t:"Dinner at Veracruz",ch:"34",ship:"ignacio",off:1,view:[-97.5,17.5,-80.5,26],legs:[{f:0,p:[[-82.37,23.17],[-84.2,23.3],[-87.6,23.2],[-91.5,21.2],[-94.6,19.5],[-96.1,19.19]]}],at:"veracruz",
+  b:"He loses sight of Chris after the chicken, finds work, and leaves his ship when it puts in at {veracruz}. In the street he cannot stop smiling. At dinner he brings up the chicken he is owed, and is passed another helping. “He is very like you,” says Novia, “though more old.” Chris hires him to look after her, at twice a sailor’s pay, and puts out in the sloop to be wrecked. Ignacio lets him go. Somebody has to become Fr. Chris.",
+  r:"Honest work, some confessions, a ship: the book says no more about his years between Havana and Veracruz. Both ends are its own. The course is a guess."},
+ {id:"world",t:"Out of the loop",ch:"34",ship:"keys",off:1,again:1,view:[-101,-45,41,38],legs:[{f:0,p:[[-96.1,19.21],[-92.5,21.4],[-88,22.6],[-85.9,21.7],[-84.6,18.5],[-82.4,15.6],[-83.2,12.55]]},{f:0,p:[[-83.25,12.45],[-79,13.2],[-72,15.2],[-64.5,17.2],[-59,16.5],[-46,9],[-32,-3],[-24,-18],[-10,-31],[8,-37],[20,-37.5],[32,-35],[46,-31]]}],at:"pearls",
+  b:"Burt’s maps went down with the sloop, but he knew them by heart. He brings up the child as his own, which it is. When the time is ripe he and Sabina dig up the chests at {pearls}, and then the three of them sail around the world. He will break no vow, since the man who takes it has yet to be born, and in time she will work out who he is. Novia was right about the likeness.",
+  r:"All of this is what he means to do, written on the plane, and no one comes back to say it happened. He names no direction, so the line goes east until it runs off the chart."}
+],1]
 ];
 
 var NOTES = [
