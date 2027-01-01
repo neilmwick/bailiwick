@@ -70,7 +70,8 @@ var PLACES = {
  mexico:[-99.133,19.433,"Mexico","Mexico City, then only the capital of New Spain","v",1,"34",1,10,"n"],
  hurricane:[-88.2,22.5,"Hurricane","Five days out of Veracruz, bound for the Pearls. No position given","v",0,"34",1,0,"n"],
  miami:[-80.19,25.77,"Miami","Three hours between planes","v",1,"34",3,0,"e"],
- newjersey:[-74.5,40.2,"New Jersey","Carteret’s colony to Burt; to Fr. Chris, two people he must not speak to","n",1,"14, 24",3,0,"n"],
+ chicago:[-87.68,41.85,"Saint Teresa’s (Chicago?)","Fr. Chris’s city parish. The city is never named; Chicago is a guess","v",0,"12, 15, 17, 19, 21",1,0,"n"],
+ newjersey:[-74.5,40.2,"New Jersey","Carteret’s colony to Burt. To Fr. Chris, his father and himself as a boy, neither of whom he may speak to","n",1,"14, 24",3,0,"n"],
  acadia:[-63.5,45.3,"Acadia","Nova Scotia and about it","n",1,"19",5,0,"n"],
  matanzas:[-81.58,23.05,"Matanzas","Matanzas, Cuba","n",1,"1",5,60,"s"],
  /* waters and countries: name, then size of lettering in kind: w = water, c = country */
@@ -102,7 +103,7 @@ var SHIPS = {
  sabina:["Sabina","the San Vincente de Zaragozza, refitted, fifteen guns a side","ship"],
  longboat:["Longboat","","boat"],
  princess:["Princess","Harker’s sloop","sloop"], boat:["A fishing boat","with Hoodahs at the tiller","boat"],
- horse:["On horseback","","foot"], own:["A small sloop","bought in Veracruz, sailed alone","sloop"], plane:["By air","","plane"]
+ horse:["On horseback","","foot"], own:["A small sloop","bought in Veracruz, sailed alone","sloop"], mexican:["Mexican boats","","boat"], plane:["By air","","plane"]
 };
 
 var PARTS = [
@@ -215,9 +216,12 @@ var PARTS = [
  {id:"hurricane",t:"Five days out",ch:"34",ship:"own",view:[-97.5,10.5,-81,25.5],legs:[{f:0,p:[[-96.1,19.22],[-94.3,20.1],[-91.6,21.8],[-89.5,22.5],[-88.2,22.5]]}],at:"hurricane",
   b:"He buys a sloop he can handle alone and sails for Burt’s chests. “I hit {hurricane|the storm} on the fifth day out.” He hangs on to the ringbolt he had put in for his jib, the largest piece of her left, until some Mexican fishermen pull him aboard. They have a radio.",
   r:"The Pearls mean doubling Yucatan. Five days from Veracruz in a small boat against the trades comes to about the top of it."},
- {id:"return",t:"Havana, again",ch:"34",ship:"plane",view:[-98.5,8.5,-72,42],legs:[{f:1,p:[[-80.19,25.77],[-81.2,24.5],[-82.33,23.18]]}],at:"havana",
-  b:"He works Mexican boats, crosses the border, and becomes the priest who is writing this. When the communists fall again he takes a plane to {miami} and another to {havana}. He will go in at Our Lady of Bethlehem as a lay brother, tend the pigs with a boy named Christopher, and walk out of the gate behind him when the time comes. “When he needs someone in Veracruz, I will be there.”",
-  r:"Brother Ignacio is Fr. Chris. The voyage is a loop, and this line joins the first entry."}
+ {id:"priest",t:"Fr. Chris",ch:"1–34, between the voyages",ship:"foot",off:1,view:[-102,19.5,-71,44.5],legs:[{f:0,ship:"mexican",p:[[-88.2,22.5],[-91.5,23],[-95,23],[-97.6,23.9]]},{f:0,land:1,p:[[-97.7,24],[-98.6,26.6],[-97.3,30.5],[-94.3,35],[-90.8,39],[-87.75,41.8]]}],at:"chicago",
+  b:"He works on Mexican boats, crosses the border, and talks his way into a seminary by saying he grew up in Cuba, where nobody can check. Most of this has been written with a ballpoint in two rectories. At {chicago|Saint Teresa’s}, in a city, he referees the pool table and watches baseball. At Holy Family, out among the farms, he has pigs for neighbors again. All the while his father is still in {newjersey}, and so is he, a boy, four hours off by monorail and train. He must not go, or none of this happens. He waits for the communists to fall.",
+  r:"The book names neither the city nor the state. Chicago is a guess. See “Which city” below."},
+ {id:"return",t:"Havana, again",ch:"34",ship:"plane",view:[-100,18.5,-71,44.5],again:1,legs:[{f:0,p:[[-87.75,41.75],[-85.8,36.5],[-82.8,30.5],[-80.25,25.85]]},{f:1,p:[[-80.25,25.75],[-81.2,24.6],[-82.33,23.18]]}],at:"havana",
+  b:"They fall. He dresses as a layman, finishes the manuscript on the plane to {miami}, mails it during a three-hour layover, and takes another to {havana}. He will go in at Our Lady of Bethlehem as a lay brother, tend the pigs with a boy named Christopher, and walk out of the gate behind him when the time comes. “When he needs someone in Veracruz, I will be there.”",
+  r:"Brother Ignacio is Fr. Chris, and the voyage is a loop."}
 ]]
 ];
 
@@ -229,5 +233,6 @@ var NOTES = [
 ["Santa Maria",["santamaria"],"The glossary puts it at the mouth of the Tuira. Burt calls it “miles and miles up its river,” and he had been there. So had the buccaneers of 1680, who marched on the same town with the same Indians for the same gold and found most of it gone to Panama. El Real de Santa María is up the river, and the chart sides with Burt."],
 ["Three or four days",["sabinasinks","panama"],"From the sinking the book seems to allow three or four days until Panama and the end. By the chart’s position the run is over a thousand miles, which wants eleven knots or better all the way. He claims sixteen for the <i>Sabina</i> in chapter 32. Move the sinking north and the earlier days come out wrong instead."],
 ["What year it is",["tortuga","juanf"],"He never says; only that the ship’s log ought to have begun with a twenty and did not. D’Ogeron governs Tortuga, which he did from 1665 to 1675. Panama has been rebuilt since Morgan burned it, which means 1673 or after. Burt puts Drake almost a hundred years back. So, 1673 to 1675. Then Hoodahs says he sailed with Captain Swan, who came into the South Sea a decade later. Hoodahs’s own story, a Moskito left behind on an island of goats while out hunting, is very like that of Will, left on Juan Fernández in 1681 and taken off in 1684."],
+["Which city",["chicago","newjersey","miami"],"Fr. Chris never says where he is a priest. It is a big city with a mostly Latin parish, hard winters and a ball club that Pittsburgh comes to play, and it has farm country in the same diocese. Chicago answers to all of that, and Wolfe lived outside it. Against it: Chicago has an archbishop, and this diocese has plain Bishop Scully. New Jersey is “four hours or so” by monorail, with a change of trains, which from Chicago takes a faster railroad than we have. But then the book is set a little ahead of us, and has monorails."],
 ["Captain Cos",["havana","veracruz","hurricane"],"In chapter 27 Fr. Chris finds himself on a pirate website as a Dutchman, lost “after sailing from Havana alone in a small craft.” Chapter 34 has him sail from Veracruz. The chart believes the man who was in the boat."]
 ];

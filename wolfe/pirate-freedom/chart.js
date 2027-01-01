@@ -28,7 +28,8 @@ var RIG = {
  sloop: { h: SLOOP, s: ["M47 10L26 20L8 55H47Z", "M51 11L93 53L60 55Z"], m: [mast(49, 5, 62)] },
  boat: { h: "M18 60Q50 66 86 58Q80 72 70 73H34Q22 72 18 60Z", s: ["M48 16L74 54L44 56Z"], m: [mast(46, 14, 62)] },
  piragua: { h: "M4 58Q50 66 97 56Q92 68 82 69H18Q8 68 4 58Z", s: [], m: ["M28 40L31 39L25 74L22 74Z", "M48 40L51 39L45 75L42 75Z", "M68 40L71 39L65 74L62 74Z", "M30 46a5 5 0 1 0 .1 0ZM26 52h9v9h-9Z", "M50 46a5 5 0 1 0 .1 0ZM46 52h9v10h-9Z", "M70 46a5 5 0 1 0 .1 0ZM66 52h9v9h-9Z"] },
- foot: null, plane: null
+ plane: { c: "#fffdf3", h: "M6 40L1 22H9L20 35H78Q94 36 98 43Q94 49 80 49H24Q12 48 6 40Z", s: ["M56 44L34 68H43L70 45Z"], m: [] },
+ foot: null
 };
 function ship(kind, x, y, s, flip, heel) {
   var r = RIG[kind]; if (!r) { cx.beginPath(); cx.arc(x, y, 5.5, 0, 7); cx.fillStyle = C.route; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = C.case; cx.stroke(); return; }
@@ -38,7 +39,7 @@ function ship(kind, x, y, s, flip, heel) {
   cx.fillStyle = dark.matches ? "#f7efd6" : "#fffdf3"; cx.strokeStyle = dark.matches ? "#101815" : "#1d2a22"; cx.lineWidth = 2.4;
   r.m.forEach(function (d) { var p = new Path2D(d); cx.save(); cx.fillStyle = "#4a2d16"; cx.fill(p); cx.restore(); });
   r.s.forEach(function (d) { var p = new Path2D(d); cx.fill(p); cx.stroke(p); });
-  cx.fillStyle = "#5a2f17"; var h = new Path2D(r.h); cx.fill(h); cx.stroke(h); cx.restore();
+  cx.fillStyle = r.c || "#5a2f17"; var h = new Path2D(r.h); cx.fill(h); cx.stroke(h); cx.restore();
 }
 
 /* ---------- the ground ---------- */
@@ -272,11 +273,11 @@ function rigsvg(k) { var r = RIG[k]; return r ? '<svg viewBox="0 0 104 78" aria-
   PARTS.forEach(function (p) {
     h += '<section><h2>' + p[0] + "</h2>";
     p[1].forEach(function (e) {
-      var kinds = [], sea = 0, lnd = 0; e.runs.forEach(function (l) { if (kinds.indexOf(l.ship) < 0) kinds.push(l.ship); if (l.land) lnd += miles(l) * 1.151; else if (l.ship !== "plane") sea += miles(l); });
+      var kinds = [], sea = 0, lnd = 0; e.runs.forEach(function (l) { if (kinds.indexOf(l.ship) < 0) kinds.push(l.ship); if (e.off) return; if (l.land) lnd += miles(l) * 1.151; else if (l.ship !== "plane") sea += miles(l); });
       var news = (kinds.length ? kinds : [e.ship]).filter(function (k) { if (!SHIPS[k][1] || last.indexOf("|" + k + "|") >= 0) return false; last += "|" + k + "|"; return true; });
       h += '<article class="en" id="' + e.id + '" data-n="' + e.n + '"><h3><button type="button" class="hd">' + e.t + '</button></h3><p class="mt">Chapter' + (/[–,]/.test(e.ch) ? "s " : " ") + e.ch + (sea ? ". About " + round(sea) + " sea miles" : "") + (lnd ? (sea ? ", and " : ". About ") + round(lnd) + " miles by land" : "") + "</p>";
       news.forEach(function (k) { h += '<p class="rig">' + rigsvg(SHIPS[k][2]) + "<span><i>" + SHIPS[k][0] + "</i>, " + SHIPS[k][1] + "</span></p>"; });
-      h += "<p>" + linked(e.b) + "</p>" + (e.r ? '<p class="rk">' + linked(e.r) + "</p>" : "") + "</article>";
+      h += "<p>" + linked(e.b) + "</p>" + (e.r ? '<p class="rk">' + linked(e.r) + "</p>" : "") + (e.again ? '<button type="button" class="again">Begin again</button>' : "") + "</article>";
     });
     h += "</section>";
   });
@@ -299,6 +300,7 @@ function open(k, move) {
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest("button"); if (!b) return;
   if (b.classList.contains("x")) shut();
+  else if (b.classList.contains("again")) { shut(); document.getElementById(E[0].id).scrollIntoView({ behavior: "instant", block: "start" }); here = -1; watch(); document.querySelector(".en .hd").focus({ preventScroll: true }); }
   else if (b.closest("#slip")) { var d = document.getElementById(E[+b.dataset.n].id); jump(d); }
   else if (b.classList.contains("pl")) open(b.dataset.p, true);
   else if (b.classList.contains("hd") && b.closest(".en")) { cur = null; go(+b.closest(".en").dataset.n); }
