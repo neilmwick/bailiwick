@@ -27,6 +27,10 @@ The island is drawn by `assets/island.js` from the list of works in the root `in
 3. Save a picture of its map without lettering, about 1300 pixels wide, as `assets/<folder>-ground.webp`.
 4. Copy one of the `<li>` items in the root `index.html` and change the link, the picture, the title and the sentence. `data-focus` picks the part of the picture that fills the county.
 
+## Change a script
+
+Raise the number after `?v=` wherever a page loads it. Browsers keep old copies of scripts for a while, and a new page running an old script breaks.
+
 ## Publish
 
 On GitHub: Settings › Pages › Deploy from a branch › `main`, `/ (root)`. Enter the domain under Custom domain on the same page.
