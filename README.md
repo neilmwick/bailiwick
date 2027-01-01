@@ -4,7 +4,7 @@ Artifacts and such like by Neil Wick and A. Clanker. A static site: no build ste
 
 | Folder | Work |
 | --- | --- |
-| `wolfes-archipelago/` | *Wolfe's Archipelago*: maps for the books of Gene Wolfe, one folder to a book. So far `pirate-freedom/` (2007) |
+| `wolfe/` | *Wolfe's Keys*: maps for the books of Gene Wolfe, one folder to a book. So far `pirate-freedom/` (2007) |
 | `tormance/` | *A Romance on Tormance*: an atlas of David Lindsay's *A Voyage to Arcturus* (1920), with the route and the names |
 | `out-of-penns-woods/` | The settling of Pennsylvania, 1638–1878: counties, roads and record sources on a relief map |
 | `the-land-is-mine/` | The Twelve Minor Prophets in quatrains, beside a map that changes with the poem |
@@ -37,10 +37,15 @@ On GitHub: Settings › Pages › Deploy from a branch › `main`, `/ (root)`. E
 
 writes `tormance/map.svg`, the survey, and `node tormance/build/build-panorama.js` writes `tormance/panorama.svg`, the picture at the head of the page. The road is in `tormance/build/route.json`, in miles east and north of Maskull's landing. The three `strip-*.webp` overviews and `assets/tormance-ground.webp` are renderings of the same sheet and need making again if it changes.
 
-## Add a book to Wolfe's Archipelago
+## Wolfe's Keys
 
-1. Give it a folder inside `wolfes-archipelago/`, with an `index.html`. Its way back is `<a class="bar" href="../">Back to Wolfe’s Archipelago</a>`, and shared files are at `../../assets/`.
-2. Add an `<li>` to `wolfes-archipelago/index.html`. `archipelago.js` draws an island for each item, shaped by its title and filled with its picture.
+The arrow in the corner of the home page slides the chart over to a second one, a chain of islands for the books of Gene Wolfe. It is the same page, at `#wolfe`. `assets/keys.js` draws the chain from the `#keys` list in the root `index.html` and works the crossing.
+
+To chart a book that is marked "Coming soon":
+
+1. Give it a folder inside `wolfe/`, with an `index.html`. Its way back is `<a class="bar" href="../../#wolfe">Back to Wolfe’s Keys</a>`, and shared files are at `../../assets/`.
+2. Save its picture as `assets/<book>-ground.webp`, as for any work.
+3. In the list, give its `<a>` an `href`, `data-ground` and `data-focus`, and take out the "Coming soon" line. The island fills in.
 
 In *Pirate Freedom*, `voyage.js` holds the places, the courses and the words; `chart.js` draws them. `build/geo.py` makes `geo.json`, the ground, and says at its head what it needs.
 

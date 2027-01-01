@@ -2,7 +2,7 @@
    The same list always gives the same island. Clicking a county opens the work; pointing at a county or a title lights both. */
 (function () {
 "use strict";
-var works = Array.prototype.slice.call(document.querySelectorAll("#works a")), box = document.getElementById("map"), n = works.length;
+var works = Array.prototype.slice.call(document.querySelectorAll("#works a[data-ground]")), way = document.querySelector("#works a[data-way]"), box = document.getElementById("map-bailiwick"), n = works.length;
 if (!n) return;
 
 function rng(seed) { return function () { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -86,7 +86,8 @@ function draw(phone) {
     return { path: d(out), x0: Math.min.apply(0, xs) - 40, x1: Math.max.apply(0, xs) + 40, y0: Math.min.apply(0, ys) - 40, y1: Math.max.apply(0, ys) + 40, at: s, own: own[i] };
   });
 
-  var h = '<svg viewBox="0 0 ' + W + " " + H + '"><defs><clipPath id="land"><path d="' + land + '"/></clipPath>';
+  var V = phone ? 920 : H; /* on a phone the sheet runs on below the island, to make room for the arrow */
+  var h = '<svg viewBox="0 0 ' + W + " " + V + '"><defs><clipPath id="land"><path d="' + land + '"/></clipPath>';
   counties.forEach(function (c, i) { h += '<clipPath id="c' + i + '"><path d="' + c.path + '"/></clipPath>'; });
   h += "</defs>";
   /* lines in the water, fainter as they leave the shore */
@@ -114,6 +115,10 @@ function draw(phone) {
       return '<tspan x="' + c.at[0].toFixed(1) + '" y="' + (c.at[1] + (k - (lines.length - 1) / 2) * s * 1.04 + s * .32).toFixed(1) + '">' + l.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</tspan>";
     }).join("") + "</text></a>";
   });
+  if (way) {
+    var fs = phone ? 50 : 40, y0 = V - 52, x0 = phone ? 590 : 690;
+    h += '<a class="way" href="' + way.getAttribute("href") + '" tabindex="-1"><rect x="' + (x0 - 20) + '" y="' + (y0 - fs - 18) + '" width="' + (1020 - x0) + '" height="' + (fs + 66) + '" fill="transparent"/><path class="run" d="M' + (x0 - 62) + " " + (H * .93).toFixed(0) + "Q" + (x0 - 42) + " " + y0 + " " + x0 + " " + y0 + '"/><path class="shaft" d="M' + x0 + " " + y0 + "C" + (x0 + 90) + " " + (y0 + 5) + " " + (x0 + 180) + " " + (y0 - 5) + " 980 " + y0 + "M958 " + (y0 - 13) + "Q968 " + (y0 - 3) + " 982 " + y0 + "Q967 " + (y0 + 4) + " 959 " + (y0 + 14) + '"/><text font-size="' + fs + '" x="980" y="' + (y0 - 22) + '" text-anchor="end">' + way.querySelector("h2").textContent.trim().replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></a>";
+  }
   box.innerHTML = h + "</svg>";
 
   /* lay each picture so that the part to show covers its county */
@@ -132,15 +137,17 @@ function draw(phone) {
 function light(i) {
   var svg = box.firstChild; if (!svg) return;
   svg.classList.toggle("hover", i >= 0);
-  Array.prototype.forEach.call(svg.querySelectorAll("a"), function (a) { a.classList.toggle("hot", +a.dataset.i === i); });
+  Array.prototype.forEach.call(svg.querySelectorAll("a[data-i]"), function (a) { a.classList.toggle("hot", +a.dataset.i === i); });
   works.forEach(function (a, k) { a.classList.toggle("hot", k === i); });
 }
-box.addEventListener("pointerover", function (e) { var a = e.target.closest("a"); if (e.pointerType !== "touch") light(a ? +a.dataset.i : -1); });
+box.addEventListener("pointerover", function (e) { var a = e.target.closest("a[data-i]"); if (e.pointerType !== "touch") light(a ? +a.dataset.i : -1); });
 box.addEventListener("pointerleave", function () { light(-1); });
 works.forEach(function (a, i) {
   a.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") light(i); }); a.addEventListener("pointerleave", function () { light(-1); });
   a.addEventListener("focus", function () { if (a.matches(":focus-visible")) light(i); }); a.addEventListener("blur", function () { light(-1); });
 });
+
+if (way) ["pointerenter", "pointerleave"].forEach(function (k) { way.addEventListener(k, function () { var w = box.querySelector(".way"); if (w) w.classList.toggle("hot", k === "pointerenter"); }); });
 
 var mq = matchMedia("(max-width:860px)");
 draw(mq.matches); mq.addEventListener("change", function () { draw(mq.matches); });

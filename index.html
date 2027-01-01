@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Bookletter;src:url(assets/goudy-bookletter-1911-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Goudy;font-style:italic;src:url(assets/sorts-mill-goudy-latin-400-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Goudy;src:url(assets/sorts-mill-goudy-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;
   --sea:light-dark(#cbd9d6,#1b2a32);--line:light-dark(#7f9f9f,#547381);--ink:light-dark(#1f2a30,#ebe5d5);--soft:light-dark(#425358,#adb9b7);
@@ -21,8 +22,14 @@ h1,h2{font-family:Bookletter,Georgia,serif;font-weight:400;margin:0}
 header{padding-top:clamp(28px,6vh,64px)}
 h1{font-size:clamp(64px,7.6vw,116px);line-height:.95;letter-spacing:-.02em;margin-left:-.04em}
 header p{text-wrap:balance;margin:.5em 0 0;font-size:20px;line-height:1.35;color:var(--soft)}
-#map{grid-column:2;grid-row:1/3;position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;padding:12px 16px 12px 0}
+#map{grid-column:2;grid-row:1/3;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
 #map svg{display:block;width:100%;height:100%;overflow:visible}
+.track{display:flex;width:100%;height:100%}
+.ready .track{transition:transform .95s cubic-bezier(.6,.05,.25,1)}
+[data-at=wolfe] .track{transform:translateX(-100%)}
+.pane{flex:none;width:100%;height:100%;padding:12px 16px 12px 0}
+[hidden]{display:none!important}
+h1:focus{outline:none}
 ul{list-style:none;margin:0;padding:clamp(24px,5vh,52px) 0 48px}
 
 li a{display:block;color:inherit;text-decoration:none;padding:13px 0 14px;max-width:46ch}
@@ -39,39 +46,67 @@ li a:focus-visible{outline:2px solid var(--mark);outline-offset:4px}
 .hover .veil{fill-opacity:.5} .hover .hot .veil{fill-opacity:0}
 .name{font-family:Bookletter,Georgia,serif;fill:var(--drawn);text-anchor:middle;paint-order:stroke;stroke:#fdf8ea;stroke-width:.24em;stroke-linejoin:round;letter-spacing:.005em}
 .hot .name{fill:#9a1a30}
+.thin{stroke-width:2}
+.blank .coast{stroke-dasharray:13 7}
+.blank .name{fill:#5c5044}
+.soon{font-family:Goudy,Georgia,serif;font-style:italic;fill:#5c5044;text-anchor:middle}
+li .soon{font-size:17px;color:var(--soft);font-style:italic;margin-top:2px}
+li a:not([href]){cursor:default}
+li a:not([href]) h2{color:var(--soft);text-decoration:none!important}
+
+/* the way from one chart to the other, in the corner */
+.way text{font-family:Bookletter,Georgia,serif;fill:var(--ink)}
+.way path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.way .shaft{stroke-width:3.4}.way .run{stroke-width:4.4;stroke-dasharray:.1 11}
+.way:hover text,.way.hot text{fill:var(--mark)}.way:hover path,.way.hot path{stroke:var(--mark)}
+.back{display:inline-block;margin-top:14px;font-size:18px;color:var(--ink);text-underline-offset:.18em}.back:hover{color:var(--mark)}
+.back:focus-visible{outline:2px solid var(--mark);outline-offset:4px}
+
+/* the words change while the chart slides past */
+.crossing [data-in]{animation:come .6s .28s both}
+@keyframes come{from{opacity:0;transform:translateX(26px)}}
+[data-at=bailiwick].crossing [data-in]{animation-name:go}
+@keyframes go{from{opacity:0;transform:translateX(-26px)}}
+@media (min-width:861px){.crossing #map{-webkit-mask-image:linear-gradient(90deg,transparent,#000 70px);mask-image:linear-gradient(90deg,transparent,#000 70px)}}
 
 @media (max-width:860px){
   .sheet{display:block;padding:0}
   header{padding:22px 20px 0}
   h1{font-size:clamp(58px,17vw,96px)}
   header p{font-size:18.5px}
-  #map{position:static;height:auto;padding:8px 6px 0}
+  #map{position:static;height:auto}.pane{height:auto;padding:8px 6px 0}
   #map svg{height:auto}
   ul{padding:8px 20px 40px}
   li a{padding:11px 0 12px}
   h2{font-size:26px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="sheet">
-<header>
-  <h1>Bailiwick</h1>
+<div class="sheet" id="sheet" data-at="bailiwick">
+<header data-in="bailiwick">
+  <h1 tabindex="-1">Bailiwick</h1>
   <p>Artifacts and such like by Neil Wick and A.&nbsp;Clanker</p>
 </header>
+<header data-in="wolfe" hidden>
+  <h1 tabindex="-1">Wolfe’s Keys</h1>
+  <p>Maps for the books of Gene Wolfe, an island to each</p>
+  <a class="back" href="#bailiwick">Back to Bailiwick</a>
+</header>
 
-<div id="map" aria-hidden="true"></div>
+<div id="map" aria-hidden="true"><div class="track"><div class="pane" id="map-bailiwick"></div><div class="pane" id="map-wolfe"></div></div></div>
 
 <!--
   One item per work, newest or best first. The island is drawn from this list: each work gets a county, in reading order.
     data-ground  a picture of the work's own map, without lettering, to fill the county
     data-focus   the part of that picture to show: left, top, right, bottom, each from 0 to 1
+  The item marked data-way has no county. It is the arrow in the corner, with its h2 for the lettering, and slides the chart over to the Keys.
 -->
-<ul id="works">
-  <li><a href="wolfes-archipelago/" data-ground="assets/wolfes-archipelago-ground.webp" data-focus=".34 .12 .84 1">
-    <h2>Wolfe’s Archipelago</h2>
-    <p>Maps for the books of Gene Wolfe, beginning with the voyages of <i>Pirate Freedom</i>, from Havana round South America and back.</p></a></li>
+<ul id="works" data-in="bailiwick">
+  <li><a href="#wolfe" data-way>
+    <h2>To Wolfe’s Keys</h2>
+    <p>An island chain off the corner of the chart: maps for the books of Gene Wolfe, drawn from what his narrators say about where they went, with notes on what they leave out or get wrong.</p></a></li>
   <li><a href="tormance/" data-ground="assets/tormance-ground.webp" data-focus=".16 .04 .9 .96">
     <h2>A Romance on Tormance</h2>
     <p>Maskull’s road across the planet of David Lindsay’s <i>A Voyage to Arcturus</i>, from the Scarlet Desert north to Muspel, with a gazetteer of the names.</p></a></li>
@@ -85,7 +120,30 @@ li a:focus-visible{outline:2px solid var(--mark);outline-offset:4px}
     <h2>Travels of the Other Wise Man</h2>
     <p>Artaban’s road from Ecbatana to Jerusalem, mapped from Henry van Dyke’s story, with the three jewels where he spent them.</p></a></li>
 </ul>
+
+<!--
+  One item per book, in order round the chain. While a book is still to come, leave off href, data-ground and data-focus and keep the "Coming soon" line.
+-->
+<ul id="keys" data-in="wolfe" hidden>
+  <li><a href="wolfe/pirate-freedom/" data-ground="assets/pirate-freedom-ground.webp" data-focus=".05 .04 .95 .98">
+    <h2>Pirate Freedom</h2>
+    <p>A sea chart of every voyage Fr. Chris makes, from Havana round South America and back to Havana, with the log beside it and a note of what the book leaves the chart to guess.</p></a></li>
+  <li><a>
+    <h2>The Wizard Knight</h2>
+    <p>Sir Able of the High Heart, up and down the seven worlds of <i>The Knight</i> and <i>The Wizard</i>.</p>
+    <p class="soon">Coming soon</p></a></li>
+  <li><a>
+    <h2>The Latro Trilogy</h2>
+    <p>Greece in 479 B.C., and afterward the Nile, from the scrolls of a soldier who forgets each day by the next: <i>Soldier of the Mist</i>, <i>Soldier of Arete</i>, <i>Soldier of Sidon</i>.</p>
+    <p class="soon">Coming soon</p></a></li>
+  <li><a>
+    <h2>The Solar Cycle</h2>
+    <p>Urth, the Whorl, Blue and Green, through the books of the New Sun, the Long Sun and the Short Sun.</p>
+    <p class="soon">Coming soon</p></a></li>
+</ul>
 </div>
+<noscript><style>[hidden]{display:block!important}</style></noscript>
 <script src="assets/island.js"></script>
+<script src="assets/keys.js"></script>
 </body>
 </html>
