@@ -1,0 +1,290 @@
+<!--
+The text of "Out of Penn's Woods". The page reads this file as it loads.
+
+# Title            the first one is the title of the work; each later one opens a part
+## Section
+@date · what to point at · date as shown · map frame
+^ where the records are
+~ sources
+
+The date is YYYY or YYYY-MM-DD. It sets the year and the county lines on the map: a bare year means
+the end of that year. The date as shown stands beside the heading, and may be a range or nothing.
+Things to point at: routes and places by id (see geo.json), "purchases", "lines" for the edges of
+the provinces of the land, "claims", "scull" to lay the 1775 map over the ground, "profile" for the
+cross-section. Frames: wide, east, pa, se, delaware, lancaster, ne, west, valley, susq, ohio, river.
+-->
+
+# Out of Penn’s Woods
+
+# The Ground
+
+## Six steps up from the river
+@1637 · lines, profile ·  · pa
+
+Pennsylvania climbs from the Delaware in steps. A strip of coastal plain lies along the river. Above the falls line comes the Piedmont, rolling country with the limestone of the Lancaster plain in the middle of it. South Mountain closes the Piedmont on the north and west, and behind it runs the Great Valley, a limestone trough ten to twenty miles wide that goes by a different name every hundred miles: Lehigh, Lebanon, Cumberland, Hagerstown, and then the Valley of Virginia. The other way it runs through New Jersey to the Hudson at Newburgh.
+
+Blue Mountain is the valley’s far wall. Past it the ridges stand in long parallel files, cut through by the Susquehanna and the Juniata, until the Allegheny Front goes up in a single rise to the plateau. Most of the water beyond the Front runs to the Ohio.
+
+People took the cheapest way, and in this country the cheapest way was seldom west. The first century of settlement filled the Piedmont and then turned left down the valley.
+
+~ Elevations from the NOAA global DEM mosaic. Edges of the provinces drawn by hand from the relief.
+
+## New Sweden
+@1650 · swedes, fort-christina, tinicum, upland, new-castle · 1638 · delaware
+
+The first farms were Swedish and Finnish. Fort Christina went up in 1638 at what is now Wilmington, and in 1643 Governor Printz moved his seat upriver to Tinicum Island, inside the present state. The colony never held more than a few hundred people. The Dutch took it in 1655 and the English took it from the Dutch in 1664.
+
+Its people stayed. They farmed the creeks between Christina and the Schuylkill, close to tidewater, and they were there to sell provisions when Penn’s settlers arrived.
+
+^ Two congregations carry most of the names: Holy Trinity at Wilmington and Gloria Dei at Wicaco, now in Philadelphia. Peter Stebbins Craig’s *The 1693 Census of the Swedes on the Delaware* (1993) works household by household. For the years 1676 to 1681, use the record of the Upland court.
+
+# The Province
+
+## The charter
+@1685-04-02 · philadelphia, chester, bristol, new-castle · 1681 · se
+
+Charles II sealed the patent to William Penn on 4 March 1681. Philadelphia, Bucks and Chester were made in 1682, and their bounds were first written down on 1 April 1685. On the west Chester simply ran out into unsold land.
+
+The patent was careless about its edges. It set the southern line by a circle twelve miles from New Castle and a parallel that the circle does not touch, and it granted land on the north that Connecticut’s charter had already covered. Maryland, Connecticut and Virginia each spent decades inside Pennsylvania on the strength of that drafting, and each left records there.
+
+^ Before 1733 the land papers are the “Old Rights” for Philadelphia, Bucks and Chester, at the Pennsylvania State Archives. Friends’ monthly meetings kept births, marriages, burials and certificates of removal, which say where a family came from and where it went next.
+
+~ County dates and bounds throughout: Newberry Library, *Atlas of Historical County Boundaries*. Land records: Pennsylvania State Archives, RG-17.
+
+## Germantown
+@1690 · germantown, germantown-place · 1683 · delaware
+
+Francis Daniel Pastorius came in August 1683, and thirteen families from Krefeld followed on the *Concord* in October. They were linen weavers, most of them Quakers or Mennonites, and most of them spoke Dutch. Their village six miles out on the Philadelphia road was the first German town in the colonies.
+
+It served for two generations as the place German-speaking immigrants went first. From 1702 its overflow moved up the Perkiomen to Skippack, which set the direction for the rest.
+
+^ Few of these families appear in ship lists, since none were kept until 1727. Look to deeds, the Germantown court (1691 to 1707), and Mennonite and Friends’ records.
+
+## The Pequea tract
+@1710-10-23 · pequea, pequea-place · 1710 · lancaster
+
+In October 1710 Hans Herr and Martin Kendig took out a patent for ten thousand acres on Pequea Creek, for a company of Swiss Mennonites. It was the first permanent European settlement in what is now Lancaster County, and it stood well out beyond the settled country.
+
+There was no Lancaster County for another nineteen years. The Pequea was in Chester.
+
+^ For a Lancaster family between 1710 and 1729, search Chester County. Its tax lists, court papers and deeds are at the Chester County Archives in West Chester.
+
+~ Settlement: Lancaster County Historical Society papers, vol. 14.
+
+## Schoharie to Tulpehocken
+@1723 · schoharie, tulpehocken, schoharie-place · 1723 · susq
+
+These Germans came in by the back door. They were Palatines whom the Crown had shipped to the Hudson in 1710 to make naval stores, and who had gone from there to the Schoharie Valley and lost their titles. In the spring of 1723 fifteen families cut a road to the Susquehanna, built canoes, floated down to the mouth of the Swatara and went up it to the Tulpehocken. Others drove the cattle overland. More families followed until 1729, Conrad Weiser’s among them.
+
+The Lenape had not sold the ground. Penn’s sons bought it in 1732.
+
+^ A Tulpehocken surname may lead back to New York: to the Hunter subsistence lists of 1710 to 1712 and the Schoharie and Hudson Valley church books, all worked through in Henry Z. Jones’s *The Palatine Families of New York* (1985).
+
+~ Berks History Center, “The Palatine Migration, 1723”.
+
+## The oath lists
+@1727-09-21 · ships, philadelphia · 1727 · east
+
+By 1727 the Provincial Council was uneasy about the number of foreigners, and in September it began to make them sign. The *William and Sarah* was first. From then until the Revolution every male passenger of sixteen or over who was not a British subject was to be marched to the courthouse to swear allegiance to the King and abjure the Pretender.
+
+The usual passage was down the Rhine to Rotterdam, across to Cowes to clear customs, and then the Atlantic. Many paid for it with several years’ service.
+
+^ There can be three lists for a ship: A, the captain’s; B, the oath of allegiance; C, the abjuration. B and C are signatures, so they show whether a man could write and how he spelled himself. Women and children are missing from both. The lists survive for 1727–1744, 1746–1756, 1761, 1763–1775 and 1785–1808, and are printed in Strassburger and Hinke, *Pennsylvania German Pioneers* (3 vols., 1934; facsimiles in vol. II).
+
+~ Pennsylvania State Archives, “Ships’ Passenger Lists”.
+
+## Lancaster County
+@1729-05-11 · c:Lancaster, wrights-ferry, harriss-ferry · 1729 · pa
+
+Lancaster was cut from Chester on 10 May 1729, the fourth county and the first without tidewater. It took everything west of Octoraro Creek. On the Atlas’s reckoning that came to 10,608 square miles, against 984 today.
+
+Every county west of the Susquehanna descends from it at least in part, and so do Dauphin and Lebanon on the near side. That is the working rule for the whole state: a county’s records begin on the day it was created, and before that day the family is in the parent.
+
+^ Lancaster’s own series start in 1729. The land may since have passed through three or four courthouses. Click any spot on the map for the list.
+
+## The Ulster line
+@1735 · ulster, donegal, harriss-ferry · 1720s–1730s · lancaster
+
+Ships from Londonderry, Belfast and Larne put many of their passengers ashore at New Castle. These families, Presbyterian and mostly from Ulster, went up through Chester County to Donegal and Paxtang on the Susquehanna, and the Proprietors were content to have them there, between the Germans and the Indians.
+
+The west bank was not yet bought. In 1734 the land office met the case by having Samuel Blunston of Wright’s Ferry issue licences to settle across the river, good until a purchase could be made. It was made in October 1736, and the Cumberland Valley filled with Ulstermen.
+
+^ British subjects took no oath, so no list was kept of these arrivals. Use Blunston’s licences (1734 to 1736), the East Side and West Side Applications (1765 to 1769), tax lists, and what session books survive.
+
+~ Application registers: Pennsylvania State Archives, RG-17.
+
+## The Walk
+@1737 · walk, purchases, easton · 1737 · se
+
+The Penns produced a copy of a deed of 1686 that granted land in Bucks as far back as a man could walk in a day and a half. In September 1737 they had a path cleared, hired three runners, and turned what the Lenape had understood as a stroll along the Delaware into a line of some sixty miles. The surveyors then drew the closing line to the river at the slant that took in most.
+
+It opened the Lehigh Valley and the upper Delaware to settlement. It also gave the Lenape a grievance that they carried west and brought back in 1755.
+
+The tract was litigated again in *Delaware Nation v. Pennsylvania*, 446 F.3d 410 (3d Cir. 2006), where the court took the fraud as given and held the Lenape title extinguished all the same.
+
+^ The first families here are in Bucks County until 1752 and in Northampton after it.
+
+## The line with Maryland
+@1739 · wrights-ferry, baltimore, scull · 1739 · lancaster
+
+Lord Baltimore’s charter ran to the fortieth parallel, which passes just north of the old city of Philadelphia. In the 1730s both provinces granted land west of the Susquehanna, and Thomas Cresap fought for Maryland’s side near Wright’s Ferry until a Lancaster sheriff burned him out in 1736. The Crown had a temporary line run in 1739. Mason and Dixon ran the permanent one between 1763 and 1767.
+
+The temporary line is on the 1775 map, still labelled “Temporary Limits Run in 1739”, along the bottom of York County.
+
+^ Some families around Hanover and the lower Conewago held under Maryland grants, of which Digges’s Choice (1727) was the largest. Look for them in the Maryland patents at Annapolis as well as in Lancaster and York.
+
+## The crest
+@1754 · ships, philadelphia, lancaster, reading, york · 1749–1754 · se
+
+The largest wave of German immigration came in the six autumns from 1749 to 1754. Ships reached Philadelphia between August and December, several in a week at the height of it, and then the war at sea shut the trade almost completely until 1763.
+
+A man who signed the oath in the fall of 1754 landed in a province with eight counties. Philadelphia, Bucks and Chester were the old ones. Lancaster was twenty-five years old, York five, Cumberland not yet five, and Berks and Northampton two. Good limestone land near Lancaster was already dear. Many worked out their passage there, or stopped a few years with kin, and are next found across the Susquehanna or down the valley.
+
+^ Ask first which county the place was in that year. Then try the Lutheran and Reformed church books, which often name the home village in Germany, and the naturalizations of 1740 to 1773, which required seven years’ residence and so point back to an arrival. Annette K. Burgert’s volumes match Rhineland parish registers to the ship lists.
+
+~ Historical Society of Pennsylvania on the 1749–1754 wave.
+
+# The Valley Road
+
+## The Great Wagon Road
+@1755 · wagon, valleyroad, monocacy, lancaster, york, winchester, staunton, salisbury · 1730s–1770s · valley
+
+South was easier than west. From Philadelphia the road ran through Lancaster to Wright’s Ferry, then York and Hanover, over South Mountain and into the Great Valley. A second feeder came down the Cumberland Valley from Harris’s Ferry. They met near the Potomac, crossed at Watkins Ferry, and went up the Shenandoah between the Blue Ridge and the Alleghenies, through Winchester and Staunton, to the Roanoke at Big Lick. There the road turned out through the Blue Ridge to the Carolina Piedmont.
+
+Fry and Jefferson’s map of Virginia shows it, and gives the distance from the Yadkin to Philadelphia as 435 miles. By the 1750s land in the upper valley cost a fraction of what it did in Lancaster, and the road carried Germans and Ulstermen south for forty years.
+
+The course drawn here is the main line. There were always alternatives, and a family’s own stops are better evidence than any map.
+
+^ After Pennsylvania the counties run in chains too. Augusta and Frederick, Virginia, both came out of Orange. Rowan, North Carolina, came from Anson. Click along the road to see them in any year.
+
+~ NCpedia; *Encyclopedia of Greater Philadelphia*, “Great Wagon Road”.
+
+## Bethlehem to Wachovia
+@1753 · wachovia, bethlehem, nazareth, bethabara · 1753 · valley
+
+The Moravians left the best account of the road. Fifteen single brethren set out from Bethlehem in October 1753 and reached their new tract in Carolina on 17 November. Their wagon was too wide for the track, the fords were bad, and they cut their own way for the last stretch. They found “the good road” ended at Augusta Court House.
+
+Bethlehem had been founded in 1741 and Nazareth the year before. For the next half century people moved between the Pennsylvania and Carolina towns so regularly that the two sets of books have to be read together.
+
+^ The Moravian Archives are in two places, Bethlehem and Winston-Salem. Members wrote or dictated a memoir, the *Lebenslauf*, which gives birthplace, parents, voyage and removals.
+
+## The war on Blue Mountain
+@1756 · braddock, forbes, gnadenhutten, penns-creek, fort-augusta, fort-cumberland · 1755–1758 · pa
+
+Braddock cut a road over the Alleghenies from Fort Cumberland and was beaten within ten miles of Fort Duquesne on 9 July 1755. The frontier behind him was open. Penn’s Creek was struck on 16 October and Gnadenhütten on 24 November, and by winter the settled line had fallen back to Blue Mountain, where the province built a chain of forts from the Delaware to the Maryland border.
+
+Forbes took the other way in 1758, due west from Carlisle by Bedford and Ligonier. The French burned Duquesne before he reached it. Between them the two armies had built the only wagon roads over the mountains, and settlers used both as soon as the fighting stopped.
+
+^ A gap in the tax lists for 1755 to 1764 may mean flight and not death. Look in the older counties and in Maryland. Provincial muster rolls are in *Pennsylvania Archives*, 5th series, vol. 1.
+
+# Over the Mountains
+
+## The New Purchase
+@1773 · purchases, forbes, burd, braddock, hannastown, bedford, sunbury · 1768–1773 · pa
+
+The crossing did not wait for Independence. Squatters were on the Monongahela by the mid-1760s. At Fort Stanwix in November 1768 the Six Nations sold a great diagonal of country from the northeast corner to the Ohio, and on 3 April 1769 the land office opened to applications for it.
+
+New counties followed within four years: Bedford in 1771, Northumberland in 1772, Westmoreland in 1773. Westmoreland’s first court met at Hannastown, usually called the first English court west of the Alleghenies.
+
+One strip was left out. The parties disagreed over which stream the deed meant by “Tiadaghton”. Settlers between Lycoming and Pine creeks were outside the law of the province until 1784, and governed themselves by a tribunal called the Fair Play men.
+
+^ The New Purchase Register (1769 to 1773) gives applicant, acreage, neighbours and location. For the Fair Play territory there is no county to search. Try petitions and the later pre-emption claims.
+
+~ Pennsylvania State Archives, New Purchase Register, RG-17.
+
+## Connecticut’s Pennsylvania
+@1778-07-03 · yankee, claims, wyoming, wilkes-barre, hartford · 1762–1782 · ne
+
+Connecticut’s charter ran to the western sea, and its Susquehanna Company bought the Wyoming Valley from some of the Six Nations in 1754. The first settlers of 1762 were driven off the next year. Those of 1769 stayed. They used the Great Valley only at its top end, west of the Hudson in Orange County, New York. From there they came through the Minisink to the Delaware and went over the plateau by the Indian path. Wyoming itself lies a mountain range away from the valley.
+
+Connecticut made the district a town of Litchfield County in 1774 and a county of its own, Westmoreland, in 1776. For six years the same farms lay in Westmoreland, Connecticut, and Northumberland, Pennsylvania. The valley was sacked on 3 July 1778.
+
+A court sitting at Trenton under Article IX of the Confederation awarded the jurisdiction to Pennsylvania on 30 December 1782. It was the only such case the Articles ever carried to judgment. It left private title open, and that ran on through *Vanhorne’s Lessee v. Dorrance*, 2 U.S. (2 Dall.) 304 (C.C.D. Pa. 1795), and the Compromise Act of 1799.
+
+^ Search Connecticut first: the Westmoreland Records (four volumes, Wilkes-Barre), probate for 1777 to 1783, tax lists for 1776 to 1781, and the Susquehanna Company’s account books. Pennsylvania’s county for the same people is Northumberland until 1786 and Luzerne after it.
+
+~ Donna Bingham Munger, “Following Connecticut Ancestors to Pennsylvania”. The road is drawn along the state’s Wyoming–Minisink Path markers from the Delaware on; east of that it is inferred from the ground.
+
+## Virginia’s Pennsylvania
+@1777 · claims, redstone, washington, pittsburgh · 1773–1780 · west
+
+Virginia held that the forks of the Ohio were hers. She seized Fort Pitt in 1774, sat a court there for the District of West Augusta, and in the fall of 1776 divided the district into three counties: Ohio, Monongalia and Yohogania. All three reached into Pennsylvania, and Yohogania lay almost wholly inside it.
+
+Settlers on the Monongahela chose their sovereign, often by the price of land, which Virginia sold at about a tenth of Pennsylvania’s rate. The two states settled the line in 1779 and 1780, and Pennsylvania agreed to honour the Virginia titles that were older than her own.
+
+^ Between 1773 and 1780 look in both. Boyd Crumrine’s *Virginia Court Records in Southwestern Pennsylvania* prints the minutes of West Augusta, Yohogania and Ohio. Yohogania is extinct and has no courthouse. Virginia certificates were later entered at the Pennsylvania land office.
+
+~ e-WV, “District of West Augusta”; Crumrine.
+
+## The last purchase
+@1785-04-09 · purchases, fort-pitt, venango, presque-isle · 1784–1792 · pa
+
+The state bought the northwest from the Six Nations at Fort Stanwix in October 1784 and from the Wyandot and Lenape at Fort McIntosh the next January. The whole charter was now paid for, a century after it was granted. The triangle at Erie, which gives Pennsylvania its harbour, was bought from the United States in 1792.
+
+Two blocks west of the Allegheny were kept for the Pennsylvania Line. The Depreciation Lands in the south made good the certificates in which the soldiers had been paid. The Donation Lands in the north were given outright, by rank. Many veterans sold.
+
+^ Donation and Depreciation papers name the soldier, whether or not he ever went west. For land east of the Allegheny River see the Last Purchase warrants, 1785 to 1817.
+
+~ Pennsylvania State Archives, RG-17.
+
+# The Ways Out
+
+## By river
+@1787 · ohio, redstone-route, penroad, pittsburgh, redstone, limestone, marietta, louisville · 1787 · river
+
+After the Revolution the traffic turned west in earnest. Families crossed by Forbes’s road or by Braddock’s, came down to Pittsburgh or to Redstone on the Monongahela, bought or built a flatboat, and let the river take them.
+
+At Fort Harmar, where the Muskingum comes in, General Harmar had his officer of the day count. From 1 June to 9 December 1787 there passed for Kentucky 146 boats, with 3,196 people, 1,371 horses, 165 wagons, 191 cattle, 245 sheep and 24 hogs. The usual landing was Limestone, now Maysville. From 1788, when Marietta was founded, some boats put in on the north bank, and in the next century the same river carried families on to Indiana and Illinois.
+
+^ Nobody listed the passengers. Work from both ends: the last tax list in Pennsylvania and the first in Kentucky, where county tax lists begin in the late 1780s. Many stopped a season or several years in Washington, Fayette or Westmoreland counties.
+
+~ Josiah Harmar to Henry Knox, 9 December 1787, *Papers of the War Department*.
+
+## By the Gap
+@1790 · wagon, gap, gap2, big-lick, cumberland-gap, boonesborough, abingdon · 1775–1796 · ohio
+
+The other way to Kentucky left the wagon road at Big Lick and kept to the valley, down through Fort Chiswell and Abingdon to the Cumberland Gap. Boone’s party marked it in 1775. It was a horse path until 1796.
+
+So a Kentucky family with Pennsylvania roots may have come by way of twenty or thirty years in Virginia. The birthplaces of the children usually tell which.
+
+^ For the long middle of the journey use the Augusta, Botetourt and Montgomery county records of Virginia. Lyman Chalkley’s abstracts of Augusta are the usual way in.
+
+## The first count
+@1790-08-02 · philadelphia, lancaster, york, pittsburgh · 1790 · pa
+
+The census found 434,373 people in Pennsylvania, in twenty-one counties. Estimates of the German share run from about a third upward, and for Lancaster County as high as seventy in the hundred.
+
+The returns name the head of each household and count the rest by a few broad classes. The assistants spelled by ear, and an English-speaking assistant in Berks or Lancaster could do a good deal to a German name.
+
+^ Pennsylvania’s 1790 schedules survive and were printed in 1908 as *Heads of Families*. Read them for neighbours as much as for the name: people moved in groups, and the same surnames turn up side by side at the next stop. *The Atlas of Pennsylvania* (Temple University Press, 1989) maps population and origins from this census onward.
+
+~ U.S. Census Bureau. German share: *Encyclopedia.com*, “Immigration and Immigrants: Germans”.
+
+## The German counties
+@1813 · c:Northampton, c:Lehigh, c:Montgomery, c:Bucks, c:Berks, c:Schuylkill, c:Lebanon, c:Lancaster, c:Dauphin, c:York, c:Adams · by 1813 · se
+
+The places the Germans had taken up lie in eleven of the counties of 1813, outlined here: Northampton, Lehigh, Montgomery, the upper end of Bucks, Berks, Schuylkill, Lebanon, Lancaster, Dauphin, York and Adams. In 1754 the same ground had been in six. From here their children went on to the middle and western counties, and to Maryland, Virginia and Carolina.
+
+They kept the language for generations, and the naming customs with it. A boy baptized Johann Peter was Peter, and his brothers might all be Johann too. A woman could appear under her maiden name with *-in* on the end. Clerks turned Schwartz into Black, or wrote what they heard.
+
+^ Start with baptisms, since the sponsors were often kin. *Pennsylvania German Church Records* (3 vols., Genealogical Publishing Co., 1983) reprints many registers. For the crossing see Frank Ried Diffenderffer, *The German Immigration into Pennsylvania Through the Port of Philadelphia from 1700 to 1775*. Expect German script.
+
+## Ohio and Upper Canada
+@1816 · national, ohiofarms, zane, canada, canton, wooster, lancaster-ohio, wheeling · 1796–1818 · ohio
+
+Ohio became the outlet for the farm counties. Pennsylvania Germans went by Pittsburgh to the backbone counties around Canton and Wooster, and by Zane’s Trace (1796) to Lancaster, Ohio, which they named. The National Road reached Wheeling in 1818.
+
+Mennonites from Lancaster, Montgomery and Bucks also went north, by the Susquehanna and Niagara, and bought a large tract on the Grand River in Upper Canada. It became Waterloo County.
+
+^ Ohio’s first land offices were at Steubenville, Marietta, Chillicothe and Cincinnati. For the Canadian branch start with Ezra Eby’s *Biographical History of Waterloo Township* (1895–96).
+
+# The Finished Map
+
+## Sixty-seven counties
+@1878 · c:Lackawanna · 1800–1878 · pa
+
+The legislature made up the arrears in 1800, when it added ten counties in two months, eight of them on 12 March. The cutting went on until August 1878, when Lackawanna was taken out of Luzerne and made the sixty-seventh. The lines have scarcely moved since.
+
+Colour here shows descent. Each of today’s counties carries the tint of the county it mostly lay in at the end of 1773.
+
+^ Drag the year, click a spot, and the map lists every county that spot has been in, with the dates. That is the order in which to search.

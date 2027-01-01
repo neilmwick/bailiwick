@@ -1,0 +1,23 @@
+/* The strip across the top of every work, with the way back to the home page.
+   In the work's <head>, after its own <style>:   <link rel="stylesheet" href="../assets/bar.css">
+   First thing in its <body>:                     <a class="bar" href="../">Back to Bailiwick</a>
+   It takes its colors from the work: --bar-ground and --bar-ink, or else --paper and --ink. */
+@font-face{font-family:Bookletter;src:url(goudy-bookletter-1911-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--bar:38px}
+body{padding-top:var(--bar)}
+.bar{position:fixed;inset:0 0 auto;z-index:30;height:var(--bar);display:flex;align-items:center;gap:9px;padding:0 clamp(16px,2.45vw,34px);
+  font:18px/1 Bookletter,Georgia,serif;text-decoration:none;
+  color:var(--bar-ink,var(--ink));background:var(--bar-ground,var(--paper));border-bottom:1px solid var(--rule,color-mix(in srgb,currentColor 25%,transparent))}
+.bar::before{content:"";flex:none;width:8px;height:8px;margin-left:3px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.bar:hover{text-decoration:underline;text-underline-offset:.2em}
+.bar:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+
+/* works laid out as text beside a map that fills the window */
+.bar ~ .split{height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar))}
+@media (max-width:860px){
+  .bar ~ .split{height:auto}
+  .bar ~ .split #side{top:var(--bar)}
+  .bar ~ .split.full #side{height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar))}
+  .bar ~ .split .sec{scroll-margin-top:calc(56vh + var(--bar) + 8px)}
+}
+@media print{.bar{display:none}body{padding-top:0}}
